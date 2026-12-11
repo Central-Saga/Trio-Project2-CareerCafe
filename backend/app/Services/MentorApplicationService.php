@@ -10,6 +10,8 @@ use Illuminate\Support\Facades\Storage;
 use RuntimeException;
 use Throwable;
 
+use Illuminate\Support\Str;
+
 class MentorApplicationService
 {
     /**
@@ -64,8 +66,10 @@ class MentorApplicationService
                 ]);
 
                 foreach ($documents as $index => $file) {
-                    $path = $file->store(
+                    $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+                    $path = $file->storeAs(
                         "mentor-applications/{$application->id}",
+                        $filename,
                         'local'
                     );
 

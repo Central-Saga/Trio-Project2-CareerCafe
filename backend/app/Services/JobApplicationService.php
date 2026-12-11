@@ -6,6 +6,7 @@ use App\Models\Job;
 use App\Models\JobApplication;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
 
@@ -21,7 +22,9 @@ class JobApplicationService
         int $userId,
         array $validated
     ): JobApplication {
-        $cvPath = $validated['cv']->store('applications/cv');
+        $file = $validated['cv'];
+        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $cvPath = $file->storeAs('applications/cv', $filename);
 
         if (!$cvPath) {
             throw new RuntimeException('File CV gagal disimpan.');
