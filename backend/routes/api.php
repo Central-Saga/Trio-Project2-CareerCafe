@@ -214,83 +214,67 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
     // =====================================================
-    // Mentor Applications - Admin
+    // Admin Routes
     // =====================================================
+    Route::middleware('admin')->group(function () {
+        
+        // Mentor Applications - Admin
+        Route::get(
+            '/admin/mentor-applications',
+            [AdminMentorApplicationController::class, 'index']
+        );
 
-    Route::get(
-        '/admin/mentor-applications',
-        [AdminMentorApplicationController::class, 'index']
-    );
+        Route::patch(
+            '/admin/mentor-applications/{id}/approve',
+            [AdminMentorApplicationReviewController::class, 'approve']
+        )->middleware('throttle:10,1');
 
-    Route::patch(
-        '/admin/mentor-applications/{id}/approve',
-        [AdminMentorApplicationReviewController::class, 'approve']
-    )->middleware('throttle:10,1');
+        Route::patch(
+            '/admin/mentor-applications/{id}/reject',
+            [AdminMentorApplicationReviewController::class, 'reject']
+        )->middleware('throttle:10,1');
 
-    Route::patch(
-        '/admin/mentor-applications/{id}/reject',
-        [AdminMentorApplicationReviewController::class, 'reject']
-    )->middleware('throttle:10,1');
-
-    /*
-     * Membuka dokumen verifikasi mentor.
-     *
-     * Dokumen tetap berada di private/local storage.
-     * Hanya admin yang sudah login yang dapat mengaksesnya.
-     *
-     * Contoh:
-     * GET /api/admin/mentor-applications/1/documents/3
-     */
-
-    Route::get(
-        '/admin/mentor-applications/{id}/documents/{documentId}',
-        [MentorApplicationDocumentController::class, 'show']
-    );
+        Route::get(
+            '/admin/mentor-applications/{id}/documents/{documentId}',
+            [MentorApplicationDocumentController::class, 'show']
+        );
 
 
-    // =====================================================
-    // Admin - Mentees
-    // =====================================================
+        // Admin - Mentees
+        Route::get(
+            '/admin/mentees',
+            [AdminMenteeController::class, 'index']
+        );
 
-    Route::get(
-        '/admin/mentees',
-        [AdminMenteeController::class, 'index']
-    );
-
-    Route::get(
-        '/admin/mentees/{id}',
-        [AdminMenteeController::class, 'show']
-    );
+        Route::get(
+            '/admin/mentees/{id}',
+            [AdminMenteeController::class, 'show']
+        );
 
 
-    // =====================================================
-    // Admin - Sessions
-    // =====================================================
+        // Admin - Sessions
+        Route::get(
+            '/admin/sessions',
+            [AdminSessionController::class, 'index']
+        );
 
-    Route::get(
-        '/admin/sessions',
-        [AdminSessionController::class, 'index']
-    );
+        Route::get(
+            '/admin/sessions/{id}',
+            [AdminSessionController::class, 'show']
+        );
 
-    Route::get(
-        '/admin/sessions/{id}',
-        [AdminSessionController::class, 'show']
-    );
-
-    Route::patch(
-        '/admin/sessions/{id}/complete',
-        [AdminSessionController::class, 'complete']
-    );
+        Route::patch(
+            '/admin/sessions/{id}/complete',
+            [AdminSessionController::class, 'complete']
+        );
 
 
-    // =====================================================
-    // Admin - Reports
-    // =====================================================
-
-    Route::get(
-        '/admin/reports',
-        [AdminReportController::class, 'index']
-    );
+        // Admin - Reports
+        Route::get(
+            '/admin/reports',
+            [AdminReportController::class, 'index']
+        );
+    });
 
 
     // =====================================================
