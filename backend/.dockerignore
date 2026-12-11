@@ -1,0 +1,16 @@
+.env
+.env.*
+!.env.example
+.git
+.gitignore
+.github
+Dockerfile
+docker-compose.yml
+node_modules
+vendor
+storage/*.log
+*.log
+.DS_Store
+Thumbs.db
+tests/
+database/seeders/
