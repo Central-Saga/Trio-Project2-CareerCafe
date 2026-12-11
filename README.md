@@ -44,7 +44,44 @@ Career Café adalah platform pengembangan karier yang menghubungkan mentee denga
 - Docker dan Docker Compose.
 - Browser modern.
 
-## Instalasi
+### Periksa Prerequisites
+
+Sebelum memulai, pastikan tools terpasang:
+
+```bash
+docker --version
+docker compose --version
+git --version
+```
+
+## Quick Start (≤15 menit)
+
+Jika sudah punya Docker dan Docker Compose:
+
+```bash
+# 1. Clone repository
+git clone https://github.com/Central-Saga/Trio-Project2-CareerCafe.git
+cd Trio-Project2-CareerCafe
+
+# 2. Setup environment (Linux/Mac)
+[ -f .env ] || cp .env.example .env
+[ -f backend/.env ] || cp backend/.env.example backend/.env
+[ -f frontend/.env.local ] || cp frontend/.env.example frontend/.env.local
+
+# Update POSTGRES_PASSWORD di .env jika diperlukan
+
+# 3. Start aplikasi
+docker compose up --build
+
+# Tunggu ~2-5 menit hingga semua service siap
+```
+
+Aplikasi siap di:
+- **Frontend:** http://localhost:3000
+- **Backend API:** http://localhost:8000/api
+
+**Login demo:** `trioriawan@example.com` / `password123`
+
 
 ### 1. Clone repository
 
