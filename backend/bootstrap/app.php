@@ -19,8 +19,14 @@ return Application::configure(basePath: dirname(__DIR__))
         api: __DIR__.'/../routes/api.php',
         apiPrefix: 'api/v1',
         commands: __DIR__.'/../routes/console.php',
-        health: '/up',
+        health: '/api/v1/up',
     )
+    ->withHealthCheck(function () {
+        return [
+            'database' => \Illuminate\Support\Facades\DB::connection()->getPdo() ? 'ok' : 'error',
+            'cache' => \Illuminate\Support\Facades\Cache::driver() ? 'ok' : 'error',
+        ];
+    })
     ->withMiddleware(function (Middleware $middleware): void {
         $middleware->statefulApi();
         $middleware->append(ApiErrorSchemaMiddleware::class);
