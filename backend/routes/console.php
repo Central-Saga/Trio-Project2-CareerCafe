@@ -23,3 +23,7 @@ Schedule::command('slots:generate')
     ->dailyAt('00:05')
     ->timezone('UTC')
     ->withoutOverlapping(120);
+
+Schedule::command('queue:prune-failed')
+    ->daily()
+    ->timezone('UTC');

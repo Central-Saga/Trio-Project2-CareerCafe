@@ -51,6 +51,12 @@ services:
     <<: *backend-app
     command: ["php", "artisan", "schedule:work"]
 
+  worker:
+    <<: *backend-app
+    command: ["php", "artisan", "queue:work"]
+    depends_on:
+      - backend
+
   frontend:
     build:
       context: ./frontend
