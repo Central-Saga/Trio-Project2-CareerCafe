@@ -316,7 +316,7 @@ setError("");
       availabilities,
     };
 
-    console.log("Sending availability payload:", payload);
+    // console.log("Sending availability payload:", payload);
 
     setSaving(true);
 
@@ -334,7 +334,7 @@ setError("");
         .json()
         .catch(() => null)) as SaveResponse | null;
 
-      console.log("Availability save response:", result);
+      // console.log("Availability save response:", result);
 
       if (!response.ok) {
         /*
