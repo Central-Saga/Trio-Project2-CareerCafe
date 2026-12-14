@@ -19,6 +19,12 @@ class MentorApplicationDocument extends Model
         'file_size',
     ];
 
+    protected $casts = [
+        'file_size' => 'integer',
+        'created_at' => 'datetime',
+        'updated_at' => 'datetime',
+    ];
+
     /**
      * Relasi ke pengajuan mentor.
      */
