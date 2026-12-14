@@ -22,6 +22,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $seedPassword = (string) env('SEED_PASSWORD', 'password123');
+
         $industries = [
             'Technology' => 'Software development and information technology.',
             'Design' => 'Product, user experience, and visual design.',
@@ -77,15 +79,14 @@ class DatabaseSeeder extends Seeder
             )->id;
         }
 
-        User::query()->updateOrCreate(
+        $admin = User::query()->updateOrCreate(
             ['email' => 'admin@careercafe.test'],
             [
                 'name' => 'Career Cafe Admin',
-                'password' => Hash::make('password123'),
-                'role' => 'admin',
-                'status' => 'active',
+                'password' => Hash::make($seedPassword),
             ],
         );
+        $admin->forceFill(['role' => 'admin', 'status' => 'active'])->save();
 
         $mentors = [
             [
@@ -145,11 +146,10 @@ class DatabaseSeeder extends Seeder
                 ['email' => $mentorData['email']],
                 [
                     'name' => $mentorData['name'],
-                    'password' => Hash::make('password123'),
-                    'role' => 'mentor',
-                    'status' => 'active',
+                    'password' => Hash::make($seedPassword),
                 ],
             );
+            $mentor->forceFill(['role' => 'mentor', 'status' => 'active'])->save();
             $mentorUsers[$mentorData['email']] = $mentor;
 
             Profile::query()->updateOrCreate(
@@ -181,20 +181,19 @@ class DatabaseSeeder extends Seeder
             ['email' => 'trioriawan@example.com'],
             [
                 'name' => 'Trio Riawan',
-                'password' => Hash::make('password123'),
-                'role' => 'mentee',
-                'status' => 'active',
+                'password' => Hash::make($seedPassword),
             ],
         );
+        $mentee->forceFill(['role' => 'mentee', 'status' => 'active'])->save();
+
         $mentorApplicant = User::query()->updateOrCreate(
             ['email' => 'mentee@careercafe.test'],
             [
                 'name' => 'Demo Mentor Applicant',
-                'password' => Hash::make('password123'),
-                'role' => 'mentee',
-                'status' => 'active',
+                'password' => Hash::make($seedPassword),
             ],
         );
+        $mentorApplicant->forceFill(['role' => 'mentee', 'status' => 'active'])->save();
 
         foreach ([$mentee, $mentorApplicant] as $user) {
             Profile::query()->updateOrCreate(
@@ -348,6 +347,6 @@ class DatabaseSeeder extends Seeder
         );
 
         $this->command?->info('Career Cafe demo data seeded or updated.');
-        $this->command?->info('Demo accounts use the password: password123');
+        $this->command?->info("Demo accounts use the password: {$seedPassword}");
     }
 }

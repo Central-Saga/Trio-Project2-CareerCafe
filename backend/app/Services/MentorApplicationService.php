@@ -172,11 +172,14 @@ class MentorApplicationService
                 );
             }
 
-            $user->update([
+            /*
+             * Role/status tidak fillable. Gunakan forceFill untuk penugasan aman.
+             */
+            $user->forceFill([
                 'name' => $application->full_name,
                 'role' => 'mentor',
                 'status' => 'active',
-            ]);
+            ])->save();
 
             Profile::query()->updateOrCreate(
                 ['user_id' => $user->id],
