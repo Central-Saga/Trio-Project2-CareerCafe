@@ -2,6 +2,7 @@
 FROM php:8.4-cli-alpine AS build
 
 RUN apk add --no-cache \
+        $PHPIZE_DEPS \
         libpq-dev \
         libxml2-dev \
         oniguruma-dev \
@@ -10,7 +11,10 @@ RUN apk add --no-cache \
     && docker-php-ext-install \
         pdo_pgsql \
         mbstring \
-        xml
+        xml \
+    && pecl install redis \
+    && docker-php-ext-enable redis \
+    && apk del $PHPIZE_DEPS
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
@@ -23,13 +27,17 @@ RUN composer install --no-dev --optimize-autoloader
 FROM php:8.4-cli-alpine
 
 RUN apk add --no-cache \
+        $PHPIZE_DEPS \
         libpq-dev \
         libxml2-dev \
         oniguruma-dev \
     && docker-php-ext-install \
         pdo_pgsql \
         mbstring \
-        xml
+        xml \
+    && pecl install redis \
+    && docker-php-ext-enable redis \
+    && apk del $PHPIZE_DEPS
 
 WORKDIR /var/www/html
 
