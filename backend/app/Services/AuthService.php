@@ -26,9 +26,17 @@ class AuthService
                 'name' => $validated['name'],
                 'email' => $validated['email'],
                 'password' => Hash::make($validated['password']),
+            ]);
+
+            /*
+             * Role dan status tidak fillable demi keamanan mass assignment.
+             * Nilai ini hanya berasal dari RegisterRequest (mentee/mentor)
+             * sehingga ditulis eksplisit lewat forceFill.
+             */
+            $user->forceFill([
                 'role' => $role,
                 'status' => 'active',
-            ]);
+            ])->save();
 
             $user->profile()->create([
                 'timezone' => 'Asia/Jakarta',

@@ -1,0 +1,41 @@
+version: 1
+name: Career Café
+repo: Central-Saga/Trio-Project2-CareerCafe
+
+stack:
+  backend: laravel
+  frontend: nextjs
+  database: postgres
+  cache: redis
+
+paths:
+  backend: backend
+  frontend: frontend
+  prd: docs/PRD.md
+  audit: docs/AUDIT.md
+  api_docs: docs/API.md
+  compose: docker-compose.yml
+
+services:
+  backend:
+    url: http://localhost:8000
+    api_prefix: /api/v1
+    health: /api/v1/up
+  frontend:
+    url: http://localhost:3000
+
+auth:
+  type: sanctum
+  csrf_endpoint: /sanctum/csrf-cookie
+  login_endpoint: /api/v1/login
+  logout_endpoint: /api/v1/logout
+  me_endpoint: /api/v1/me
+  seed_password_env: SEED_PASSWORD
+
+seed_accounts:
+  - role: admin
+    email: admin@careercafe.test
+  - role: mentor
+    email: rian.pratama@careercafe.test
+  - role: mentee
+    email: trioriawan@example.com
