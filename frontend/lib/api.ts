@@ -1,10 +1,12 @@
-const DEFAULT_API_URL = "http://localhost:8000/api/v1";
+import {
+  parseCookie,
+  resolveApiBaseUrl,
+  resolveApiOrigin,
+} from "./api-config.mjs";
 
-export const API_BASE_URL = (
-  process.env.NEXT_PUBLIC_API_URL?.trim() || DEFAULT_API_URL
-).replace(/\/+$/, "");
+export const API_BASE_URL = resolveApiBaseUrl(process.env.NEXT_PUBLIC_API_URL);
 
-export const API_ORIGIN = API_BASE_URL.replace(/\/api(?:\/.*)?$/i, "");
+export const API_ORIGIN = resolveApiOrigin(API_BASE_URL);
 
 const AUTH_STORAGE_KEYS = [
   "user_name",
@@ -19,11 +21,7 @@ function getCookie(name: string): string {
     return "";
   }
 
-  const value = document.cookie
-    .split("; ")
-    .find((cookie) => cookie.startsWith(`${name}=`));
-
-  return value ? decodeURIComponent(value.split("=")[1] ?? "") : "";
+  return parseCookie(document.cookie, name);
 }
 
 function clearStoredAuthentication(): void {
