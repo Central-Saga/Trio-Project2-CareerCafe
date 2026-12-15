@@ -161,3 +161,66 @@ test('apiErrorSchema validates error response', () => {
   assert.equal(result.success, false);
   assert.ok(result.errors?.email.includes('Email already exists'));
 });
+
+test('sessionSchema validates mentoring session', () => {
+  const result = validateResponse(sessionSchema, {
+    id: 1,
+    mentor_id: 2,
+    mentee_id: 3,
+    topic: 'Career planning',
+    message: 'Discuss career path',
+    duration: 45,
+    meeting_type: 'online',
+    meeting_link: 'https://meet.google.com/abc-defg-hij',
+    meeting_location: null,
+    status: 'completed',
+    booked_slot: {
+      id: 5,
+      mentor_id: 2,
+      date: '2030-01-07',
+      start_time: '10:00:00',
+      end_time: '10:45:00',
+      status: 'booked',
+    },
+    mentor: {
+      id: 2,
+      name: 'Mentor Name',
+      profile: { job_title: 'Engineer', company: 'TechCo' },
+    },
+    mentee: {
+      id: 3,
+      name: 'Mentee Name',
+      profile: { job_title: 'Student', company: null },
+    },
+    feedback: { id: 9, rating: 5, comment: 'Great session' },
+  });
+  assert.equal(result.status, 'completed');
+  assert.equal(result.feedback.rating, 5);
+});
+
+test('postSchema validates community post', () => {
+  const result = validateResponse(postSchema, {
+    id: 1,
+    user_id: 2,
+    title: 'Career Story',
+    content: 'My career journey',
+    category: 'Career Story',
+    status: 'published',
+    created_at: '2026-01-01T00:00:00.000Z',
+    updated_at: '2026-01-01T00:00:00.000Z',
+    deleted_at: null,
+    user: {
+      id: 2,
+      name: 'Author',
+      email: 'author@example.com',
+      role: 'mentee',
+      profile: {
+        job_title: 'Student',
+        company: null,
+        profile_photo: null,
+      },
+    },
+  });
+  assert.equal(result.title, 'Career Story');
+  assert.equal(result.user.role, 'mentee');
+});
