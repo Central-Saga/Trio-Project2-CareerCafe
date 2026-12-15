@@ -370,7 +370,7 @@ router.push("/login");
   if (loadingJob) {
     return (
       <div className="min-h-screen bg-[#FCFBF8] font-sans text-[#2C1E16]">
-        <main className="mx-auto max-w-4xl px-6 pb-20 pt-10">
+        <main className="mx-auto max-w-4xl px-6 pb-20 pt-10" id="main-content">
           <div className="h-5 w-48 animate-pulse rounded bg-gray-200" />
 
           <div className="mt-7 rounded-[30px] border border-gray-100 bg-white p-7 shadow-sm sm:p-8">
@@ -403,9 +403,9 @@ router.push("/login");
   if (!job) {
     return (
       <div className="min-h-screen bg-[#FCFBF8] font-sans text-[#2C1E16]">
-        <main className="mx-auto max-w-3xl px-6 py-12 md:py-16">
+        <main className="mx-auto max-w-3xl px-6 py-12 md:py-16" id="main-content">
           <div className="rounded-[30px] border border-red-100 bg-white p-8 text-center shadow-sm">
-            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-500">
+            <p className="text-sm font-bold uppercase tracking-[0.18em] text-red-700">
               Job unavailable
             </p>
             <h1 className="mt-4 text-3xl font-extrabold text-[#2C1E16]">
@@ -430,7 +430,10 @@ router.push("/login");
           NAVBAR
       ==================================================== */}
 
-      <nav className="sticky top-0 z-50 flex items-center justify-between border-b border-gray-100 bg-white px-6 py-4 md:px-8">
+      <nav
+        aria-label="Navigasi halaman lamaran"
+        className="sticky top-0 z-50 flex items-center justify-between border-b border-gray-100 bg-white px-6 py-4 md:px-8"
+      >
         <button
           type="button"
           onClick={() => router.push("/")}
@@ -525,7 +528,7 @@ router.push("/login");
           CONTENT
       ==================================================== */}
 
-      <main className="mx-auto max-w-3xl px-6 py-10 md:py-14">
+      <main className="mx-auto max-w-3xl px-6 py-10 md:py-14" id="main-content">
         {/* BACK */}
         <Reveal>
           <button
@@ -592,7 +595,9 @@ router.push("/login");
 
             {/* ERROR */}
             {error && (
-              <div className="mb-5 rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-medium leading-relaxed text-red-700">
+              <div
+                role="alert"
+                aria-live="assertive" className="mb-5 rounded-2xl border border-red-100 bg-red-50 px-4 py-3 text-sm font-medium leading-relaxed text-red-700">
                 {error}
               </div>
             )}
@@ -605,7 +610,7 @@ router.push("/login");
                   className="mb-2 block text-sm font-bold text-[#2C1E16]"
                 >
                   Full Name
-                  <span className="ml-1 text-red-500">*</span>
+                  <span className="ml-1 text-red-700">*</span>
                 </label>
 
                 <input
@@ -617,7 +622,7 @@ router.push("/login");
                   }
                   placeholder="Enter your full name"
                   required
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-400 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
                 />
               </div>
 
@@ -628,7 +633,7 @@ router.push("/login");
                   className="mb-2 block text-sm font-bold text-[#2C1E16]"
                 >
                   Email
-                  <span className="ml-1 text-red-500">*</span>
+                  <span className="ml-1 text-red-700">*</span>
                 </label>
 
                 <input
@@ -640,7 +645,7 @@ router.push("/login");
                   }
                   placeholder="name@example.com"
                   required
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-400 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
                 />
               </div>
 
@@ -661,7 +666,7 @@ router.push("/login");
                     handleChange("phone", event.target.value)
                   }
                   placeholder="081234567890"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-400 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
                 />
               </div>
 
@@ -672,7 +677,7 @@ router.push("/login");
                   className="mb-2 block text-sm font-bold text-[#2C1E16]"
                 >
                   CV / Resume
-                  <span className="ml-1 text-red-500">*</span>
+                  <span className="ml-1 text-red-700">*</span>
                 </label>
 
                 {!cvFile ? (
@@ -692,7 +697,7 @@ router.push("/login");
                       Click to select a PDF file
                     </p>
 
-                    <p className="mt-3 text-[10px] font-semibold text-gray-400">
+                    <p className="mt-3 text-[10px] font-semibold text-gray-600">
                       PDF • max 5 MB
                     </p>
 
@@ -733,7 +738,7 @@ router.push("/login");
                   </div>
                 )}
 
-                <p className="mt-2 text-[10px] leading-5 text-gray-400">
+                <p className="mt-2 text-[10px] leading-5 text-gray-600">
                   Your resume will be saved with your application and used
                   during the selection process.
                 </p>
@@ -746,7 +751,7 @@ router.push("/login");
                   className="mb-2 block text-sm font-bold text-[#2C1E16]"
                 >
                   Portfolio
-                  <span className="ml-1 font-normal text-gray-400">
+                  <span className="ml-1 font-normal text-gray-600">
                     (optional)
                   </span>
                 </label>
@@ -759,7 +764,7 @@ router.push("/login");
                     handleChange("portfolio_url", event.target.value)
                   }
                   placeholder="https://github.com/username"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-400 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
                 />
               </div>
 
@@ -770,7 +775,7 @@ router.push("/login");
                   className="mb-2 block text-sm font-bold text-[#2C1E16]"
                 >
                   Cover Letter
-                  <span className="ml-1 font-normal text-gray-400">
+                  <span className="ml-1 font-normal text-gray-600">
                     (optional)
                   </span>
                 </label>
@@ -783,7 +788,7 @@ router.push("/login");
                   }
                   placeholder="Briefly explain why you are interested in this role..."
                   rows={7}
-                  className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm leading-relaxed outline-none transition-all placeholder:text-gray-400 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                  className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm leading-relaxed outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
                 />
               </div>
 
@@ -840,7 +845,12 @@ router.push("/login");
       ==================================================== */}
 
       {success && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2C1E16]/40 px-6 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2C1E16]/40 px-6 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="application-success-title"
+        >
           <div className="w-full max-w-md animate-[modalIn_0.35s_ease-out] rounded-[30px] border border-white/80 bg-white p-7 text-center shadow-[0_25px_80px_rgba(44,30,22,0.22)] sm:p-9">
             {/* SUCCESS ICON */}
             <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-[#E8F0E8]">
@@ -850,7 +860,7 @@ router.push("/login");
             </div>
 
             {/* TITLE */}
-            <h2 className="mt-6 text-2xl font-extrabold tracking-tight text-[#2C1E16]">
+            <h2 id="application-success-title" className="mt-6 text-2xl font-extrabold tracking-tight text-[#2C1E16]">
               Application Submitted!
             </h2>
 
@@ -869,7 +879,7 @@ router.push("/login");
             </div>
 
             {/* INFO */}
-            <p className="mt-4 text-xs leading-5 text-gray-400">
+            <p className="mt-4 text-xs leading-5 text-gray-600">
               Your application is awaiting the next step. You can track its
               progress on the My Applications page.
             </p>

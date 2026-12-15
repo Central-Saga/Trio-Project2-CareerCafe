@@ -287,7 +287,7 @@ setLoading(true);
 
   return (
     <div className="min-h-screen overflow-x-hidden bg-[#FCFBF8] text-[#2C1E16]">
-      <main className="mx-auto max-w-[1500px] px-5 py-7 sm:px-7 xl:px-10">
+      <main className="mx-auto max-w-[1500px] px-5 py-7 sm:px-7 xl:px-10" id="main-content">
         {/* =================================================
             HERO
         ================================================== */}
@@ -404,6 +404,8 @@ setLoading(true);
         <AnimatePresence initial={false} mode="wait">
           {error && (
             <motion.div
+              role="alert"
+              aria-live="assertive"
               key={error}
               initial={
                 shouldReduceMotion
@@ -461,7 +463,7 @@ setLoading(true);
                     duration: 0.35,
                     ease: EASE,
                   }}
-                  className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-white text-red-500 shadow-sm"
+                  className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-white text-red-700 shadow-sm"
                 >
                   <AlertIcon />
                 </motion.span>
@@ -533,7 +535,7 @@ setLoading(true);
           >
             <div className="flex items-center justify-between gap-3">
               <div>
-                <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-400">
+                <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-600">
                   Calendar
                 </p>
 
@@ -627,7 +629,7 @@ setLoading(true);
               {["SUN", "MON", "TUE", "WED", "THU", "FRI", "SAT"].map((day) => (
                 <div
                   key={day}
-                  className="py-2 text-center text-[9px] font-extrabold tracking-[0.08em] text-gray-400"
+                  className="py-2 text-center text-[9px] font-extrabold tracking-[0.08em] text-gray-600"
                 >
                   {day}
                 </div>
@@ -699,7 +701,7 @@ setLoading(true);
                     <span
                       className={[
                         "relative z-10",
-                        cell.current ? "text-gray-700" : "text-gray-300",
+                        cell.current ? "text-gray-700" : "text-gray-500",
                         active ? "text-white" : "",
                       ].join(" ")}
                     >
@@ -750,7 +752,7 @@ setLoading(true);
               })}
             </div>
 
-            <div className="mt-6 flex flex-wrap gap-4 text-[10px] font-bold text-gray-400">
+            <div className="mt-6 flex flex-wrap gap-4 text-[10px] font-bold text-gray-600">
               <div className="flex items-center gap-2">
                 <span className="h-2 w-2 rounded-full bg-[#D28B4E]" />
                 Session
@@ -789,7 +791,7 @@ setLoading(true);
             }}
             className="rounded-[30px] border border-[#E2E1DD] bg-white p-6 shadow-[0_12px_32px_rgba(44,30,22,0.035)] sm:p-7"
           >
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-400">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-600">
               Selected Day
             </p>
 
@@ -942,7 +944,7 @@ setLoading(true);
           className="mt-7 rounded-[30px] border border-[#E2E1DD] bg-white p-6 shadow-[0_12px_32px_rgba(44,30,22,0.035)] sm:p-7"
         >
           <div className="mb-6">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-400">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-600">
               Agenda
             </p>
 
@@ -1134,12 +1136,12 @@ function ScheduleCard({
             {session.topic}
           </p>
 
-          <p className="mt-3 text-xs font-bold text-gray-400">
+          <p className="mt-3 text-xs font-bold text-gray-600">
             {formatTime(getSlot(session)?.start_time)} -{" "}
             {formatTime(getSlot(session)?.end_time)} WITA
           </p>
 
-          <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-bold text-gray-400">
+          <div className="mt-2 flex flex-wrap gap-2 text-[10px] font-bold text-gray-600">
             {session.duration && <span>{session.duration} minutes</span>}
 
             {session.meeting_type && <span>{session.meeting_type}</span>}
@@ -1264,7 +1266,7 @@ function LoadingPage() {
             delay: 0.15,
             duration: 0.35,
           }}
-          className="mt-4 text-xs font-bold text-gray-400"
+          className="mt-4 text-xs font-bold text-gray-600"
         >
           Loading your schedule...
         </motion.p>

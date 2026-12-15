@@ -206,7 +206,7 @@ setActionLoading(session.id);
   };
 
   return (
-    <main className="mx-auto max-w-[1500px] px-5 py-7 sm:px-7 xl:px-10">
+    <main className="mx-auto max-w-[1500px] px-5 py-7 sm:px-7 xl:px-10" id="main-content">
       <section className="mentor-reveal rounded-[30px] border border-[#DCEAE7] bg-gradient-to-br from-[#EEF8F7] via-white to-[#F7F4EC] p-6 shadow-[0_15px_40px_rgba(62,141,139,0.05)] sm:p-8">
         <span className="inline-flex rounded-full bg-[#E6F4F3] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#377E7D]">
           Sessions
@@ -229,7 +229,9 @@ setActionLoading(session.id);
       )}
 
       {error && (
-        <div className="mentor-reveal mt-5 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">
+        <div
+          role="alert"
+          aria-live="assertive" className="mentor-reveal mt-5 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">
           {error}
         </div>
       )}
@@ -330,7 +332,7 @@ setActionLoading(session.id);
                         {session.topic}
                       </p>
 
-                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-gray-400">
+                      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-semibold text-gray-600">
                         <span>{formatDate(session)}</span>
 
                         <span>

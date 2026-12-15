@@ -529,7 +529,7 @@ try {
   }
 
   return (
-    <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-14 pt-7 text-[#302923] sm:px-7 lg:px-9 xl:px-10">
+    <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-14 pt-7 text-[#302923] sm:px-7 lg:px-9 xl:px-10" id="main-content">
       <div className="mx-auto max-w-[1460px]">
         <motion.section
           initial={shouldReduceMotion ? false : { opacity: 0, y: 22 }}
@@ -597,6 +597,8 @@ try {
 
         {error && (
           <motion.div
+            role="alert"
+            aria-live="assertive"
             initial={shouldReduceMotion ? false : { opacity: 0, y: -8 }}
             animate={
               shouldReduceMotion ? undefined : { opacity: 1, y: 0 }
@@ -1058,7 +1060,12 @@ function SessionDetailModal({
     : "";
 
   return (
-    <div className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#2C251F]/45 p-4 backdrop-blur-sm sm:p-6">
+    <div
+      className="fixed inset-0 z-[80] flex items-center justify-center overflow-y-auto bg-[#2C251F]/45 p-4 backdrop-blur-sm sm:p-6"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="session-detail-title"
+    >
       <motion.div
         initial={
           shouldReduceMotion
@@ -1082,7 +1089,7 @@ function SessionDetailModal({
                 Session detail
               </p>
 
-              <h2 className="mt-1 text-2xl font-black tracking-[-0.04em] text-[#342C26]">
+              <h2 id="session-detail-title" className="mt-1 text-2xl font-black tracking-[-0.04em] text-[#342C26]">
                 {session.topic || "Untitled session"}
               </h2>
 
@@ -1367,7 +1374,12 @@ function CompleteModal({
   const shouldReduceMotion = useReducedMotion();
 
   return (
-    <div className="fixed inset-0 z-[90] flex items-center justify-center bg-[#2C251F]/45 p-4 backdrop-blur-sm">
+    <div
+      className="fixed inset-0 z-[90] flex items-center justify-center bg-[#2C251F]/45 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="complete-session-title"
+    >
       <motion.div
         initial={
           shouldReduceMotion
@@ -1386,7 +1398,7 @@ function CompleteModal({
           <CheckIcon />
         </div>
 
-        <h2 className="mt-5 text-xl font-black tracking-[-0.03em] text-[#342C26]">
+        <h2 id="complete-session-title" className="mt-5 text-xl font-black tracking-[-0.03em] text-[#342C26]">
           Mark session as completed?
         </h2>
 
@@ -1434,7 +1446,7 @@ function CompleteModal({
 
 function LoadingScreen() {
   return (
-    <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC] px-6">
+    <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC] px-6" id="main-content">
       <div className="flex flex-col items-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF3ED]">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#D9E2D7] border-t-[#607E64]" />

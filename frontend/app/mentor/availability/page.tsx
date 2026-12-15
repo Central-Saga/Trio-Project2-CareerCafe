@@ -411,7 +411,7 @@ setError("");
           }
         `}</style>
 
-        <main className="flex min-h-[calc(100vh-76px)] items-center justify-center bg-[#FCFBF8]">
+        <main className="flex min-h-[calc(100vh-76px)] items-center justify-center bg-[#FCFBF8]" id="main-content">
           <div
             className="flex flex-col items-center"
             style={{
@@ -420,7 +420,7 @@ setError("");
           >
             <div className="h-10 w-10 animate-spin rounded-full border-4 border-[#E5DEED] border-t-[#8B6FB5]" />
 
-            <p className="mt-4 text-xs font-bold text-gray-400">
+            <p className="mt-4 text-xs font-bold text-gray-600">
               Loading availability...
             </p>
           </div>
@@ -501,7 +501,7 @@ setError("");
           PAGE
       ====================================================== */}
 
-      <main className="mx-auto max-w-[1200px] px-5 py-7 sm:px-7 xl:px-10">
+      <main className="mx-auto max-w-[1200px] px-5 py-7 sm:px-7 xl:px-10" id="main-content">
         {/* ===================================================
             HERO
         ==================================================== */}
@@ -529,7 +529,7 @@ setError("");
             </div>
 
             <div className="group rounded-2xl bg-white px-5 py-4 shadow-[0_10px_24px_rgba(44,30,22,0.05)] transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_16px_30px_rgba(44,30,22,0.08)]">
-              <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-gray-400">
+              <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-gray-600">
                 Active days
               </p>
 
@@ -546,6 +546,8 @@ setError("");
 
         {error && (
           <div
+            role="alert"
+            aria-live="assertive"
             className="mt-5 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold leading-6 text-red-700"
             style={{
               animation:
@@ -584,7 +586,7 @@ setError("");
           }}
         >
           <div className="mb-6">
-            <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-400">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-600">
               Weekly Template
             </p>
 
@@ -638,7 +640,7 @@ setError("");
                         "group-hover:scale-[1.07] group-hover:-rotate-1",
                         day.enabled
                           ? "bg-[#8B6FB5] text-white shadow-[0_10px_22px_rgba(139,111,181,0.22)]"
-                          : "bg-[#F0EEE8] text-gray-400 group-hover:bg-[#ECE8F1] group-hover:text-[#8B6FB5]",
+                          : "bg-[#F0EEE8] text-gray-600 group-hover:bg-[#ECE8F1] group-hover:text-[#8B6FB5]",
                       ].join(" ")}
                     >
                       {getInitials(day.short_label)}
@@ -654,7 +656,7 @@ setError("");
                           "mt-0.5 text-[11px] font-semibold transition-colors duration-300",
                           day.enabled
                             ? "text-[#8B6FB5]"
-                            : "text-gray-400 group-hover:text-[#857B93]",
+                            : "text-gray-600 group-hover:text-[#857B93]",
                         ].join(" ")}
                       >
                         {day.enabled ? "Available for booking" : "Unavailable"}
@@ -670,7 +672,7 @@ setError("");
                         "group-hover:scale-105",
                         day.enabled
                           ? "bg-[#F0EAF8] text-[#8B6FB5]"
-                          : "bg-[#F0EEE8] text-gray-300 group-hover:bg-[#ECE8F1] group-hover:text-[#B7A8C6]",
+                          : "bg-[#F0EEE8] text-gray-500 group-hover:bg-[#ECE8F1] group-hover:text-[#B7A8C6]",
                       ].join(" ")}
                     >
                       {day.enabled ? (
@@ -704,7 +706,7 @@ setError("");
                     <div>
                       <label
                         htmlFor={`start-${day.day_of_week}`}
-                        className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.1em] text-gray-400"
+                        className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.1em] text-gray-600"
                       >
                         Start
                       </label>
@@ -717,14 +719,14 @@ setError("");
                           updateTime(index, "start_time", event.target.value)
                         }
                         disabled={!day.enabled}
-                        className="w-[105px] cursor-pointer rounded-xl border border-[#DDD9D0] bg-white px-3 py-2.5 text-sm font-bold text-gray-700 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CDBEE2] hover:shadow-[0_8px_18px_rgba(88,69,111,0.06)] focus:-translate-y-0.5 focus:border-[#8B6FB5] focus:ring-4 focus:ring-[#8B6FB5]/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-300 disabled:hover:translate-y-0 disabled:hover:border-[#DDD9D0] disabled:hover:shadow-none"
+                        className="w-[105px] cursor-pointer rounded-xl border border-[#DDD9D0] bg-white px-3 py-2.5 text-sm font-bold text-gray-700 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CDBEE2] hover:shadow-[0_8px_18px_rgba(88,69,111,0.06)] focus:-translate-y-0.5 focus:border-[#8B6FB5] focus:ring-4 focus:ring-[#8B6FB5]/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500 disabled:hover:translate-y-0 disabled:hover:border-[#DDD9D0] disabled:hover:shadow-none"
                       />
                     </div>
 
                     <div>
                       <label
                         htmlFor={`end-${day.day_of_week}`}
-                        className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.1em] text-gray-400"
+                        className="mb-1 block text-[10px] font-extrabold uppercase tracking-[0.1em] text-gray-600"
                       >
                         End
                       </label>
@@ -737,7 +739,7 @@ setError("");
                           updateTime(index, "end_time", event.target.value)
                         }
                         disabled={!day.enabled}
-                        className="w-[105px] cursor-pointer rounded-xl border border-[#DDD9D0] bg-white px-3 py-2.5 text-sm font-bold text-gray-700 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CDBEE2] hover:shadow-[0_8px_18px_rgba(88,69,111,0.06)] focus:-translate-y-0.5 focus:border-[#8B6FB5] focus:ring-4 focus:ring-[#8B6FB5]/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-300 disabled:hover:translate-y-0 disabled:hover:border-[#DDD9D0] disabled:hover:shadow-none"
+                        className="w-[105px] cursor-pointer rounded-xl border border-[#DDD9D0] bg-white px-3 py-2.5 text-sm font-bold text-gray-700 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CDBEE2] hover:shadow-[0_8px_18px_rgba(88,69,111,0.06)] focus:-translate-y-0.5 focus:border-[#8B6FB5] focus:ring-4 focus:ring-[#8B6FB5]/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500 disabled:hover:translate-y-0 disabled:hover:border-[#DDD9D0] disabled:hover:shadow-none"
                       />
                     </div>
                   </div>
@@ -748,7 +750,7 @@ setError("");
                 <div
                   className={[
                     "mt-3 flex items-center gap-2 text-[10px] font-bold transition-colors duration-300 sm:hidden",
-                    day.enabled ? "text-[#8B6FB5]" : "text-gray-400",
+                    day.enabled ? "text-[#8B6FB5]" : "text-gray-600",
                   ].join(" ")}
                 >
                   <span
@@ -810,7 +812,12 @@ setError("");
       ====================================================== */}
 
       {showSuccessPopup && (
-        <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/30 px-5 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[200] flex items-center justify-center bg-black/30 px-5 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="availability-success-title"
+        >
           <div
             className="w-full max-w-sm rounded-[28px] bg-white p-7 text-center shadow-2xl"
             style={{
@@ -837,7 +844,7 @@ setError("");
               </svg>
             </div>
 
-            <h2 className="mt-5 text-xl font-extrabold text-[#2C1E16]">
+            <h2 id="availability-success-title" className="mt-5 text-xl font-extrabold text-[#2C1E16]">
               Availability berhasil!
             </h2>
 

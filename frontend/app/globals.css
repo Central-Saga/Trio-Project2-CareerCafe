@@ -24,3 +24,27 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+/* Visible keyboard focus for every interactive element. */
+:focus-visible {
+  outline: 3px solid #1e3f20;
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+/* Keep focus ring visible on dark surfaces. */
+.bg-\[\#1E3F20\]:focus-visible,
+.bg-\[\#241D18\]:focus-visible {
+  outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

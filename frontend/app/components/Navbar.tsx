@@ -17,6 +17,7 @@ export default function Navbar() {
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
 
   const profileRef = useRef<HTMLDivElement>(null);
+  const logoutTriggerRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
     const loadUserData = () => {
@@ -54,6 +55,24 @@ export default function Navbar() {
       document.removeEventListener("mousedown", handleClickOutside);
     };
   }, []);
+
+  // Escape closes logout dialog and returns focus to the trigger button.
+  useEffect(() => {
+    if (!isLogoutModalOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsLogoutModalOpen(false);
+        logoutTriggerRef.current?.focus();
+      }
+    };
+
+    document.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      document.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [isLogoutModalOpen]);
 
   const handleLogout = async () => {
     try {
@@ -172,7 +191,10 @@ try {
           NAVBAR
       ====================================================== */}
 
-      <nav className="sticky top-0 z-50 border-b border-gray-100 bg-white">
+      <nav
+        aria-label="Navigasi utama"
+        className="sticky top-0 z-50 border-b border-gray-100 bg-white"
+      >
         <div className="relative mx-auto flex h-[78px] w-full max-w-[1500px] items-center px-8">
           {/* =================================================
               LOGO
@@ -407,6 +429,7 @@ try {
 
                   <button
                     type="button"
+                    ref={logoutTriggerRef}
                     onClick={() => {
                       setIsProfileOpen(false);
                       setIsLogoutModalOpen(true);
@@ -475,10 +498,15 @@ try {
       ====================================================== */}
 
       {isLogoutModalOpen && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-black/40 px-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="logout-modal-title"
+        >
           <div className="w-full max-w-md overflow-hidden rounded-3xl bg-white shadow-2xl">
             <div className="px-6 pb-2 pt-7 text-center">
-              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-500">
+              <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-red-50 text-red-700">
                 <svg
                   width="30"
                   height="30"
@@ -510,7 +538,7 @@ try {
                 </svg>
               </div>
 
-              <h2 className="text-xl font-extrabold text-[#2C1E16]">
+              <h2 id="logout-modal-title" className="text-xl font-extrabold text-[#2C1E16]">
                 Log out of your account?
               </h2>
 

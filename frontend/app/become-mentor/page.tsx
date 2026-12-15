@@ -476,7 +476,7 @@ export default function BecomeMentorPage() {
 
   if (loading) {
     return (
-      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FCFBF8] px-6">
+      <main className="relative flex min-h-screen items-center justify-center overflow-hidden bg-[#FCFBF8] px-6" id="main-content">
         <motion.div
           initial={{ opacity: 0, y: 14, scale: 0.97 }}
           animate={{ opacity: 1, y: 0, scale: 1 }}
@@ -535,7 +535,7 @@ export default function BecomeMentorPage() {
     <div className="min-h-screen overflow-x-hidden bg-[#FCFBF8] text-[#2C1E16]">
       <Navbar />
 
-      <main className="relative isolate">
+      <main className="relative isolate" id="main-content">
         {/* Soft background atmosphere */}
         <div className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-[700px] overflow-hidden">
           <motion.div
@@ -701,7 +701,7 @@ export default function BecomeMentorPage() {
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         <span className="h-2 w-2 rounded-full bg-[#1E3F20]" />
-                        <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gray-400">
+                        <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gray-600">
                           Latest Application
                         </p>
                       </div>
@@ -756,7 +756,7 @@ export default function BecomeMentorPage() {
                         transition={{ delay: 0.1, duration: 0.4 }}
                         className="mt-5 rounded-2xl border border-red-100 bg-red-50 p-4"
                       >
-                        <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-red-500">
+                        <p className="text-[10px] font-extrabold uppercase tracking-[0.12em] text-red-700">
                           Rejection Reason
                         </p>
 
@@ -805,7 +805,7 @@ export default function BecomeMentorPage() {
                     <p className="text-xs font-extrabold text-[#2C1E16]">
                       {label}
                     </p>
-                    <p className="mt-0.5 text-[10px] leading-4 text-gray-400">
+                    <p className="mt-0.5 text-[10px] leading-4 text-gray-600">
                       {description}
                     </p>
                   </div>
@@ -834,6 +834,8 @@ export default function BecomeMentorPage() {
 
             {error && (
               <motion.div
+                role="alert"
+                aria-live="assertive"
                 key="error"
                 initial={
                   shouldReduceMotion
@@ -1229,7 +1231,7 @@ export default function BecomeMentorPage() {
                         atau klik area ini untuk memilih dokumen
                       </p>
 
-                      <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[10px] font-bold text-gray-400">
+                      <div className="mt-5 flex flex-wrap items-center justify-center gap-2 text-[10px] font-bold text-gray-600">
                         <span className="rounded-full bg-white px-3 py-1.5">
                           PDF
                         </span>
@@ -1315,7 +1317,7 @@ export default function BecomeMentorPage() {
                                       {document.file.name}
                                     </p>
 
-                                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-gray-400">
+                                    <div className="mt-1 flex flex-wrap items-center gap-2 text-[10px] font-semibold text-gray-600">
                                       <span>
                                         {formatFileSize(document.file.size)}
                                       </span>
@@ -1365,7 +1367,7 @@ export default function BecomeMentorPage() {
                                             scale: 0.96,
                                           }
                                     }
-                                    className="flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-xl border border-red-100 bg-red-50 text-xs font-bold text-red-500"
+                                    className="flex h-9 w-9 flex-shrink-0 cursor-pointer items-center justify-center rounded-xl border border-red-100 bg-red-50 text-xs font-bold text-red-700"
                                     aria-label={`Hapus ${document.file.name}`}
                                   >
                                     ×
@@ -1392,7 +1394,7 @@ export default function BecomeMentorPage() {
                           <p className="text-sm font-bold text-gray-500">
                             Belum ada dokumen yang dipilih
                           </p>
-                          <p className="mt-1 text-xs text-gray-400">
+                          <p className="mt-1 text-xs text-gray-600">
                             Upload minimal 1 bukti pengalaman untuk melanjutkan.
                           </p>
                         </motion.div>
@@ -1448,7 +1450,7 @@ export default function BecomeMentorPage() {
                       </div>
                     </div>
 
-                    <p className="text-[10px] leading-5 text-gray-400">
+                    <p className="text-[10px] leading-5 text-gray-600">
                       Dokumen digunakan untuk proses review admin dan tidak
                       ditampilkan sebagai file publik pada profil mentor.
                     </p>
@@ -1634,7 +1636,7 @@ function Field({
     <div>
       <label className="mb-2 block text-sm font-bold text-[#2C1E16]">
         {label}
-        {required && <span className="ml-1 text-red-500">*</span>}
+        {required && <span className="ml-1 text-red-700">*</span>}
       </label>
 
       <input
@@ -1645,11 +1647,13 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         required={required}
-        className="w-full rounded-2xl border border-[#DED7CB] bg-white px-4 py-3.5 text-sm font-medium text-gray-700 outline-none transition placeholder:text-gray-300 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
+        className="w-full rounded-2xl border border-[#DED7CB] bg-white px-4 py-3.5 text-sm font-medium text-gray-700 outline-none transition placeholder:text-gray-500 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
       />
 
       {error && (
-        <p className="mt-2 text-xs font-semibold text-red-600">{error}</p>
+        <p
+          role="alert"
+          aria-live="assertive" className="mt-2 text-xs font-semibold text-red-600">{error}</p>
       )}
     </div>
   );
@@ -1677,11 +1681,11 @@ function TextareaField({
       <div className="mb-2 flex items-center justify-between gap-4">
         <label className="block text-sm font-bold text-[#2C1E16]">
           {label}
-          {required && <span className="ml-1 text-red-500">*</span>}
+          {required && <span className="ml-1 text-red-700">*</span>}
         </label>
 
         {maxLength && (
-          <span className="text-xs font-semibold text-gray-400">
+          <span className="text-xs font-semibold text-gray-600">
             {value.length}/{maxLength}
           </span>
         )}
@@ -1694,11 +1698,13 @@ function TextareaField({
         required={required}
         maxLength={maxLength}
         rows={7}
-        className="w-full resize-none rounded-2xl border border-[#DED7CB] bg-white px-4 py-3.5 text-sm font-medium leading-7 text-gray-700 outline-none transition placeholder:text-gray-300 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
+        className="w-full resize-none rounded-2xl border border-[#DED7CB] bg-white px-4 py-3.5 text-sm font-medium leading-7 text-gray-700 outline-none transition placeholder:text-gray-500 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
       />
 
       {error && (
-        <p className="mt-2 text-xs font-semibold text-red-600">{error}</p>
+        <p
+          role="alert"
+          aria-live="assertive" className="mt-2 text-xs font-semibold text-red-600">{error}</p>
       )}
     </div>
   );

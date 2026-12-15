@@ -894,7 +894,7 @@ router.replace("/login");
     <div className="min-h-screen bg-[#FCFBF8] font-sans text-[#2C1E16]">
       <Navbar />
 
-      <main>
+      <main id="main-content">
         {/* =========================
             HERO
         ========================== */}
@@ -1030,7 +1030,11 @@ router.replace("/login");
 
           {error && (
             <Reveal className="mt-6">
-              <div className="rounded-2xl border border-[#EBCFCF] bg-[#FFF7F7] p-5">
+              <div
+                role="alert"
+                aria-live="assertive"
+                className="rounded-2xl border border-[#EBCFCF] bg-[#FFF7F7] p-5"
+              >
                 <p className="text-sm font-extrabold text-[#984F4F]">
                   Something went wrong
                 </p>
@@ -1459,7 +1463,12 @@ router.replace("/login");
       ========================== */}
 
       {selectedSession && (
-        <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2C1E16]/45 p-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2C1E16]/45 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="schedule-detail-title"
+        >
           <div
             className="absolute inset-0"
             onClick={() => setSelectedSession(null)}
@@ -1472,7 +1481,7 @@ router.replace("/login");
                   Session Detail
                 </p>
 
-                <h2 className="mt-1 text-xl font-black text-[#2C1E16]">
+                <h2 id="schedule-detail-title" className="mt-1 text-xl font-black text-[#2C1E16]">
                   Detail Jadwal
                 </h2>
               </div>
@@ -1759,7 +1768,12 @@ router.replace("/login");
       ========================== */}
 
       {ratingTarget && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#2C1E16]/50 p-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#2C1E16]/50 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="rating-modal-title"
+        >
           <div
             className="absolute inset-0"
             onClick={() => {
@@ -1775,7 +1789,7 @@ router.replace("/login");
                   Feedback Mentor
                 </p>
 
-                <h2 className="mt-1 text-xl font-black text-[#2C1E16]">
+                <h2 id="rating-modal-title" className="mt-1 text-xl font-black text-[#2C1E16]">
                   Beri Rating
                 </h2>
               </div>
@@ -1941,7 +1955,12 @@ router.replace("/login");
       ========================== */}
 
       {ratingSuccess && (
-        <div className="fixed inset-0 z-[130] flex items-center justify-center bg-[#2C1E16]/35 p-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[130] flex items-center justify-center bg-[#2C1E16]/35 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="rating-success-title"
+        >
           <div
             className="absolute inset-0"
             onClick={() => setRatingSuccess(false)}
@@ -1952,7 +1971,7 @@ router.replace("/login");
               <CheckCircleIcon size={34} />
             </div>
 
-            <h2 className="mt-5 text-xl font-black text-[#2C1E16]">
+            <h2 id="rating-success-title" className="mt-5 text-xl font-black text-[#2C1E16]">
               Rating saved successfully
             </h2>
 
@@ -1976,7 +1995,12 @@ router.replace("/login");
       ========================== */}
 
       {cancelTarget && (
-        <div className="fixed inset-0 z-[110] flex items-center justify-center bg-[#2C1E16]/45 p-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[110] flex items-center justify-center bg-[#2C1E16]/45 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="cancel-session-title"
+        >
           <div
             className="absolute inset-0"
             onClick={() => {
@@ -1988,7 +2012,7 @@ router.replace("/login");
               <CloseIcon size={20} />
             </div>
 
-            <h2 className="mt-5 text-xl font-black text-[#2C1E16]">
+            <h2 id="cancel-session-title" className="mt-5 text-xl font-black text-[#2C1E16]">
               Cancel this session?
             </h2>
 

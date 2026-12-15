@@ -222,7 +222,7 @@ localStorage.removeItem("user_name");
   const displayRole = user?.role || "admin";
 
   return (
-    <main className="min-h-[calc(100vh-72px)] bg-[#F3EAE0] px-4 py-6 text-[#302823] sm:px-6 lg:px-8">
+    <main className="min-h-[calc(100vh-72px)] bg-[#F3EAE0] px-4 py-6 text-[#302823] sm:px-6 lg:px-8" id="main-content">
       <div className="mx-auto max-w-6xl">
         {/* HERO */}
         <section className="admin-reveal rounded-[28px] border border-[#E6DDD2] bg-white p-6 shadow-[0_18px_50px_rgba(73,55,39,.06)] sm:p-8">
@@ -289,7 +289,9 @@ localStorage.removeItem("user_name");
             )}
 
             {error && (
-              <div className="flex items-center gap-3 rounded-2xl border border-[#E9CFCA] bg-[#FFF4F2] px-4 py-3 text-sm font-bold text-[#A95C53]">
+              <div
+                role="alert"
+                aria-live="assertive" className="flex items-center gap-3 rounded-2xl border border-[#E9CFCA] bg-[#FFF4F2] px-4 py-3 text-sm font-bold text-[#A95C53]">
                 <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-white text-sm shadow-sm">
                   !
                 </span>
@@ -770,6 +772,7 @@ function SettingRow({
         type="button"
         role="switch"
         aria-checked={checked}
+        aria-label={title}
         onClick={() => onChange(!checked)}
         className={[
           "relative mt-1 h-7 w-12 shrink-0 cursor-pointer rounded-full p-1 transition-all duration-300",

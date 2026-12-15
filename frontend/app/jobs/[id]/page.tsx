@@ -215,7 +215,7 @@ try {
       <div className="min-h-screen bg-[#FCFBF8] font-sans text-[#2C1E16]">
         <Navbar />
 
-        <main className="mx-auto max-w-5xl px-6 pb-20 pt-10">
+        <main className="mx-auto max-w-5xl px-6 pb-20 pt-10" id="main-content">
           {/* Back skeleton */}
           <div className="h-5 w-44 animate-pulse rounded bg-gray-200" />
 
@@ -261,10 +261,10 @@ try {
       <div className="min-h-screen bg-[#FCFBF8] font-sans text-[#2C1E16]">
         <Navbar />
 
-        <main className="mx-auto max-w-5xl px-6 pb-20 pt-10">
+        <main className="mx-auto max-w-5xl px-6 pb-20 pt-10" id="main-content">
           <Reveal delay={0}>
             <div className="rounded-[30px] border border-red-100 bg-white p-10 text-center shadow-sm sm:p-16">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-2xl font-extrabold text-red-500">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-2xl font-extrabold text-red-700">
                 !
               </div>
 
@@ -354,7 +354,7 @@ try {
 
                   <HeroReveal delay={230}>
                     <div className="mt-2 flex items-center gap-2 text-sm text-gray-500">
-                      <span className="text-gray-400">⌖</span>
+                      <span className="text-gray-600">⌖</span>
 
                       <span>{job.location}</span>
                     </div>
@@ -382,7 +382,7 @@ try {
                       {job.salary}
                     </p>
 
-                    <p className="mt-1 text-[10px] text-gray-400">
+                    <p className="mt-1 text-[10px] text-gray-600">
                       depending on the role and experience
                     </p>
                   </div>
@@ -397,7 +397,7 @@ try {
           DETAIL CONTENT
       ==================================================== */}
 
-      <main className="mx-auto max-w-5xl px-6 pb-20 pt-4">
+      <main className="mx-auto max-w-5xl px-6 pb-20 pt-4" id="main-content">
         <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_300px]">
           {/* =================================================
               LEFT CONTENT
@@ -502,13 +502,13 @@ try {
                 {/* Small info */}
                 <div className="mt-5 border-t border-gray-100 pt-5">
                   <div className="flex items-center justify-between text-xs">
-                    <span className="text-gray-400">Job Type</span>
+                    <span className="text-gray-600">Job Type</span>
 
                     <span className="font-bold text-[#2C1E16]">{job.type}</span>
                   </div>
 
                   <div className="mt-3 flex items-center justify-between text-xs">
-                    <span className="text-gray-400">Location</span>
+                    <span className="text-gray-600">Location</span>
 
                     <span className="max-w-[150px] text-right font-bold text-[#2C1E16]">
                       {job.location}
@@ -516,7 +516,7 @@ try {
                   </div>
 
                   <div className="mt-3 flex items-center justify-between text-xs">
-                    <span className="text-gray-400">Company</span>
+                    <span className="text-gray-600">Company</span>
 
                     <span className="max-w-[150px] text-right font-bold text-[#2C1E16]">
                       {job.company}
@@ -525,7 +525,7 @@ try {
 
                   {job.category && (
                     <div className="mt-3 flex items-center justify-between text-xs">
-                      <span className="text-gray-400">Category</span>
+                      <span className="text-gray-600">Category</span>
 
                       <span className="max-w-[150px] text-right font-bold text-[#2C1E16]">
                         {job.category}

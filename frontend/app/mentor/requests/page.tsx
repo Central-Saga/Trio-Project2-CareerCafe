@@ -511,7 +511,7 @@ setRejectSubmitting(true);
   ======================================================== */
 
   return (
-    <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-14 pt-7 sm:px-7 lg:px-9 xl:px-10">
+    <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-14 pt-7 sm:px-7 lg:px-9 xl:px-10" id="main-content">
       <div className="mx-auto max-w-[1420px]">
         {/* ==================================================
             HEADER
@@ -603,7 +603,9 @@ setRejectSubmitting(true);
             ERROR
         ================================================== */}
         {error && (
-          <div className="mentor-reveal mt-5 flex items-center gap-3 rounded-2xl border border-[#F0D3CF] bg-[#FDF1EF] px-4 py-3.5 text-xs font-bold text-[#B4544B] shadow-sm">
+          <div
+            role="alert"
+            aria-live="assertive" className="mentor-reveal mt-5 flex items-center gap-3 rounded-2xl border border-[#F0D3CF] bg-[#FDF1EF] px-4 py-3.5 text-xs font-bold text-[#B4544B] shadow-sm">
             <ErrorIcon />
 
             <span>{error}</span>
@@ -922,7 +924,12 @@ function RequestModal({
     : "";
 
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2C241F]/30 p-4 backdrop-blur-sm">
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center bg-[#2C241F]/30 p-4 backdrop-blur-sm"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mentoring-request-title"
+    >
       <button
         type="button"
         aria-label="Close request details"
@@ -938,7 +945,7 @@ function RequestModal({
               Request details
             </p>
 
-            <h2 className="mt-2 text-xl font-black tracking-[-0.04em] text-[#342B25]">
+            <h2 id="mentoring-request-title" className="mt-2 text-xl font-black tracking-[-0.04em] text-[#342B25]">
               Mentoring request
             </h2>
           </div>
@@ -1236,7 +1243,12 @@ function RejectModal({
   const menteeName = session.mentee?.name || "mentee ini";
 
   return (
-    <div className="fixed inset-0 z-[140] flex items-center justify-center bg-[#2C241F]/40 p-4 backdrop-blur-md">
+    <div
+      className="fixed inset-0 z-[140] flex items-center justify-center bg-[#2C241F]/40 p-4 backdrop-blur-md"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="reject-request-title"
+    >
       <button
         type="button"
         aria-label="Close rejection dialog"
@@ -1257,7 +1269,7 @@ function RejectModal({
               <p className="text-[9px] font-black uppercase tracking-[0.18em] text-[#AAA097]">
                 Reject request
               </p>
-              <h2 className="mt-1.5 text-xl font-black tracking-[-0.04em] text-[#342B25]">
+              <h2 id="reject-request-title" className="mt-1.5 text-xl font-black tracking-[-0.04em] text-[#342B25]">
                 Tolak permintaan ini?
               </h2>
               <p className="mt-2 text-xs font-medium leading-6 text-[#7E756D]">
@@ -1306,7 +1318,9 @@ function RejectModal({
               className="mt-2 w-full resize-none rounded-2xl border border-[#E6DED7] bg-white px-4 py-3.5 text-xs font-medium leading-6 text-[#4A4038] outline-none transition placeholder:text-[#B7AEA6] focus:border-[#B65A51] focus:ring-4 focus:ring-[#B65A51]/8 disabled:cursor-not-allowed disabled:bg-[#F7F4F0]"
             />
             {error && (
-              <div className="mt-2 flex items-start gap-2 rounded-xl border border-[#F0D0CC] bg-[#FDF1EF] px-3 py-2.5">
+              <div
+                role="alert"
+                aria-live="assertive" className="mt-2 flex items-start gap-2 rounded-xl border border-[#F0D0CC] bg-[#FDF1EF] px-3 py-2.5">
                 <ErrorIcon />
                 <p className="text-[10px] font-bold leading-5 text-[#B4544B]">
                   {error}

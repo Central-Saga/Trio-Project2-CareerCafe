@@ -729,7 +729,7 @@ const role = localStorage.getItem("user_role") || "";
 
   if (checkingAuth) {
     return (
-      <main className="flex min-h-screen items-center justify-center bg-[#F8FCF8]">
+      <main className="flex min-h-screen items-center justify-center bg-[#F8FCF8]" id="main-content">
         <div className="text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#1B5E20] text-white shadow-lg">
             {profileImage ? (
@@ -857,7 +857,7 @@ const role = localStorage.getItem("user_role") || "";
             </div>
           )}
 
-          <nav className="space-y-1.5">
+          <nav aria-label="Navigasi mentor" className="space-y-1.5">
             {navItems.map((item) => (
               <SidebarLink
                 key={item.href}
@@ -901,7 +901,7 @@ const role = localStorage.getItem("user_role") || "";
           "min-h-screen transition-[padding] duration-500 ease-[cubic-bezier(0.16,1,0.3,1)]",
           collapsed ? "lg:pl-[78px]" : "lg:pl-[238px]",
         ].join(" ")}
-      >
+       id="main-content">
         <header className="sticky top-0 z-30 flex h-[72px] items-center border-b border-[#E2ECE3] bg-white/90 px-5 backdrop-blur-xl sm:px-7 lg:px-9">
           <div className="flex items-center gap-3">
             <button

@@ -449,7 +449,7 @@ setRejectionReason("");
 
   if (checkingAuth) {
     return (
-      <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC]">
+      <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC]" id="main-content">
         <div className="text-center">
           <div className="mx-auto h-10 w-10 animate-spin rounded-full border-4 border-[#E8DED4] border-t-[#1E3F20]" />
 
@@ -522,7 +522,7 @@ setRejectionReason("");
         }
       `}</style>
 
-      <main className="min-h-screen bg-[#FFFDFC] px-5 py-7 text-[#2F2722] sm:px-7 lg:px-9">
+      <main className="min-h-screen bg-[#FFFDFC] px-5 py-7 text-[#2F2722] sm:px-7 lg:px-9" id="main-content">
         <div className="mx-auto max-w-7xl">
           {/* =================================================
               HEADER
@@ -702,15 +702,12 @@ setRejectionReason("");
       {selectedApplication && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#241D18]/35 px-4 py-5 backdrop-blur-md"
-          onClick={() => {
-}}
         >
           <div
             role="dialog"
             aria-modal="true"
             aria-labelledby="application-detail-title"
             className="mentor-scale max-h-[92vh] w-full max-w-[820px] overflow-hidden rounded-[28px] border border-[#E8E0D8] bg-[#FFFDFC] shadow-[0_35px_100px_rgba(44,30,22,.22)]"
-            onClick={(event) => event.stopPropagation()}
           >
             {/* TOP */}
             <div className="border-b border-[#EEE7E1] bg-[#FFFEFC] px-5 py-5 sm:px-7">
@@ -860,13 +857,13 @@ setRejectionReason("");
 
       {rejectModalOpen && selectedApplication && (
         <div
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="reject-application-title"
           className="fixed inset-0 z-[120] flex items-center justify-center bg-[#241D18]/40 px-4 py-5 backdrop-blur-md"
-          onClick={() => {
-}}
         >
           <div
             className="mentor-scale w-full max-w-[500px] overflow-hidden rounded-[28px] border border-[#E8E0D8] bg-[#FFFDFC] shadow-[0_35px_100px_rgba(44,30,22,.22)]"
-            onClick={(event) => event.stopPropagation()}
           >
             <div className="h-1.5 w-full bg-[#B65A51]" />
 
@@ -881,7 +878,7 @@ setRejectionReason("");
                     Reject Application
                   </p>
 
-                  <h2 className="mt-1.5 text-xl font-black tracking-[-0.03em] text-[#342B25]">
+                  <h2 id="reject-application-title" className="mt-1.5 text-xl font-black tracking-[-0.03em] text-[#342B25]">
                     Tolak pengajuan mentor?
                   </h2>
 

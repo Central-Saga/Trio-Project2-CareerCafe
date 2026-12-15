@@ -743,7 +743,7 @@ try {
         }
       `}</style>
 
-      <main className="min-h-screen bg-[#FCFBF8] text-[#2C1E16]">
+      <main className="min-h-screen bg-[#FCFBF8] text-[#2C1E16]" id="main-content">
         <Navbar />
 
         <section className="mx-auto max-w-6xl px-6 py-10 md:px-8">
@@ -1050,7 +1050,7 @@ try {
                         {/* NAME */}
 
                         <div className="group/field">
-                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-400">
+                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-600">
                             Full Name
                           </p>
 
@@ -1062,7 +1062,7 @@ try {
                         {/* EMAIL */}
 
                         <div className="group/field">
-                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-400">
+                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-600">
                             Email
                           </p>
 
@@ -1074,7 +1074,7 @@ try {
                         {/* ROLE */}
 
                         <div className="group/field">
-                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-400">
+                          <p className="mb-2 text-xs font-bold uppercase tracking-wide text-gray-600">
                             Role
                           </p>
 
@@ -1097,7 +1097,7 @@ try {
                         <div>
                           <label
                             htmlFor="profile-name"
-                            className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-400"
+                            className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-600"
                           >
                             Full Name
                           </label>
@@ -1119,7 +1119,7 @@ try {
                         <div>
                           <label
                             htmlFor="profile-email"
-                            className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-400"
+                            className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-600"
                           >
                             Email
                           </label>
@@ -1139,7 +1139,7 @@ try {
                         {/* ROLE */}
 
                         <div>
-                          <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-400">
+                          <label className="mb-2 block text-xs font-bold uppercase tracking-wide text-gray-600">
                             Role
                           </label>
 
@@ -1147,7 +1147,7 @@ try {
                             {role}
                           </div>
 
-                          <p className="mt-2 text-xs text-gray-400">
+                          <p className="mt-2 text-xs text-gray-600">
                             Your account role is managed by the system.
                           </p>
                         </div>

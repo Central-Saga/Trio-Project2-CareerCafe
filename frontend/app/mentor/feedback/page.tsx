@@ -125,7 +125,7 @@ setMentorId(id);
   }
 
   return (
-    <main className="mx-auto max-w-[1300px] px-5 py-7 sm:px-7 xl:px-10">
+    <main className="mx-auto max-w-[1300px] px-5 py-7 sm:px-7 xl:px-10" id="main-content">
       <section className="mentor-reveal rounded-[30px] border border-[#F0DDD9] bg-gradient-to-br from-[#FFF5F2] via-white to-[#F7F0FB] p-6 shadow-[0_15px_40px_rgba(210,108,97,0.05)] sm:p-8">
         <span className="inline-flex rounded-full bg-[#FBECE8] px-3 py-1.5 text-[10px] font-extrabold uppercase tracking-[0.15em] text-[#BE5D52]">
           Mentor Feedback
@@ -142,7 +142,9 @@ setMentorId(id);
       </section>
 
       {error && (
-        <div className="mentor-reveal mt-5 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">
+        <div
+          role="alert"
+          aria-live="assertive" className="mentor-reveal mt-5 rounded-2xl border border-red-200 bg-red-50 px-5 py-4 text-sm font-semibold text-red-700">
           {error}
         </div>
       )}
@@ -161,7 +163,7 @@ setMentorId(id);
                 ))}
               </div>
 
-              <p className="mt-2 text-xs font-bold text-gray-400">
+              <p className="mt-2 text-xs font-bold text-gray-600">
                 Based on {feedbacks.length} review
                 {feedbacks.length === 1 ? "" : "s"}
               </p>
@@ -193,7 +195,7 @@ setMentorId(id);
                     />
                   </div>
 
-                  <span className="w-9 text-right text-xs font-bold text-gray-400">
+                  <span className="w-9 text-right text-xs font-bold text-gray-600">
                     {count}
                   </span>
                 </div>
@@ -206,7 +208,7 @@ setMentorId(id);
           className="mentor-reveal rounded-[30px] border border-[#E6E2DC] bg-white p-6 shadow-[0_12px_32px_rgba(44,30,22,0.035)] sm:p-7"
           style={{ animationDelay: "120ms" }}
         >
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-400">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-600">
             Distribution
           </p>
 
@@ -252,7 +254,7 @@ setMentorId(id);
         style={{ animationDelay: "180ms" }}
       >
         <div className="border-b border-[#ECEAE4] px-6 py-6 sm:px-7">
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-400">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.15em] text-gray-600">
             Mentee Reviews
           </p>
 
@@ -319,7 +321,7 @@ setMentorId(id);
                       </div>
 
                       {feedback.created_at && (
-                        <span className="text-[10px] font-bold text-gray-400">
+                        <span className="text-[10px] font-bold text-gray-600">
                           {new Intl.DateTimeFormat("id-ID").format(
                             new Date(feedback.created_at),
                           )}
@@ -332,7 +334,7 @@ setMentorId(id);
                         “{feedback.comment}”
                       </p>
                     ) : (
-                      <p className="mt-4 text-sm italic text-gray-400">
+                      <p className="mt-4 text-sm italic text-gray-600">
                         No written comment.
                       </p>
                     )}
@@ -344,7 +346,7 @@ setMentorId(id);
         )}
       </section>
 
-      <div className="mt-6 text-center text-xs font-semibold text-gray-400">
+      <div className="mt-6 text-center text-xs font-semibold text-gray-600">
         Mentor ID: {mentorId ?? "—"}
       </div>
     </main>

@@ -575,14 +575,14 @@ if (!content) {
                     value={search}
                     onChange={(event) => setSearch(event.target.value)}
                     placeholder="Search discussions, topics, or questions..."
-                    className="h-12 flex-1 bg-transparent px-4 text-sm text-[#2C1E16] outline-none placeholder:text-gray-400"
+                    className="h-12 flex-1 bg-transparent px-4 text-sm text-[#2C1E16] outline-none placeholder:text-gray-600"
                   />
 
                   {search && (
                     <button
                       type="button"
                       onClick={() => setSearch("")}
-                      className="mr-2 flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-400 transition-all duration-300 hover:bg-gray-200 hover:text-gray-600"
+                      className="mr-2 flex h-9 w-9 items-center justify-center rounded-full bg-gray-100 text-gray-600 transition-all duration-300 hover:bg-gray-200 hover:text-gray-600"
                       aria-label="Clear search"
                     >
                       ×
@@ -599,7 +599,7 @@ if (!content) {
                 <p className="text-xl font-extrabold text-[#1E3F20]">
                   {posts.length}
                 </p>
-                <p className="mt-1 text-[11px] font-semibold text-gray-400">
+                <p className="mt-1 text-[11px] font-semibold text-gray-600">
                   Discussions
                 </p>
               </div>
@@ -607,7 +607,7 @@ if (!content) {
                 <p className="text-xl font-extrabold text-[#76558E]">
                   {totalLikes}
                 </p>
-                <p className="mt-1 text-[11px] font-semibold text-gray-400">
+                <p className="mt-1 text-[11px] font-semibold text-gray-600">
                   Total Likes
                 </p>
               </div>
@@ -615,7 +615,7 @@ if (!content) {
                 <p className="text-xl font-extrabold text-[#A65D73]">
                   {new Set(posts.map((post) => post.author)).size}
                 </p>
-                <p className="mt-1 text-[11px] font-semibold text-gray-400">
+                <p className="mt-1 text-[11px] font-semibold text-gray-600">
                   Contributors
                 </p>
               </div>
@@ -624,7 +624,7 @@ if (!content) {
         </div>
       </section>
 
-      <main className="mx-auto max-w-7xl px-6 py-12 md:px-8">
+      <main className="mx-auto max-w-7xl px-6 py-12 md:px-8" id="main-content">
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
           <div className="lg:col-span-8">
             <Reveal>
@@ -684,7 +684,7 @@ if (!content) {
 
             <Reveal delay={120}>
               <div className="mb-5 flex items-center justify-between">
-                <p className="text-xs font-semibold text-gray-400">
+                <p className="text-xs font-semibold text-gray-600">
                   Showing{" "}
                   <span className="text-[#2C1E16]">{filteredPosts.length}</span>{" "}
                   discussions
@@ -775,7 +775,7 @@ if (!content) {
                                 {post.role}
                               </p>
                               <span className="h-1 w-1 shrink-0 rounded-full bg-gray-300" />
-                              <span className="text-[10px] font-semibold text-gray-400">
+                              <span className="text-[10px] font-semibold text-gray-600">
                                 {formatPostDate(post.createdAt)}
                               </span>
                             </div>
@@ -1057,7 +1057,12 @@ if (!content) {
       <Footer />
 
       {createOpen && (
-        <div className="fixed inset-0 z-[120] flex items-center justify-center bg-[#2C1E16]/45 p-4 backdrop-blur-sm">
+        <div
+          className="fixed inset-0 z-[120] flex items-center justify-center bg-[#2C1E16]/45 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="create-post-title"
+        >
           <button
             type="button"
             aria-label="Close modal"
@@ -1083,7 +1088,7 @@ if (!content) {
               <p className="text-[10px] font-black uppercase tracking-[0.16em] text-[#9B9187]">
                 Community
               </p>
-              <h2 className="mt-1 text-2xl font-black tracking-tight text-[#2C1E16]">
+              <h2 id="create-post-title" className="mt-1 text-2xl font-black tracking-tight text-[#2C1E16]">
                 Create a New Discussion
               </h2>
               <p className="mt-2 text-sm leading-6 text-[#81776D]">

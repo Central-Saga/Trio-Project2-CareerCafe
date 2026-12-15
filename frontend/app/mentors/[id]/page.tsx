@@ -1200,7 +1200,7 @@ export default function MentorDetailPage() {
       <div className="min-h-screen overflow-x-hidden bg-[#FCFBF8] text-[#2C1E16]">
         <Navbar />
 
-        <main className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 lg:px-10">
+        <main className="mx-auto max-w-[1280px] px-5 py-10 sm:px-8 lg:px-10" id="main-content">
           <motion.div
             initial={
               shouldReduceMotion
@@ -1252,7 +1252,7 @@ export default function MentorDetailPage() {
       <div className="min-h-screen overflow-x-hidden bg-[#FCFBF8] text-[#2C1E16]">
         <Navbar />
 
-        <main className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8">
+        <main className="mx-auto max-w-3xl px-5 py-20 text-center sm:px-8" id="main-content">
           <div className="rounded-[28px] border border-[#E7DFD5] bg-white p-8 shadow-sm">
             <p className="text-sm font-black uppercase tracking-[0.18em] text-[#8C8178]">
               Mentor not found

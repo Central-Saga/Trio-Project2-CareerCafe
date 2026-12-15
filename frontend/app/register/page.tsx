@@ -452,6 +452,8 @@ export default function RegisterPage() {
 
             {error && (
               <div
+                role="alert"
+                aria-live="assertive"
                 className="mb-3 rounded-xl border border-red-100 bg-red-50 px-3 py-2.5 text-center text-xs font-medium text-red-600 shadow-[0_6px_16px_rgba(185,28,28,0.05)]"
                 style={{
                   animation:
@@ -505,7 +507,7 @@ export default function RegisterPage() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Trio Riawan"
                   autoComplete="name"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
                 />
               </div>
@@ -532,7 +534,7 @@ export default function RegisterPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="trioriawan@example.com"
                   autoComplete="email"
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
                 />
               </div>
@@ -560,7 +562,7 @@ export default function RegisterPage() {
                   placeholder="••••••••"
                   autoComplete="new-password"
                   minLength={8}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
                 />
               </div>
@@ -588,7 +590,7 @@ export default function RegisterPage() {
                   placeholder="••••••••"
                   autoComplete="new-password"
                   minLength={8}
-                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-400 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
+                  className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
                 />
               </div>
@@ -666,7 +668,7 @@ export default function RegisterPage() {
             >
               <span className="h-px w-full bg-gray-200" />
 
-              <span className="text-[10px] font-medium uppercase tracking-wider text-gray-400">
+              <span className="text-[10px] font-medium uppercase tracking-wider text-gray-600">
                 atau
               </span>
 

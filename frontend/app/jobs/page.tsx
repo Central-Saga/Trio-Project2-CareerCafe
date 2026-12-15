@@ -553,7 +553,7 @@ export default function JobsPage() {
 
       <Navbar />
 
-      <main>
+      <main id="main-content">
         {/* =====================================================
             HERO
         ====================================================== */}
@@ -612,7 +612,7 @@ export default function JobsPage() {
                       value={search}
                       onChange={(event) => setSearch(event.target.value)}
                       placeholder="Search by position, company, or skill..."
-                      className="h-12 w-full rounded-2xl border border-[#E7E1D9] bg-[linear-gradient(90deg,#FCFAF6_0%,#FFFDFC_55%,#F7FAF5_100%)] pl-11 pr-4 text-sm text-[#2C1E16] outline-none transition-all duration-300 placeholder:text-gray-400 focus:border-[#A6B9A7] focus:bg-white focus:ring-4 focus:ring-[#55765B]/10"
+                      className="h-12 w-full rounded-2xl border border-[#E7E1D9] bg-[linear-gradient(90deg,#FCFAF6_0%,#FFFDFC_55%,#F7FAF5_100%)] pl-11 pr-4 text-sm text-[#2C1E16] outline-none transition-all duration-300 placeholder:text-gray-600 focus:border-[#A6B9A7] focus:bg-white focus:ring-4 focus:ring-[#55765B]/10"
                     />
                   </div>
                 </RevealItem>
