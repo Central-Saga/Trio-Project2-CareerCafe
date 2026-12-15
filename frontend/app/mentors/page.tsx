@@ -340,7 +340,7 @@ function MentorCard({
                 {rating}
               </span>
 
-              <span className="text-[9px] font-semibold text-gray-400">
+              <span className="text-[9px] font-semibold text-gray-600">
                 ({reviews})
               </span>
             </div>
@@ -398,7 +398,7 @@ function MentorCard({
                 )}
               </div>
             ) : (
-              <p className="text-[10px] text-gray-400">
+              <p className="text-[10px] text-gray-600">
                 No expertise available.
               </p>
             )}
@@ -417,7 +417,7 @@ function MentorCard({
                     {price}
                   </span>
 
-                  <span className="text-[9px] font-semibold text-gray-400">
+                  <span className="text-[9px] font-semibold text-gray-600">
                     / 45 min
                   </span>
                 </div>
@@ -710,7 +710,7 @@ export default function MentorsPage() {
     <div className="min-h-screen scroll-smooth bg-[linear-gradient(180deg,#FCFBF8_0%,#F9F6F1_48%,#F4F8F2_100%)] font-sans text-[#2C1E16]">
       <Navbar />
 
-      <main className="mx-auto max-w-6xl px-5 py-9 sm:px-6 sm:py-12 lg:px-8">
+      <main className="mx-auto max-w-6xl px-5 py-9 sm:px-6 sm:py-12 lg:px-8" id="main-content">
         {/* ======================================================
             HEADER
         ======================================================= */}
@@ -867,7 +867,7 @@ export default function MentorsPage() {
               </div>
 
               <div className="mt-2.5 flex items-center justify-between rounded-xl bg-[linear-gradient(90deg,#F7F1E8_0%,#FCFAF7_50%,#F0F6EF_100%)] px-2 py-2.5">
-                <div className="flex items-center gap-2 text-[10px] text-gray-400">
+                <div className="flex items-center gap-2 text-[10px] text-gray-600">
                   <span className="font-semibold">
                     {loading
                       ? "Loading mentors..."
@@ -901,7 +901,11 @@ export default function MentorsPage() {
 
         {error && (
           <Reveal>
-            <div className="mb-6 rounded-2xl border border-[#F0D3D0] bg-[linear-gradient(135deg,#FFF1EF_0%,#FFF8F5_100%)] px-4 py-3 text-sm text-[#B55B51] shadow-sm">
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="mb-6 rounded-2xl border border-[#F0D3D0] bg-[linear-gradient(135deg,#FFF1EF_0%,#FFF8F5_100%)] px-4 py-3 text-sm text-[#B55B51] shadow-sm"
+            >
               <p>{error}</p>
               <button
                 type="button"

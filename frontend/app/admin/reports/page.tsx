@@ -265,7 +265,7 @@ export default function AdminReportsPage() {
 
   if (!report) {
     return (
-      <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 py-8 sm:px-7 lg:px-9 xl:px-10">
+      <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 py-8 sm:px-7 lg:px-9 xl:px-10" id="main-content">
         <div className="mx-auto max-w-[1420px]">
           <div className="rounded-[28px] border border-[#E8E1DA] bg-white p-10 text-center shadow-sm">
             <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#F8ECE9] text-[#B35D54]">
@@ -296,7 +296,7 @@ export default function AdminReportsPage() {
   const { summary } = report;
 
   return (
-    <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-14 pt-7 text-[#302923] sm:px-7 lg:px-9 xl:px-10">
+    <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-14 pt-7 text-[#302923] sm:px-7 lg:px-9 xl:px-10" id="main-content">
       <div className="mx-auto max-w-[1460px]">
         <motion.section
           initial={
@@ -354,7 +354,9 @@ export default function AdminReportsPage() {
         </motion.section>
 
         {error && (
-          <div className="mt-4 rounded-2xl border border-[#F0D0CC] bg-[#FDF3F1] px-4 py-3 text-xs font-bold text-[#B25A52]">
+          <div
+            role="alert"
+            aria-live="assertive" className="mt-4 rounded-2xl border border-[#F0D0CC] bg-[#FDF3F1] px-4 py-3 text-xs font-bold text-[#B25A52]">
             {error}
           </div>
         )}
@@ -1171,7 +1173,7 @@ function Avatar({
 
 function LoadingScreen() {
   return (
-    <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC] px-6">
+    <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC] px-6" id="main-content">
       <div className="flex flex-col items-center">
         <div className="flex h-16 w-16 items-center justify-center rounded-2xl bg-[#EEF3ED]">
           <div className="h-8 w-8 animate-spin rounded-full border-4 border-[#D9E2D7] border-t-[#607E64]" />

@@ -1032,7 +1032,7 @@ try {
           }
         `}</style>
 
-        <main className="flex min-h-screen items-center justify-center bg-[#FFFDFC]">
+        <main className="flex min-h-screen items-center justify-center bg-[#FFFDFC]" id="main-content">
           <div className="text-center">
             <div className="mx-auto flex h-14 w-14 items-center justify-center overflow-hidden rounded-full bg-[#1E3F20] text-white shadow-lg">
               {profileImage ? (
@@ -1354,7 +1354,7 @@ try {
               </div>
             )}
 
-            <nav className="space-y-1.5">
+            <nav aria-label="Navigasi admin" className="space-y-1.5">
               {navItems.map(
                 (item) => (
                   <SidebarLink
@@ -1430,7 +1430,7 @@ try {
               ? "lg:pl-[78px]"
               : "lg:pl-[238px]",
           ].join(" ")}
-        >
+         id="main-content">
           {/* =================================================
               TOP NAVBAR
           ================================================== */}

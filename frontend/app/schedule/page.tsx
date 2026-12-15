@@ -623,7 +623,7 @@ if (!selectedSlot) {
       <div className="min-h-screen bg-[#FCFBF8] text-[#2C1E16]">
         <Navbar />
 
-        <main className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8">
+        <main className="mx-auto max-w-7xl px-5 py-10 sm:px-6 lg:px-8" id="main-content">
           <div className="animate-pulse">
             <div className="mx-auto mb-4 h-5 w-32 rounded-full bg-gray-200" />
 
@@ -658,7 +658,7 @@ if (!selectedSlot) {
       <div className="min-h-screen bg-[#FCFBF8] text-[#2C1E16]">
         <Navbar />
 
-        <main className="mx-auto max-w-3xl px-6 py-20">
+        <main className="mx-auto max-w-3xl px-6 py-20" id="main-content">
           <div className="overflow-hidden rounded-[2rem] border border-red-100 bg-white p-8 text-center shadow-sm sm:p-10">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-red-600">
               <svg
@@ -677,7 +677,7 @@ if (!selectedSlot) {
               </svg>
             </div>
 
-            <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-red-500">
+            <p className="mt-6 text-xs font-bold uppercase tracking-[0.18em] text-red-700">
               Schedule
             </p>
 
@@ -765,7 +765,7 @@ if (!selectedSlot) {
                   </div>
 
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-400">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-gray-600">
                       Availability
                     </p>
 
@@ -800,14 +800,18 @@ if (!selectedSlot) {
         </div>
       </section>
 
-      <main className="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8">
+      <main className="mx-auto max-w-7xl px-5 py-10 sm:px-6 sm:py-12 lg:px-8" id="main-content">
         {/* ===================================================
             ERROR
         ==================================================== */}
 
         {error && (
           <Reveal delay={0} className="mb-7">
-            <div className="flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50 px-4 py-4 text-sm text-red-700">
+            <div
+              role="alert"
+              aria-live="assertive"
+              className="flex items-start gap-3 rounded-2xl border border-red-100 bg-red-50 px-4 py-4 text-sm text-red-700"
+            >
               <div className="mt-0.5 flex h-7 w-7 flex-shrink-0 items-center justify-center rounded-full bg-white text-red-600 shadow-sm">
                 !
               </div>
@@ -854,7 +858,7 @@ if (!selectedSlot) {
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-600">
                     Step Two
                   </p>
 
@@ -874,7 +878,7 @@ if (!selectedSlot) {
                 </div>
 
                 <div>
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-400">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-gray-600">
                     Step Three
                   </p>
 
@@ -958,7 +962,7 @@ if (!selectedSlot) {
                     <div className="flex items-center gap-2 text-[#1E3F20]">
                       <SparkleIcon className="h-4 w-4" />
 
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                         Rating
                       </span>
                     </div>
@@ -970,7 +974,7 @@ if (!selectedSlot) {
                     <div className="flex items-center gap-2 text-[#1E3F20]">
                       <UserIcon className="h-4 w-4" />
 
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                         Review
                       </span>
                     </div>
@@ -984,7 +988,7 @@ if (!selectedSlot) {
                     <div className="flex items-center gap-2 text-[#1E3F20]">
                       <ClockIcon className="h-4 w-4" />
 
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                         Experience
                       </span>
                     </div>
@@ -998,7 +1002,7 @@ if (!selectedSlot) {
                     <div className="flex items-center gap-2 text-[#1E3F20]">
                       <LocationIcon className="h-4 w-4" />
 
-                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      <span className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                         Location
                       </span>
                     </div>
@@ -1082,7 +1086,7 @@ if (!selectedSlot) {
                           <p
                             className={[
                               "text-[11px] font-bold uppercase tracking-wide",
-                              active ? "text-white/70" : "text-gray-400",
+                              active ? "text-white/70" : "text-gray-600",
                             ].join(" ")}
                           >
                             {date.dayName}
@@ -1108,7 +1112,7 @@ if (!selectedSlot) {
                                 ? "bg-white/10 text-white/80"
                                 : count > 0
                                   ? "bg-[#EAF2EA] text-[#1E3F20]"
-                                  : "bg-gray-100 text-gray-400",
+                                  : "bg-gray-100 text-gray-600",
                             ].join(" ")}
                           >
                             {count > 0 ? `${count} slots` : "Unavailable"}
@@ -1167,7 +1171,7 @@ if (!selectedSlot) {
                   </div>
                 ) : selectedDateSlots.length === 0 ? (
                   <div className="rounded-[1.75rem] border border-dashed border-gray-200 bg-[#FCFBF8] p-10 text-center">
-                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F3F0EA] text-gray-400">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-[#F3F0EA] text-gray-600">
                       <CalendarIcon className="h-7 w-7" />
                     </div>
 
@@ -1175,7 +1179,7 @@ if (!selectedSlot) {
                       No time slots available yet
                     </p>
 
-                    <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-gray-400">
+                    <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-gray-600">
                       The mentor has not opened any consultation slots for this
                       date. Please choose another date.
                     </p>
@@ -1207,7 +1211,7 @@ if (!selectedSlot) {
                               <span
                                 className={[
                                   "text-[10px] font-extrabold uppercase tracking-wide",
-                                  active ? "text-[#1E3F20]" : "text-gray-400",
+                                  active ? "text-[#1E3F20]" : "text-gray-600",
                                 ].join(" ")}
                               >
                                 Consultation
@@ -1227,7 +1231,7 @@ if (!selectedSlot) {
                               <ClockIcon
                                 className={[
                                   "h-4 w-4 transition-colors duration-500",
-                                  active ? "text-[#1E3F20]" : "text-gray-400",
+                                  active ? "text-[#1E3F20]" : "text-gray-600",
                                 ].join(" ")}
                               />
 
@@ -1245,7 +1249,7 @@ if (!selectedSlot) {
                             <p
                               className={[
                                 "mt-2 text-[10px] font-semibold",
-                                active ? "text-[#1E3F20]/70" : "text-gray-400",
+                                active ? "text-[#1E3F20]/70" : "text-gray-600",
                               ].join(" ")}
                             >
                               45 minutes
@@ -1296,7 +1300,7 @@ if (!selectedSlot) {
                         Consultation Topic
                       </label>
 
-                      <span className="text-[10px] font-semibold text-gray-400">
+                      <span className="text-[10px] font-semibold text-gray-600">
                         Maks. 255 karakter
                       </span>
                     </div>
@@ -1308,7 +1312,7 @@ if (!selectedSlot) {
                       onChange={(event) => setTopic(event.target.value)}
                       placeholder="Example: Preparing for a frontend developer interview"
                       maxLength={255}
-                      className="w-full rounded-2xl border border-gray-200 bg-[#FCFBF8] px-4 py-4 text-sm text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-400 focus:border-[#1E3F20] focus:bg-white focus:ring-4 focus:ring-[#1E3F20]/10"
+                      className="w-full rounded-2xl border border-gray-200 bg-[#FCFBF8] px-4 py-4 text-sm text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-600 focus:border-[#1E3F20] focus:bg-white focus:ring-4 focus:ring-[#1E3F20]/10"
                     />
                   </div>
 
@@ -1323,7 +1327,7 @@ if (!selectedSlot) {
                         Message for Mentor
                       </label>
 
-                      <span className="rounded-full bg-[#F8F5F0] px-2.5 py-1 text-[10px] font-bold text-gray-400">
+                      <span className="rounded-full bg-[#F8F5F0] px-2.5 py-1 text-[10px] font-bold text-gray-600">
                         {message.length}/500
                       </span>
                     </div>
@@ -1336,7 +1340,7 @@ if (!selectedSlot) {
                       }}
                       rows={6}
                       placeholder="Tell us what you're working through or what you'd like to ask..."
-                      className="w-full resize-none rounded-2xl border border-gray-200 bg-[#FCFBF8] px-4 py-4 text-sm leading-6 text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-400 focus:border-[#1E3F20] focus:bg-white focus:ring-4 focus:ring-[#1E3F20]/10"
+                      className="w-full resize-none rounded-2xl border border-gray-200 bg-[#FCFBF8] px-4 py-4 text-sm leading-6 text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-600 focus:border-[#1E3F20] focus:bg-white focus:ring-4 focus:ring-[#1E3F20]/10"
                     />
                   </div>
 
@@ -1348,7 +1352,7 @@ if (!selectedSlot) {
                         Meeting Format
                       </p>
 
-                      <p className="mt-1 text-xs text-gray-400">
+                      <p className="mt-1 text-xs text-gray-600">
                         Choose how you would like to meet with your mentor.
                       </p>
                     </div>
@@ -1470,7 +1474,7 @@ if (!selectedSlot) {
                           }
                           placeholder="Example: Career Cafe Denpasar"
                           maxLength={255}
-                          className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-400 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
+                          className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-600 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
                         />
                       </div>
                     </Reveal>
@@ -1519,7 +1523,7 @@ if (!selectedSlot) {
                     )}
                   </button>
 
-                  <p className="text-center text-[11px] leading-5 text-gray-400">
+                  <p className="text-center text-[11px] leading-5 text-gray-600">
                     After submission, your booking will be marked as pending and
                     will wait for mentor confirmation.
                   </p>
@@ -1572,7 +1576,7 @@ if (!selectedSlot) {
                         </div>
 
                         <div className="min-w-0">
-                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                             Date
                           </p>
 
@@ -1601,7 +1605,7 @@ if (!selectedSlot) {
                         </div>
 
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                             Time
                           </p>
 
@@ -1631,7 +1635,7 @@ if (!selectedSlot) {
                         </div>
 
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                             Durasi
                           </p>
 
@@ -1655,7 +1659,7 @@ if (!selectedSlot) {
                         </div>
 
                         <div>
-                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                             Meeting
                           </p>
 
@@ -1682,7 +1686,7 @@ if (!selectedSlot) {
                           "flex h-9 w-9 flex-shrink-0 items-center justify-center rounded-xl transition-all duration-700",
                           selectedSlot
                             ? "bg-[#1E3F20] text-white"
-                            : "bg-[#E8E2D8] text-gray-400",
+                            : "bg-[#E8E2D8] text-gray-600",
                         ].join(" ")}
                       >
                         {selectedSlot ? (
@@ -1748,6 +1752,7 @@ if (!selectedSlot) {
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-black/45 px-4 backdrop-blur-sm"
           onClick={closeSuccessModal}
+          role="presentation"
         >
           <div
             role="dialog"
@@ -1794,7 +1799,7 @@ if (!selectedSlot) {
                   </div>
 
                   <div className="min-w-0">
-                    <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                    <p className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                       Mentor
                     </p>
 
@@ -1809,7 +1814,7 @@ if (!selectedSlot) {
                     <div className="flex items-center gap-2">
                       <CalendarIcon className="h-4 w-4 text-[#1E3F20]" />
 
-                      <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      <p className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                         Date
                       </p>
                     </div>
@@ -1823,7 +1828,7 @@ if (!selectedSlot) {
                     <div className="flex items-center gap-2">
                       <ClockIcon className="h-4 w-4 text-[#1E3F20]" />
 
-                      <p className="text-[10px] font-bold uppercase tracking-wide text-gray-400">
+                      <p className="text-[10px] font-bold uppercase tracking-wide text-gray-600">
                         Time
                       </p>
                     </div>

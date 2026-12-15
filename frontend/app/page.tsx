@@ -530,7 +530,7 @@ export default function HomePage() {
           CONTENT
       ====================================================== */}
 
-      <main className="mx-auto max-w-7xl px-6 py-12 md:px-8">
+      <main className="mx-auto max-w-7xl px-6 py-12 md:px-8" id="main-content">
         {/* ===================================================
             JOB SECTION
         ==================================================== */}
@@ -626,7 +626,7 @@ export default function HomePage() {
                       {job.type}
                     </span>
 
-                    <span className="rounded-full bg-white/55 px-2.5 py-1 text-right text-[10px] font-semibold text-gray-400">
+                    <span className="rounded-full bg-white/55 px-2.5 py-1 text-right text-[10px] font-semibold text-gray-600">
                       {job.location}
                     </span>
                   </div>

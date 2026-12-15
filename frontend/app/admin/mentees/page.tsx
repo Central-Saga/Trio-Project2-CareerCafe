@@ -468,7 +468,7 @@ if (role !== "admin") {
   );
 
   return (
-    <main className="min-h-[calc(100vh-72px)] bg-[#FCFBF8] px-4 pb-10 pt-5 sm:px-6 lg:px-8">
+    <main className="min-h-[calc(100vh-72px)] bg-[#FCFBF8] px-4 pb-10 pt-5 sm:px-6 lg:px-8" id="main-content">
       <div className="mx-auto max-w-[1500px]">
         {/* HEADER */}
         <section className="mentor-fade">
@@ -607,7 +607,9 @@ if (role !== "admin") {
 
         {/* ERROR */}
         {error && (
-          <section className="mt-5 rounded-[22px] border border-[#F0D6D1] bg-[#FFF8F6] px-5 py-4">
+          <section
+            role="alert"
+            aria-live="assertive" className="mt-5 rounded-[22px] border border-[#F0D6D1] bg-[#FFF8F6] px-5 py-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
                 <p className="text-xs font-black text-[#A9554C]">
@@ -1074,6 +1076,9 @@ function MenteeDetailModal({
   return (
     <div
       className="fixed inset-0 z-[100] flex items-end justify-center bg-[#2C1E16]/35 p-0 backdrop-blur-[3px] sm:items-center sm:p-5"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="mentee-detail-title"
       onMouseDown={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -1090,7 +1095,7 @@ function MenteeDetailModal({
                   Mentee Profile
                 </p>
 
-                <h2 className="mt-1 text-base font-black text-[#302823]">
+                <h2 id="mentee-detail-title" className="mt-1 text-base font-black text-[#302823]">
                   Detail Mentee
                 </h2>
               </div>

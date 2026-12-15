@@ -253,7 +253,7 @@ router.push("/login");
             <Reveal delay={150}>
               <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                  <p className="text-xs font-semibold text-gray-400">
+                  <p className="text-xs font-semibold text-gray-600">
                     Total Applications
                   </p>
 
@@ -263,7 +263,7 @@ router.push("/login");
                 </div>
 
                 <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                  <p className="text-xs font-semibold text-gray-400">
+                  <p className="text-xs font-semibold text-gray-600">
                     In Progress
                   </p>
 
@@ -278,7 +278,7 @@ router.push("/login");
                 </div>
 
                 <div className="rounded-2xl border border-gray-100 bg-white p-5 shadow-sm">
-                  <p className="text-xs font-semibold text-gray-400">
+                  <p className="text-xs font-semibold text-gray-600">
                     Resumes Attached
                   </p>
 
@@ -300,7 +300,7 @@ router.push("/login");
           MAIN CONTENT
       ==================================================== */}
 
-      <main className="mx-auto max-w-7xl px-6 pb-20">
+      <main className="mx-auto max-w-7xl px-6 pb-20" id="main-content">
         {/* LOADING */}
         {loading && (
           <div className="space-y-5">
@@ -336,7 +336,7 @@ router.push("/login");
         {!loading && error && (
           <Reveal>
             <div className="rounded-[30px] border border-red-100 bg-white p-10 text-center shadow-sm sm:p-16">
-              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-2xl font-extrabold text-red-500">
+              <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 text-2xl font-extrabold text-red-700">
                 !
               </div>
 
@@ -428,7 +428,7 @@ router.push("/login");
 
                           {application.job?.location && (
                             <p className="mt-2 flex items-center gap-2 text-sm text-gray-500">
-                              <span className="text-gray-400">⌖</span>
+                              <span className="text-gray-600">⌖</span>
 
                               {application.job.location}
                             </p>
@@ -456,7 +456,7 @@ router.push("/login");
                       {/* DETAILS */}
                       <div className="mt-7 grid grid-cols-1 gap-3 border-y border-gray-100 py-5 sm:grid-cols-2 lg:grid-cols-4">
                         <div className="rounded-2xl bg-[#FCFBF8] p-4">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-600">
                             Dilamar
                           </p>
 
@@ -466,7 +466,7 @@ router.push("/login");
                         </div>
 
                         <div className="rounded-2xl bg-[#FCFBF8] p-4">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-600">
                             Tipe
                           </p>
 
@@ -476,7 +476,7 @@ router.push("/login");
                         </div>
 
                         <div className="rounded-2xl bg-[#FCFBF8] p-4">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-600">
                             Gaji
                           </p>
 
@@ -486,7 +486,7 @@ router.push("/login");
                         </div>
 
                         <div className="rounded-2xl bg-[#FCFBF8] p-4">
-                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-400">
+                          <p className="text-[10px] font-bold uppercase tracking-[0.12em] text-gray-600">
                             CV
                           </p>
 
@@ -495,7 +495,7 @@ router.push("/login");
                               "mt-1 text-sm font-bold",
                               application.cv_path
                                 ? "text-emerald-700"
-                                : "text-gray-400",
+                                : "text-gray-600",
                             ].join(" ")}
                           >
                             {application.cv_path ? "✓ Terlampir" : "Belum ada"}
@@ -518,7 +518,7 @@ router.push("/login");
 
                       {/* ACTIONS */}
                       <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-                        <div className="text-xs text-gray-400">
+                        <div className="text-xs text-gray-600">
                           Lamaran #{application.id}
                         </div>
 

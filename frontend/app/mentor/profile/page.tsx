@@ -937,7 +937,7 @@ const experienceValue = form.experience_years.trim()
 
   if (loading) {
     return (
-      <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC] px-6">
+      <main className="flex min-h-[calc(100vh-72px)] items-center justify-center bg-[#FFFDFC] px-6" id="main-content">
         <div className="text-center">
           <div className="mx-auto flex h-14 w-14 items-center justify-center rounded-2xl bg-[#EAF1E9] text-[#1E3F20]">
             <ProfileIcon className="h-6 w-6" />
@@ -957,7 +957,7 @@ const experienceValue = form.experience_years.trim()
 
   return (
     <>
-      <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-16 pt-7 sm:px-7 lg:px-9 xl:px-10">
+      <main className="min-h-[calc(100vh-72px)] bg-[#FFFDFC] px-5 pb-16 pt-7 sm:px-7 lg:px-9 xl:px-10" id="main-content">
         <div className="mx-auto max-w-[1120px]">
           <section className="mentor-reveal rounded-[32px] border border-[#E9E2DB] bg-white shadow-[0_22px_65px_rgba(53,39,29,.06)]">
             <div className="relative overflow-hidden rounded-[32px] bg-[#F3EAE0] px-6 py-7 sm:px-8 sm:py-8">
@@ -1064,7 +1064,9 @@ const experienceValue = form.experience_years.trim()
 
               <div className="min-w-0">
                 {error && !editing && (
-                  <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#F0D0CC] bg-[#FDF0EE] px-4 py-3.5 text-xs font-bold text-[#B4544B]">
+                  <div
+                    role="alert"
+                    aria-live="assertive" className="mb-5 flex items-start gap-3 rounded-2xl border border-[#F0D0CC] bg-[#FDF0EE] px-4 py-3.5 text-xs font-bold text-[#B4544B]">
                     <InfoIcon />
                     <span>{error}</span>
                   </div>
@@ -1227,6 +1229,9 @@ const experienceValue = form.experience_years.trim()
       {editing && (
         <div
           className="fixed inset-0 z-[100] flex items-center justify-center bg-[#241D18]/45 p-4 backdrop-blur-sm"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="mentor-profile-editor-title"
           onMouseDown={(event) => {
             if (event.target === event.currentTarget && !saving) {
               closeEditor();
@@ -1240,7 +1245,7 @@ const experienceValue = form.experience_years.trim()
                   Mentor Workspace
                 </p>
 
-                <h2 className="mt-1 text-xl font-black tracking-[-0.03em] text-[#372E27]">
+                <h2 id="mentor-profile-editor-title" className="mt-1 text-xl font-black tracking-[-0.03em] text-[#372E27]">
                   Edit Profil Mentor
                 </h2>
 
@@ -1262,7 +1267,9 @@ const experienceValue = form.experience_years.trim()
 
             <div className="overflow-y-auto px-6 py-6 sm:px-7">
               {error && (
-                <div className="mb-5 flex items-start gap-3 rounded-2xl border border-[#F0D0CC] bg-[#FDF0EE] px-4 py-3.5 text-xs font-bold text-[#B4544B]">
+                <div
+                  role="alert"
+                  aria-live="assertive" className="mb-5 flex items-start gap-3 rounded-2xl border border-[#F0D0CC] bg-[#FDF0EE] px-4 py-3.5 text-xs font-bold text-[#B4544B]">
                   <InfoIcon />
                   <span>{error}</span>
                 </div>

@@ -442,7 +442,7 @@ function DashboardStat({
 
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-gray-400">
+          <p className="text-xs font-extrabold uppercase tracking-[0.12em] text-gray-600">
             {label}
           </p>
 
@@ -450,7 +450,7 @@ function DashboardStat({
             {value}
           </p>
 
-          <p className="mt-2 text-xs font-semibold leading-5 text-gray-400">
+          <p className="mt-2 text-xs font-semibold leading-5 text-gray-600">
             {helper}
           </p>
         </div>
@@ -895,7 +895,7 @@ localStorage.removeItem("user_name");
         }
       `}</style>
 
-      <main className="min-h-screen bg-[#FCFBF8] px-5 py-8 sm:px-7 lg:px-10">
+      <main className="min-h-screen bg-[#FCFBF8] px-5 py-8 sm:px-7 lg:px-10" id="main-content">
         <div className="mx-auto max-w-7xl">
           {/* PAGE HEADER */}
 
@@ -947,6 +947,8 @@ localStorage.removeItem("user_name");
 
           {error && (
             <div
+              role="alert"
+              aria-live="assertive"
               className="mt-6 rounded-2xl border border-amber-200 bg-amber-50 px-5 py-4 text-sm font-semibold leading-6 text-amber-800"
               style={{
                 animation:
@@ -1044,7 +1046,7 @@ localStorage.removeItem("user_name");
                           key={item.dateKey}
                           className="flex h-full flex-1 flex-col items-center justify-end"
                         >
-                          <div className="mb-2 text-xs font-extrabold text-gray-400">
+                          <div className="mb-2 text-xs font-extrabold text-gray-600">
                             {item.value}
                           </div>
 
@@ -1066,7 +1068,7 @@ localStorage.removeItem("user_name");
                             />
                           </div>
 
-                          <div className="mt-3 text-[11px] font-bold text-gray-400">
+                          <div className="mt-3 text-[11px] font-bold text-gray-600">
                             {item.label}
                           </div>
                         </div>
@@ -1216,7 +1218,7 @@ localStorage.removeItem("user_name");
                             {application.job_title || "Mentor applicant"}
                           </p>
 
-                          <p className="mt-1 truncate text-xs text-gray-400">
+                          <p className="mt-1 truncate text-xs text-gray-600">
                             {application.company || "Independent"}
                             {application.industry?.name
                               ? ` • ${application.industry.name}`
@@ -1225,7 +1227,7 @@ localStorage.removeItem("user_name");
                         </div>
 
                         <div className="hidden flex-shrink-0 text-right sm:block">
-                          <p className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-gray-300">
+                          <p className="text-[10px] font-extrabold uppercase tracking-[0.1em] text-gray-500">
                             Submitted
                           </p>
 
@@ -1234,7 +1236,7 @@ localStorage.removeItem("user_name");
                           </p>
                         </div>
 
-                        <IconArrowUpRight className="h-4 w-4 flex-shrink-0 text-gray-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1E3F20]" />
+                        <IconArrowUpRight className="h-4 w-4 flex-shrink-0 text-gray-500 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1E3F20]" />
                       </div>
                     </Link>
                   ))}
@@ -1298,7 +1300,7 @@ localStorage.removeItem("user_name");
                             <StatusBadge status={session.status} />
                           </div>
 
-                          <p className="mt-1 truncate text-xs font-bold text-gray-400">
+                          <p className="mt-1 truncate text-xs font-bold text-gray-600">
                             {session.mentor?.name || "Mentor"}
                             {" • "}
                             {session.mentee?.name || "Mentee"}
@@ -1383,11 +1385,11 @@ localStorage.removeItem("user_name");
                       {session.mentor?.name || "Mentor"}
                     </p>
 
-                    <p className="mt-1 truncate text-[10px] font-semibold text-gray-400">
+                    <p className="mt-1 truncate text-[10px] font-semibold text-gray-600">
                       {session.mentee?.name || "Mentee"}
                     </p>
 
-                    <p className="mt-3 text-[10px] font-bold text-gray-400">
+                    <p className="mt-3 text-[10px] font-bold text-gray-600">
                       {formatDateTime(session)}
                     </p>
                   </Link>
@@ -1443,7 +1445,7 @@ localStorage.removeItem("user_name");
             }}
           >
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-gray-400">
+              <p className="text-xs font-extrabold uppercase tracking-[0.14em] text-gray-600">
                 Quick Actions
               </p>
 
@@ -1490,7 +1492,7 @@ localStorage.removeItem("user_name");
           {/* FOOTER NOTE */}
 
           <div className="pb-8 pt-6 text-center">
-            <p className="text-xs font-semibold text-gray-400">
+            <p className="text-xs font-semibold text-gray-600">
               Career Cafe Admin Workspace
             </p>
           </div>
@@ -1530,7 +1532,7 @@ function PipelineRow({
         />
       </div>
 
-      <p className="mt-1 text-[11px] font-semibold text-gray-400">
+      <p className="mt-1 text-[11px] font-semibold text-gray-600">
         {percentage}% dari total applications
       </p>
     </div>
@@ -1546,7 +1548,7 @@ function EmptyState({ title, text }: { title: string; text: string }) {
 
       <h3 className="mt-4 text-base font-extrabold text-[#2C1E16]">{title}</h3>
 
-      <p className="mt-2 max-w-xs text-xs leading-5 text-gray-400">{text}</p>
+      <p className="mt-2 max-w-xs text-xs leading-5 text-gray-600">{text}</p>
     </div>
   );
 }
@@ -1587,7 +1589,7 @@ function SummaryCard({
     <div className="group rounded-3xl border border-[#E7E0D5] bg-white p-6 shadow-sm transition-all duration-500 hover:-translate-y-1 hover:shadow-lg">
       <div className="flex items-start justify-between gap-4">
         <div>
-          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gray-400">
+          <p className="text-[10px] font-extrabold uppercase tracking-[0.16em] text-gray-600">
             {eyebrow}
           </p>
 
@@ -1607,7 +1609,7 @@ function SummaryCard({
         {value}
       </p>
 
-      <p className="mt-2 text-xs leading-5 text-gray-400">{description}</p>
+      <p className="mt-2 text-xs leading-5 text-gray-600">{description}</p>
     </div>
   );
 }
@@ -1656,12 +1658,12 @@ function QuickAction({
           {title}
         </p>
 
-        <p className="mt-1 line-clamp-2 text-xs leading-5 text-gray-400">
+        <p className="mt-1 line-clamp-2 text-xs leading-5 text-gray-600">
           {description}
         </p>
       </div>
 
-      <IconArrowUpRight className="h-4 w-4 flex-shrink-0 text-gray-300 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1E3F20]" />
+      <IconArrowUpRight className="h-4 w-4 flex-shrink-0 text-gray-500 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-[#1E3F20]" />
     </Link>
   );
 }
