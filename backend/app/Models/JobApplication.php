@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Concerns\ValidatesInvariants;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\SoftDeletes;
@@ -9,6 +10,7 @@ use Illuminate\Database\Eloquent\SoftDeletes;
 class JobApplication extends Model
 {
     use HasFactory, SoftDeletes;
+    use ValidatesInvariants;
 
     protected $fillable = [
         'job_id',
@@ -26,6 +28,19 @@ class JobApplication extends Model
     protected $casts = [
         'applied_at' => 'datetime',
     ];
+
+    /**
+     * Invariant domain: job_id dan user_id harus valid.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    protected function invariantRules(): array
+    {
+        return [
+            'job_id' => ['required', 'integer', 'min:1'],
+            'user_id' => ['required', 'integer', 'min:1'],
+        ];
+    }
 
     /**
      * Lamaran ini untuk pekerjaan apa?
