@@ -2,12 +2,14 @@
 
 namespace App\Models;
 
+use App\Concerns\ValidatesInvariants;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
 class Profile extends Model
 {
     use HasFactory;
+    use ValidatesInvariants;
 
     protected $fillable = [
         'user_id',
@@ -31,6 +33,20 @@ class Profile extends Model
         'total_reviews' => 'integer',
         'experience_years' => 'integer',
     ];
+
+    /**
+     * Invariant domain: pengalaman dan rating tidak boleh negatif.
+     *
+     * @return array<string, array<string, mixed>>
+     */
+    protected function invariantRules(): array
+    {
+        return [
+            'experience_years' => ['nullable', 'integer', 'min:0', 'max:60'],
+            'avg_rating' => ['nullable', 'numeric', 'min:0', 'max:5'],
+            'total_reviews' => ['nullable', 'integer', 'min:0'],
+        ];
+    }
 
     public function user()
     {
