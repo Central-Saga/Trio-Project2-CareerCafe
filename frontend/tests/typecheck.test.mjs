@@ -1,24 +1,29 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
+import { describe, it, expect } from "vitest";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
 
-const FRONTEND_DIR = path.dirname(fileURLToPath(import.meta.url)) + '/../';
+const FRONTEND_DIR = path.dirname(fileURLToPath(import.meta.url)) + "/../";
 
-test('tsc --noEmit exits with code 0 (clean typecheck)', () => {
-  const result = spawnSync('node', [
-    'node_modules/typescript/bin/tsc',
-    '--noEmit',
-    '--incremental',
-    'false',
-  ], {
-    cwd: FRONTEND_DIR,
-    encoding: 'utf8',
-    timeout: 120000,
-  });
+describe("TypeScript strict check", () => {
+  it("tsc --noEmit exits with code 0 (clean typecheck)", () => {
+    const result = spawnSync(
+      "node",
+      [
+        "node_modules/typescript/bin/tsc",
+        "--noEmit",
+        "--incremental",
+        "false",
+      ],
+      {
+        cwd: FRONTEND_DIR,
+        encoding: "utf8",
+        timeout: 120000,
+      },
+    );
 
-  assert.equal(result.status, 0, `tsc --noEmit failed:\n${result.stdout}\n${result.stderr}`);
-  assert.equal(result.stdout.trim(), '');
-  assert.equal(result.stderr.trim(), '');
+    expect(result.status, `tsc --noEmit failed:\n${result.stdout}\n${result.stderr}`).toBe(0);
+    expect(result.stdout.trim()).toBe("");
+    expect(result.stderr.trim()).toBe("");
+  }, 120000);
 });

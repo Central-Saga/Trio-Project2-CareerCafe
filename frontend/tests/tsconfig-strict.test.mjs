@@ -1,22 +1,23 @@
-import test from 'node:test';
-import assert from 'node:assert/strict';
-import { readFileSync } from 'node:fs';
-import { fileURLToPath } from 'node:url';
-import path from 'node:path';
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import path from "node:path";
 
-const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 
 function readTsconfig() {
-  const raw = readFileSync(path.join(root, 'tsconfig.json'), 'utf8');
+  const raw = readFileSync(path.join(root, "tsconfig.json"), "utf8");
   return JSON.parse(raw);
 }
 
-test('tsconfig compilerOptions.strict is true', () => {
-  const config = readTsconfig();
-  assert.equal(config.compilerOptions.strict, true);
-});
+describe("tsconfig strict", () => {
+  it("tsconfig compilerOptions.strict is true", () => {
+    const config = readTsconfig();
+    expect(config.compilerOptions.strict).toBe(true);
+  });
 
-test('tsconfig has noEmit enabled', () => {
-  const config = readTsconfig();
-  assert.equal(config.compilerOptions.noEmit, true);
+  it("tsconfig has noEmit enabled", () => {
+    const config = readTsconfig();
+    expect(config.compilerOptions.noEmit).toBe(true);
+  });
 });
