@@ -2,7 +2,8 @@
 import OptimizedImage from "@/components/OptimizedImage";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
-
+import FormFieldError from "@/components/FormFieldError";
+import { normalizeFieldErrors } from "@/lib/form-errors";
 import Link from "next/link";
 import Navbar from "../components/Navbar";
 
@@ -309,6 +310,10 @@ export default function ProfilePage() {
   const [requiresLogin, setRequiresLogin] = useState(false);
   const [uploadingProfile, setUploadingProfile] = useState(false);
   const [uploadingCover, setUploadingCover] = useState(false);
+  const [savingProfile, setSavingProfile] = useState(false);
+  const [profileFieldErrors, setProfileFieldErrors] = useState<
+    Record<string, string[]>
+  >({});
 
   const profileInputRef = useRef<HTMLInputElement>(null);
   const coverInputRef = useRef<HTMLInputElement>(null);
@@ -410,6 +415,7 @@ try {
     setEditName(name);
     setEditEmail(email);
     setMessage("");
+    setProfileFieldErrors({});
     setIsEditing(true);
   };
 
@@ -417,20 +423,66 @@ try {
     setEditName(name);
     setEditEmail(email);
     setMessage("");
+    setProfileFieldErrors({});
     setIsEditing(false);
   };
 
-  const handleSaveProfile = () => {
+  const handleSaveProfile = async () => {
     const cleanedName = editName.trim();
     const cleanedEmail = editEmail.trim();
-localStorage.setItem("user_name", cleanedName);
-    localStorage.setItem("user_email", cleanedEmail);
 
-    setName(cleanedName);
-    setEmail(cleanedEmail);
-    setIsEditing(false);
+    setProfileFieldErrors({});
+    setMessage("");
 
-    showMessage("Profile updated successfully.");
+    if (!cleanedEmail || !cleanedEmail.includes("@")) {
+      setProfileFieldErrors({
+        email: ["Format email tidak valid."],
+      });
+
+      return;
+    }
+
+    setSavingProfile(true);
+
+    try {
+      const response = await apiFetch(`${API_URL}/profile`, {
+        method: "PUT",
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          name: cleanedName,
+        }),
+      });
+
+      const result = await response.json().catch(() => null);
+
+      if (!response.ok) {
+        const normalized = normalizeFieldErrors(result);
+
+        setProfileFieldErrors(normalized);
+
+        showMessage(
+          result?.message || "Gagal menyimpan perubahan profil.",
+        );
+
+        return;
+      }
+
+      localStorage.setItem("user_name", cleanedName);
+      localStorage.setItem("user_email", cleanedEmail);
+
+      setName(cleanedName);
+      setEmail(cleanedEmail);
+      setIsEditing(false);
+
+      showMessage("Profile updated successfully.");
+    } catch {
+      showMessage("Tidak dapat terhubung ke server. Coba lagi.");
+    } finally {
+      setSavingProfile(false);
+    }
   };
 
   const handleProfileImageChange = async (
@@ -1063,7 +1115,21 @@ try {
                               setEditName(event.target.value)
                             }
                             placeholder="Enter your full name"
+                            aria-invalid={
+                              profileFieldErrors.name ? "true" : undefined
+                            }
+                            aria-describedby={
+                              profileFieldErrors.name
+                                ? "profile-name-error"
+                                : undefined
+                            }
                             className="w-full rounded-2xl border border-[#DDD7CA] bg-white px-4 py-4 text-sm text-[#2C1E16] outline-none transition-all duration-300 placeholder:text-[#A6A098] hover:border-[#C9C0B0] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
+                          />
+
+                          <FormFieldError
+                            fieldErrors={profileFieldErrors}
+                            fieldName="name"
+                            id="profile-name-error"
                           />
                         </div>
 
@@ -1085,7 +1151,21 @@ try {
                               setEditEmail(event.target.value)
                             }
                             placeholder="Enter your email"
+                            aria-invalid={
+                              profileFieldErrors.email ? "true" : undefined
+                            }
+                            aria-describedby={
+                              profileFieldErrors.email
+                                ? "profile-email-error"
+                                : undefined
+                            }
                             className="w-full rounded-2xl border border-[#DDD7CA] bg-white px-4 py-4 text-sm text-[#2C1E16] outline-none transition-all duration-300 placeholder:text-[#A6A098] hover:border-[#C9C0B0] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
+                          />
+
+                          <FormFieldError
+                            fieldErrors={profileFieldErrors}
+                            fieldName="email"
+                            id="profile-email-error"
                           />
                         </div>
 
@@ -1111,16 +1191,28 @@ try {
                           <button
                             type="button"
                             onClick={handleSaveProfile}
-                            className="group flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1E3F20] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#152e17] hover:shadow-lg active:scale-[0.98]"
+                            disabled={savingProfile}
+                            aria-busy={savingProfile}
+                            className="group flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-[#1E3F20] px-5 py-3 text-sm font-bold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#152e17] hover:shadow-lg active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-70"
                           >
-                            <CheckIcon size={17} />
-                            Save Changes
+                            {savingProfile ? (
+                              <>
+                                <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />
+                                Menyimpan...
+                              </>
+                            ) : (
+                              <>
+                                <CheckIcon size={17} />
+                                Save Changes
+                              </>
+                            )}
                           </button>
 
                           <button
                             type="button"
                             onClick={handleCancel}
-                            className="cursor-pointer rounded-xl border border-[#DDD7CA] bg-white px-5 py-3 text-sm font-bold text-gray-600 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F8F6F1] hover:shadow-sm active:scale-[0.98]"
+                            disabled={savingProfile}
+                            className="cursor-pointer rounded-xl border border-[#DDD7CA] bg-white px-5 py-3 text-sm font-bold text-gray-600 transition-all duration-300 hover:-translate-y-0.5 hover:bg-[#F8F6F1] hover:shadow-sm active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-60"
                           >
                             Cancel
                           </button>

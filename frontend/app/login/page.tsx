@@ -2,6 +2,12 @@
 import OptimizedImage from "@/components/OptimizedImage";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
+import FormFieldError from "@/components/FormFieldError";
+import {
+  extractMessage,
+  flattenFieldErrors,
+  normalizeFieldErrors,
+} from "@/lib/form-errors";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -13,12 +19,14 @@ export default function LoginPage() {
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   const handleLogin = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setLoading(true);
     setError("");
+    setFieldErrors({});
 
     try {
       const response = await apiFetch(`${API_BASE_URL}/login`, {
@@ -36,7 +44,20 @@ export default function LoginPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        throw new Error(data.message || "The email or password is incorrect.");
+        const normalized = normalizeFieldErrors(data);
+        const messages = flattenFieldErrors(normalized);
+
+        setFieldErrors(normalized);
+
+        if (response.status === 422 && messages.length > 0) {
+          setError("");
+        } else {
+          throw new Error(
+            extractMessage(data, "The email or password is incorrect."),
+          );
+        }
+
+        return;
       }
 
       const userData = data.data?.user || data.user || {};
@@ -498,8 +519,18 @@ export default function LoginPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="trioriawan@example.com"
                   autoComplete="email"
+                  aria-invalid={fieldErrors.email ? "true" : undefined}
+                  aria-describedby={
+                    fieldErrors.email ? "email-error" : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:py-2.5 sm:text-sm"
                   required
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="email"
+                  id="email-error"
                 />
               </div>
 
@@ -525,8 +556,18 @@ export default function LoginPage() {
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="••••••••"
                   autoComplete="current-password"
+                  aria-invalid={fieldErrors.password ? "true" : undefined}
+                  aria-describedby={
+                    fieldErrors.password ? "password-error" : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:py-2.5 sm:text-sm"
                   required
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="password"
+                  id="password-error"
                 />
               </div>
 
