@@ -4,6 +4,7 @@ import OptimizedImage from "@/components/OptimizedImage";
 import { API_BASE_URL, apiFetch } from "@/lib/api";
 import {
   Suspense,
+  useCallback,
   useEffect,
   useMemo,
   useRef,
@@ -359,11 +360,7 @@ function SchedulePageContent() {
     });
   }, [today]);
 
-  useEffect(() => {
-    if (dates.length > 0 && !selectedDate) {
-      setSelectedDate(dates[0].iso);
-    }
-  }, [dates, selectedDate]);
+  const effectiveSelectedDate = selectedDate || dates[0]?.iso || "";
 
   /* =========================================================
      FETCH MENTOR
@@ -414,8 +411,8 @@ const controller = new AbortController();
      FETCH SLOTS
   ========================================================= */
 
-  const fetchSlots = async () => {
-try {
+  const fetchSlots = useCallback(async () => {
+    try {
       setLoadingSlots(true);
       setError("");
 
@@ -459,17 +456,29 @@ try {
     } finally {
       setLoadingSlots(false);
     }
-  };
+  }, [mentorId, dates]);
 
   useEffect(() => {
-    if (!mentorId || dates.length === 0) {
-      return;
-    }
+    let active = true;
 
-    fetchSlots();
+    void (async () => {
+      await Promise.resolve();
 
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [mentorId, dates]);
+      if (!active) {
+        return;
+      }
+
+      if (!mentorId || dates.length === 0) {
+        return;
+      }
+
+      await fetchSlots();
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [mentorId, dates, fetchSlots]);
 
   /* =========================================================
      DERIVED
@@ -477,9 +486,9 @@ try {
 
   const selectedDateSlots = useMemo(() => {
     return slots.filter(
-      (slot) => slot.date === selectedDate && slot.status === "available",
+      (slot) => slot.date === effectiveSelectedDate && slot.status === "available",
     );
-  }, [slots, selectedDate]);
+  }, [slots, effectiveSelectedDate]);
 
   const selectedSlot = useMemo(() => {
     return slots.find((slot) => slot.id === selectedSlotId) ?? null;
@@ -791,7 +800,7 @@ if (!selectedSlot) {
                 </div>
 
                 <p className="mt-3 text-xs leading-5 text-gray-500">
-                  The schedule updates in real time based on the mentor's
+                  The schedule updates in real time based on the mentor&apos;s
                   availability.
                 </p>
               </div>
@@ -927,7 +936,7 @@ if (!selectedSlot) {
 
                     <div className="min-w-0 flex-1">
                       <p className="text-[10px] font-bold uppercase tracking-[0.16em] text-white/60">
-                        You'll meet with
+                        You&apos;ll meet with
                       </p>
 
                       <h2 className="mt-1 truncate text-lg font-extrabold text-white sm:text-xl">
@@ -1044,7 +1053,7 @@ if (!selectedSlot) {
 
                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
                   {dates.map((date, index) => {
-                    const active = selectedDate === date.iso;
+                    const active = effectiveSelectedDate === date.iso;
 
                     const count = slots.filter(
                       (slot) =>
@@ -1146,8 +1155,7 @@ if (!selectedSlot) {
                     </h2>
 
                     <p className="mt-1 text-sm text-gray-500">
-                      {selectedDate
-                        ? formatDateLong(selectedDate)
+                      {effectiveSelectedDate ? formatDateLong(effectiveSelectedDate)
                         : "Choose a date first"}
                     </p>
                   </div>
@@ -1581,8 +1589,7 @@ if (!selectedSlot) {
                           </p>
 
                           <p className="mt-1 text-sm font-extrabold text-[#2C1E16]">
-                            {selectedDate
-                              ? formatDateLong(selectedDate)
+                            {effectiveSelectedDate ? formatDateLong(effectiveSelectedDate)
                               : "Not selected"}
                           </p>
                         </div>

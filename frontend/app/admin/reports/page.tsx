@@ -128,29 +128,6 @@ function statusLabel(value: string): string {
   }
 }
 
-function statusClass(value: string): string {
-  switch (value) {
-    case "pending":
-      return "bg-[#FFF4DD] text-[#A76B1B] border-[#F0D39B]";
-
-    case "approved":
-      return "bg-[#EAF4EB] text-[#52745A] border-[#C9DFC8]";
-
-    case "completed":
-      return "bg-[#EEF4FC] text-[#52759E] border-[#D4E0F0]";
-
-    case "cancelled":
-    case "rejected":
-      return "bg-[#FBEFEC] text-[#B05B53] border-[#EFD0CC]";
-
-    case "expired":
-      return "bg-[#F3F1EE] text-[#7F7770] border-[#E0DCD6]";
-
-    default:
-      return "bg-[#F4F0EC] text-[#756B63] border-[#E1DCD6]";
-  }
-}
-
 export default function AdminReportsPage() {
   const router = useRouter();
   const shouldReduceMotion = useReducedMotion();
@@ -234,7 +211,21 @@ export default function AdminReportsPage() {
   );
 
   useEffect(() => {
-    void loadReport();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadReport();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadReport]);
 
   const maxMonthlyTotal = useMemo(() => {

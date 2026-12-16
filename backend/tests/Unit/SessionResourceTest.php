@@ -11,7 +11,7 @@ class SessionResourceTest extends TestCase
 {
     public function test_resource_returns_session_fields_used_by_frontend(): void
     {
-        $session = (new Session())->forceFill([
+        $session = (new Session)->forceFill([
             'id' => 7,
             'mentor_id' => 2,
             'mentee_id' => 3,

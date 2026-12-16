@@ -16,8 +16,7 @@ class MentorApplicationController extends Controller
     public function __construct(
         private readonly MentorApplicationQuery $query,
         private readonly MentorApplicationService $service
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -44,8 +43,7 @@ class MentorApplicationController extends Controller
         ) {
             return response()->json([
                 'success' => false,
-                'message' =>
-                    'Data jenis dokumen tidak sesuai dengan jumlah file yang diunggah.',
+                'message' => 'Data jenis dokumen tidak sesuai dengan jumlah file yang diunggah.',
                 'errors' => [
                     'documents' => [
                         'Setiap dokumen harus memiliki jenis dokumen.',
@@ -62,8 +60,7 @@ class MentorApplicationController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' =>
-                    'Pengajuan mentor berhasil dikirim dan sedang menunggu review admin.',
+                'message' => 'Pengajuan mentor berhasil dikirim dan sedang menunggu review admin.',
                 'data' => MentorApplicationResource::make($application)
                     ->resolve($request),
             ], 201);
@@ -72,8 +69,7 @@ class MentorApplicationController extends Controller
 
             return response()->json([
                 'success' => false,
-                'message' =>
-                    'Pengajuan mentor gagal disimpan. Silakan coba lagi.',
+                'message' => 'Pengajuan mentor gagal disimpan. Silakan coba lagi.',
             ], 500);
         }
     }

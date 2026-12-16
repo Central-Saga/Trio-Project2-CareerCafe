@@ -10,8 +10,7 @@ class MentorApplicationDocumentController extends AdminApiController
 {
     public function __construct(
         private readonly MentorApplicationQuery $query
-    ) {
-    }
+    ) {}
 
     public function show(Request $request, int $id, int $documentId)
     {
@@ -21,7 +20,7 @@ class MentorApplicationDocumentController extends AdminApiController
 
         $document = $this->query->findDocument($id, $documentId);
 
-        if (!$document) {
+        if (! $document) {
             return response()->json([
                 'success' => false,
                 'message' => 'Dokumen verifikasi tidak ditemukan.',
@@ -30,7 +29,7 @@ class MentorApplicationDocumentController extends AdminApiController
 
         $disk = Storage::disk('local');
 
-        if (!$disk->exists($document->file_path)) {
+        if (! $disk->exists($document->file_path)) {
             return response()->json([
                 'success' => false,
                 'message' => 'File dokumen tidak ditemukan di storage.',
@@ -39,9 +38,8 @@ class MentorApplicationDocumentController extends AdminApiController
 
         return response()->file($disk->path($document->file_path), [
             'Content-Type' => $document->mime_type,
-            'Content-Disposition' =>
-                'inline; filename="' .
-                addslashes($document->original_name) .
+            'Content-Disposition' => 'inline; filename="'.
+                addslashes($document->original_name).
                 '"',
             'X-Content-Type-Options' => 'nosniff',
         ]);

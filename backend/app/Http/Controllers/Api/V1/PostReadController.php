@@ -13,8 +13,7 @@ class PostReadController extends Controller
 {
     public function __construct(
         private readonly PostQuery $postQuery
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -33,7 +32,7 @@ class PostReadController extends Controller
     {
         $post = $this->postQuery->findPublished($id);
 
-        if (!$post) {
+        if (! $post) {
             return response()->json([
                 'success' => false,
                 'message' => 'Postingan tidak ditemukan atau telah dihapus.',

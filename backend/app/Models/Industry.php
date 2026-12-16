@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class Industry extends Model
 {
@@ -19,7 +20,7 @@ class Industry extends Model
         'updated_at' => 'datetime',
     ];
 
-    public function profiles()
+    public function profiles(): HasMany
     {
         return $this->hasMany(Profile::class, 'industry_id');
     }

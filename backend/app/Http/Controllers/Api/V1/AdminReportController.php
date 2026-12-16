@@ -12,14 +12,13 @@ class AdminReportController extends Controller
 {
     public function __construct(
         private readonly AdminReportService $reportService
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): JsonResponse
     {
         $user = $request->user();
 
-        if (!$user || !$user->isAdmin()) {
+        if (! $user || ! $user->isAdmin()) {
             abort(response()->json([
                 'success' => false,
                 'message' => 'Hanya admin yang dapat mengakses laporan.',

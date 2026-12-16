@@ -25,7 +25,7 @@ class JobFactory extends Factory
             'category' => 'Technology',
             'skills' => [],
             'description' => fake()->paragraph(3),
-            'salary' => 'Rp ' . fake()->numberBetween(3, 15) . '.000.000',
+            'salary' => 'Rp '.fake()->numberBetween(3, 15).'.000.000',
             'posted_at' => now(),
             'is_active' => true,
         ];

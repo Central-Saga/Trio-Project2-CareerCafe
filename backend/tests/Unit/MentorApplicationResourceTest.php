@@ -11,7 +11,7 @@ class MentorApplicationResourceTest extends TestCase
 {
     public function test_resource_returns_application_fields_used_by_frontend(): void
     {
-        $application = (new MentorApplication())->forceFill([
+        $application = (new MentorApplication)->forceFill([
             'id' => 12,
             'user_id' => 5,
             'full_name' => 'Mentor Applicant',

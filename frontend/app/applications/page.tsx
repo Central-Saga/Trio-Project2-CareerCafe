@@ -372,8 +372,8 @@ router.push("/login");
               </h2>
 
               <p className="mx-auto mt-3 max-w-md text-sm leading-6 text-gray-500">
-                You haven't applied for any jobs yet. Find a role that suits you
-                and start your career journey.
+                You haven&apos;t applied for any jobs yet. Find a role that
+                suits you and start your career journey.
               </p>
 
               <button

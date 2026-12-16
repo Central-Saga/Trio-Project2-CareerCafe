@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Concerns\ValidatesInvariants;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Feedback extends Model
@@ -42,17 +43,17 @@ class Feedback extends Model
         ];
     }
 
-    public function session()
+    public function session(): BelongsTo
     {
         return $this->belongsTo(Session::class, 'session_id');
     }
 
-    public function mentor()
+    public function mentor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'mentor_id');
     }
 
-    public function mentee()
+    public function mentee(): BelongsTo
     {
         return $this->belongsTo(User::class, 'mentee_id');
     }

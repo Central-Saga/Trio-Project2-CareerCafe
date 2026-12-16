@@ -211,7 +211,21 @@ export default function MentorAvailabilityPage() {
   }, []);
 
   useEffect(() => {
-    void loadAvailability();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadAvailability();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadAvailability]);
 
   /* =========================================================

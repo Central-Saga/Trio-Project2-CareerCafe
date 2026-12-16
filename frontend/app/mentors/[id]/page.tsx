@@ -727,7 +727,12 @@ export default function MentorDetailPage() {
 
   const [mentor, setMentor] = useState<Mentor | null>(null);
   const [slots, setSlots] = useState<BookedSlot[]>([]);
-  const [userRole, setUserRole] = useState("");
+  const [userRole] = useState(() => {
+    if (typeof window === "undefined") {
+      return "";
+    }
+    return localStorage.getItem("user_role") || "";
+  });
 
   const [loadingMentor, setLoadingMentor] = useState(true);
   const [loadingSlots, setLoadingSlots] = useState(true);
@@ -874,24 +879,26 @@ export default function MentorDetailPage() {
   }, [mentorId]);
 
   /* ============================================================
-     LOAD USER ROLE
-  ============================================================ */
-
-  useEffect(() => {
-    const storedRole = localStorage.getItem("user_role");
-
-    if (storedRole) {
-      setUserRole(storedRole);
-    }
-  }, []);
-
-  /* ============================================================
      INITIAL LOAD
   ============================================================ */
 
   useEffect(() => {
-    loadMentor();
-    loadSlots();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      loadMentor();
+      loadSlots();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadMentor, loadSlots]);
 
   /* ============================================================

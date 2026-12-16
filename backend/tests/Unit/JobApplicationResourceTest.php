@@ -12,7 +12,7 @@ class JobApplicationResourceTest extends TestCase
 {
     public function test_resource_returns_application_fields_and_job_details(): void
     {
-        $job = new Job();
+        $job = new Job;
         $job->forceFill([
             'id' => 5,
             'title' => 'Backend Developer',
@@ -23,7 +23,7 @@ class JobApplicationResourceTest extends TestCase
             'salary' => 'Rp 8.000.000',
         ]);
 
-        $application = new JobApplication();
+        $application = new JobApplication;
         $application->forceFill([
             'id' => 10,
             'job_id' => 5,
@@ -57,7 +57,7 @@ class JobApplicationResourceTest extends TestCase
 
     public function test_resource_returns_null_job_when_relation_is_not_loaded(): void
     {
-        $application = new JobApplication();
+        $application = new JobApplication;
         $application->forceFill([
             'id' => 11,
             'job_id' => 6,

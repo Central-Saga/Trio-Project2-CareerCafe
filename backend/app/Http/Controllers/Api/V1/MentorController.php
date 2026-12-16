@@ -12,8 +12,7 @@ class MentorController extends Controller
 {
     public function __construct(
         private readonly MentorQuery $mentorQuery
-    ) {
-    }
+    ) {}
 
     /**
      * GET /api/v1/mentors
@@ -39,7 +38,7 @@ class MentorController extends Controller
     {
         $mentor = $this->mentorQuery->findActiveMentor($id);
 
-        if (!$mentor) {
+        if (! $mentor) {
             return response()->json([
                 'success' => false,
                 'message' => 'Mentor tidak ditemukan.',

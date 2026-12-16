@@ -16,12 +16,11 @@ class MentorSlotReadController extends Controller
     public function __construct(
         private readonly SlotQuery $slotQuery,
         private readonly SlotService $slotService
-    ) {
-    }
+    ) {}
 
     public function getAvailability(int $mentorId): JsonResponse
     {
-        if (!$this->slotQuery->findMentor($mentorId)) {
+        if (! $this->slotQuery->findMentor($mentorId)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Mentor tidak ditemukan.',
@@ -40,7 +39,7 @@ class MentorSlotReadController extends Controller
 
     public function getSlots(Request $request, int $mentorId): JsonResponse
     {
-        if (!$this->slotQuery->findMentor($mentorId)) {
+        if (! $this->slotQuery->findMentor($mentorId)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Mentor tidak ditemukan.',

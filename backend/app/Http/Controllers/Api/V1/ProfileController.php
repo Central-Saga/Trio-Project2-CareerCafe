@@ -14,8 +14,7 @@ class ProfileController extends Controller
 {
     public function __construct(
         private readonly ProfileService $profileService
-    ) {
-    }
+    ) {}
 
     public function getProfile(Request $request): JsonResponse
     {

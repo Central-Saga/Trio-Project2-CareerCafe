@@ -39,7 +39,7 @@ class ProfileService
     /**
      * Memperbarui profil dan skills dalam satu transaksi.
      *
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function updateProfile(
         User $user,
@@ -167,7 +167,7 @@ class ProfileService
         string $field
     ): string {
         $extension = strtolower($file->getClientOriginalExtension());
-        $filename = Str::random(40) . '.' . $extension;
+        $filename = Str::random(40).'.'.$extension;
 
         $path = $file->storeAs(
             $folder,
@@ -175,7 +175,7 @@ class ProfileService
             'public'
         );
 
-        if (!$path) {
+        if (! $path) {
             throw new RuntimeException(
                 'File media gagal disimpan.'
             );
@@ -220,7 +220,7 @@ class ProfileService
     ): bool {
         $profile = $user->profile;
 
-        if (!$profile) {
+        if (! $profile) {
             return false;
         }
 
@@ -241,7 +241,7 @@ class ProfileService
      */
     private function mediaUrl(?string $value): ?string
     {
-        if (!$value) {
+        if (! $value) {
             return null;
         }
 
@@ -254,7 +254,7 @@ class ProfileService
         }
 
         if (Str::startsWith($value, 'storage/')) {
-            return url('/' . $value);
+            return url('/'.$value);
         }
 
         return $value;
@@ -265,7 +265,7 @@ class ProfileService
      */
     private function deleteStoredFile(?string $value): void
     {
-        if (!$value) {
+        if (! $value) {
             return;
         }
 

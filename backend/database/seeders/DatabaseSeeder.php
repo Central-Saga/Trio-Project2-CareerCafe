@@ -22,7 +22,7 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $seedPassword = (string) env('SEED_PASSWORD', 'password123');
+        $seedPassword = (string) config('app.seed_password', 'password123');
 
         $industries = [
             'Technology' => 'Software development and information technology.',

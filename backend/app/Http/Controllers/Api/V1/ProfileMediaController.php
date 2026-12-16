@@ -14,8 +14,7 @@ class ProfileMediaController extends Controller
 {
     public function __construct(
         private readonly ProfileService $profileService
-    ) {
-    }
+    ) {}
 
     public function uploadPhoto(UploadProfilePhotoRequest $request): JsonResponse
     {

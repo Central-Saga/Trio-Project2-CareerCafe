@@ -620,7 +620,21 @@ const role = localStorage.getItem("user_role") || "";
   }, [router]);
 
   useEffect(() => {
-    void loadProfile();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadProfile();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadProfile]);
 
   /* =========================================================

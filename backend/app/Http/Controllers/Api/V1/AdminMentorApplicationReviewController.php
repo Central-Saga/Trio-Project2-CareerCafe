@@ -14,8 +14,7 @@ class AdminMentorApplicationReviewController extends AdminApiController
 {
     public function __construct(
         private readonly MentorApplicationService $service
-    ) {
-    }
+    ) {}
 
     public function approve(Request $request, int $id): JsonResponse
     {
@@ -31,8 +30,7 @@ class AdminMentorApplicationReviewController extends AdminApiController
 
             return response()->json([
                 'success' => true,
-                'message' =>
-                    'Pengajuan mentor berhasil disetujui. User sekarang terdaftar sebagai mentor.',
+                'message' => 'Pengajuan mentor berhasil disetujui. User sekarang terdaftar sebagai mentor.',
                 'data' => MentorApplicationResource::make($application)
                     ->resolve($request),
             ]);

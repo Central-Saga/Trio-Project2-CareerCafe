@@ -13,7 +13,7 @@ class PostResourceTest extends TestCase
 {
     public function test_post_resource_returns_frontend_fields_and_safe_author_data(): void
     {
-        $profile = new Profile();
+        $profile = new Profile;
         $profile->forceFill([
             'profile_photo' => 'profiles/test.png',
             'job_title' => 'Software Developer',
@@ -21,7 +21,7 @@ class PostResourceTest extends TestCase
             'bio' => 'Software development enthusiast.',
         ]);
 
-        $user = new User();
+        $user = new User;
         $user->forceFill([
             'id' => 10,
             'name' => 'Test Author',
@@ -31,7 +31,7 @@ class PostResourceTest extends TestCase
         ]);
         $user->setRelation('profile', $profile);
 
-        $post = new Post();
+        $post = new Post;
         $post->forceFill([
             'id' => 101,
             'user_id' => 10,
@@ -64,7 +64,7 @@ class PostResourceTest extends TestCase
 
     public function test_post_resource_omits_author_when_relation_is_not_loaded(): void
     {
-        $post = new Post();
+        $post = new Post;
         $post->forceFill([
             'id' => 102,
             'user_id' => 11,

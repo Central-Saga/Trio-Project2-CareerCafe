@@ -5,6 +5,8 @@ namespace App\Models;
 use App\Concerns\ValidatesInvariants;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class BookedSlot extends Model
 {
@@ -40,17 +42,17 @@ class BookedSlot extends Model
         ];
     }
 
-    public function mentor()
+    public function mentor(): BelongsTo
     {
         return $this->belongsTo(User::class, 'mentor_id');
     }
 
-    public function availability()
+    public function availability(): BelongsTo
     {
         return $this->belongsTo(Availability::class, 'availability_id');
     }
 
-    public function session()
+    public function session(): HasOne
     {
         return $this->hasOne(Session::class, 'booked_slot_id');
     }

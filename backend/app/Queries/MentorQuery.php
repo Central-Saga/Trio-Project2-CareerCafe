@@ -3,6 +3,7 @@
 namespace App\Queries;
 
 use App\Models\User;
+use App\Support\ApiPagination;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Http\Request;
 
@@ -18,7 +19,7 @@ class MentorQuery
             ->where('status', 'active');
 
         if ($request->filled('search')) {
-            $search = '%' . trim($request->input('search')) . '%';
+            $search = '%'.trim($request->input('search')).'%';
 
             $query->where(function ($q) use ($search) {
                 $q->where('name', 'ilike', $search)
@@ -44,7 +45,7 @@ class MentorQuery
                     $pq->where('industry_id', $industry);
                 } else {
                     $pq->whereHas('industry', function ($iq) use ($industry) {
-                        $iq->where('name', 'ilike', '%' . $industry . '%');
+                        $iq->where('name', 'ilike', '%'.$industry.'%');
                     });
                 }
             });
@@ -57,7 +58,7 @@ class MentorQuery
                 if (is_numeric($skill)) {
                     $sq->where('skills.id', $skill);
                 } else {
-                    $sq->where('skills.name', 'ilike', '%' . $skill . '%');
+                    $sq->where('skills.name', 'ilike', '%'.$skill.'%');
                 }
             });
         }
@@ -84,7 +85,7 @@ class MentorQuery
             },
         ]);
 
-        $perPage = \App\Support\ApiPagination::perPage($request, 15);
+        $perPage = ApiPagination::perPage($request, 15);
 
         return $query->latest('id')->paginate($perPage);
     }

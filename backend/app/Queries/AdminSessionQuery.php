@@ -3,6 +3,7 @@
 namespace App\Queries;
 
 use App\Models\Session;
+use App\Support\ApiPagination;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
@@ -61,7 +62,7 @@ class AdminSessionQuery
         return $query
             ->latest('id')
             ->paginate(
-                \App\Support\ApiPagination::perPage($request, 20)
+                ApiPagination::perPage($request, 20)
             );
     }
 

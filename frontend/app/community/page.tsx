@@ -369,7 +369,21 @@ export default function CommunityPage() {
   }, []);
 
   useEffect(() => {
-    loadPosts();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadPosts();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadPosts]);
 
   const filteredPosts = useMemo(() => {

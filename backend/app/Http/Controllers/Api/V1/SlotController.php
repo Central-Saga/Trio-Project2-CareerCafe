@@ -12,8 +12,7 @@ class SlotController extends Controller
 {
     public function __construct(
         private readonly SlotService $slotService
-    ) {
-    }
+    ) {}
 
     public function setAvailability(SetAvailabilityRequest $request): JsonResponse
     {
@@ -33,8 +32,7 @@ class SlotController extends Controller
 
         return response()->json([
             'success' => true,
-            'message' =>
-                'Pola ketersediaan berhasil disimpan dan slot konkret telah dibuat.',
+            'message' => 'Pola ketersediaan berhasil disimpan dan slot konkret telah dibuat.',
             'data' => AvailabilityResource::collection($templates)
                 ->resolve($request),
         ]);

@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Concerns\ValidatesInvariants;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class JobApplication extends Model
@@ -45,7 +46,7 @@ class JobApplication extends Model
     /**
      * Lamaran ini untuk pekerjaan apa?
      */
-    public function job()
+    public function job(): BelongsTo
     {
         return $this->belongsTo(Job::class);
     }
@@ -53,7 +54,7 @@ class JobApplication extends Model
     /**
      * Lamaran ini dibuat oleh user siapa?
      */
-    public function user()
+    public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
     }

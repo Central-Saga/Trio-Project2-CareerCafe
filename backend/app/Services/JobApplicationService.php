@@ -23,10 +23,10 @@ class JobApplicationService
         array $validated
     ): JobApplication {
         $file = $validated['cv'];
-        $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+        $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
         $cvPath = $file->storeAs('applications/cv', $filename);
 
-        if (!$cvPath) {
+        if (! $cvPath) {
             throw new RuntimeException('File CV gagal disimpan.');
         }
 

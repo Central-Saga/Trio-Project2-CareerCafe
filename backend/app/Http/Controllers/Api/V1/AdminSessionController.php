@@ -16,8 +16,7 @@ class AdminSessionController extends Controller
     public function __construct(
         private readonly AdminSessionQuery $sessionQuery,
         private readonly SessionService $sessionService
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -40,7 +39,7 @@ class AdminSessionController extends Controller
         $this->ensureAdmin($request);
         $session = $this->sessionQuery->findWithDetails($id);
 
-        if (!$session) {
+        if (! $session) {
             return response()->json([
                 'success' => false,
                 'message' => 'Session tidak ditemukan.',
@@ -70,7 +69,7 @@ class AdminSessionController extends Controller
         } catch (RuntimeException $exception) {
             $status = (int) $exception->getCode();
 
-            if (!in_array($status, [404, 422], true)) {
+            if (! in_array($status, [404, 422], true)) {
                 $status = 400;
             }
 
@@ -83,7 +82,7 @@ class AdminSessionController extends Controller
 
     private function ensureAdmin(Request $request): void
     {
-        if (!$request->user() || !$request->user()->isAdmin()) {
+        if (! $request->user() || ! $request->user()->isAdmin()) {
             abort(response()->json([
                 'success' => false,
                 'message' => 'Hanya admin yang dapat mengakses fitur ini.',

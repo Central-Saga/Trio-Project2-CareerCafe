@@ -40,7 +40,7 @@ class AdminMenteeQuery
                 trim((string) $request->input('status'))
             );
 
-            if (!in_array($status, ['active', 'inactive'], true)) {
+            if (! in_array($status, ['active', 'inactive'], true)) {
                 throw new \InvalidArgumentException(
                     'Status filter tidak valid.'
                 );

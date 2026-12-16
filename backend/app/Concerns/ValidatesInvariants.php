@@ -20,8 +20,10 @@ trait ValidatesInvariants
      */
     protected static function bootValidatesInvariants(): void
     {
-        static::saving(function (Model $model) {
-            $model->validateInvariants();
+        static::saving(function (Model $model): void {
+            if ($model instanceof self) {
+                $model->validateInvariants();
+            }
         });
     }
 
