@@ -7,7 +7,6 @@ import {
   useEffect,
   useMemo,
   useState,
-  type ReactNode,
 } from "react";
 import { useRouter } from "next/navigation";
 
@@ -136,14 +135,28 @@ export default function AdminMentorApplicationsPage() {
   ======================================================= */
 
   useEffect(() => {
-    const storedRole = (localStorage.getItem("user_role") || "").toLowerCase();
+    let active = true;
 
-    if (storedRole !== "admin") {
-      router.replace("/");
-      return;
-    }
+    void (async () => {
+      await Promise.resolve();
 
-    setCheckingAuth(false);
+      if (!active) {
+        return;
+      }
+
+      const storedRole = (localStorage.getItem("user_role") || "").toLowerCase();
+
+      if (storedRole !== "admin") {
+        router.replace("/");
+        return;
+      }
+
+      setCheckingAuth(false);
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [router]);
 
   /* =======================================================
@@ -235,9 +248,23 @@ setLoading(true);
   }, [activeTab]);
 
   useEffect(() => {
-    if (!checkingAuth) {
-      void loadApplications();
-    }
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      if (!checkingAuth) {
+        await loadApplications();
+      }
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [checkingAuth, loadApplications]);
 
   /* =======================================================

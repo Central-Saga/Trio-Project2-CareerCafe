@@ -136,7 +136,21 @@ setLoading(true);
   }, []);
 
   useEffect(() => {
-    loadSessions();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadSessions();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadSessions]);
 
   const filtered = useMemo(() => {

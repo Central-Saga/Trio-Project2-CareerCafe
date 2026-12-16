@@ -686,7 +686,21 @@ localStorage.removeItem("user_name");
   );
 
   useEffect(() => {
-    void loadDashboard();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadDashboard();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadDashboard]);
 
   const activeMentors = useMemo(

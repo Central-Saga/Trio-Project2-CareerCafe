@@ -17,8 +17,7 @@ abstract class SessionActionApiController extends Controller
     public function __construct(
         protected readonly SessionService $sessionService,
         protected readonly SessionQuery $sessionQuery
-    ) {
-    }
+    ) {}
 
     protected function transition(
         Request $request,
@@ -29,23 +28,19 @@ abstract class SessionActionApiController extends Controller
     ): JsonResponse {
         $session = $this->sessionQuery->findById($id);
 
-        if (!$session) {
+        if (! $session) {
             return response()->json([
                 'success' => false,
                 'message' => 'Sesi tidak ditemukan.',
             ], 404);
         }
 
-        if (!Gate::forUser($request->user())->allows($ability, $session)) {
+        if (! Gate::forUser($request->user())->allows($ability, $session)) {
             $message = match ($ability) {
-                'approve' =>
-                    'Hanya mentor yang dituju yang dapat menyetujui sesi.',
-                'reject' =>
-                    'Hanya mentor yang dituju yang dapat menolak sesi.',
-                'complete' =>
-                    'Hanya mentor pemilik sesi yang berhak menandai sesi selesai.',
-                default =>
-                    'Anda tidak memiliki hak untuk membatalkan sesi ini.',
+                'approve' => 'Hanya mentor yang dituju yang dapat menyetujui sesi.',
+                'reject' => 'Hanya mentor yang dituju yang dapat menolak sesi.',
+                'complete' => 'Hanya mentor pemilik sesi yang berhak menandai sesi selesai.',
+                default => 'Anda tidak memiliki hak untuk membatalkan sesi ini.',
             };
 
             return response()->json([

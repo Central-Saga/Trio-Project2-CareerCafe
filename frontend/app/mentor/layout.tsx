@@ -11,6 +11,7 @@ import {
   useMemo,
   useRef,
   useState,
+  useSyncExternalStore,
 } from "react";
 
 type Profile = {
@@ -164,8 +165,24 @@ export default function MentorLayout({
   const router = useRouter();
   const pathname = usePathname();
 
-  const [collapsed, setCollapsed] = useState(false);
-  const [mobileOpen, setMobileOpen] = useState(false);
+  const collapsed = useSyncExternalStore(
+    (callback) => {
+      window.addEventListener("mentor-sidebar-collapsed", callback);
+      return () => window.removeEventListener("mentor-sidebar-collapsed", callback);
+    },
+    () => localStorage.getItem("mentor_sidebar_collapsed") === "true",
+    () => false,
+  );
+
+  const setCollapsed = (next: boolean | ((current: boolean) => boolean)) => {
+    const value = typeof next === "function" ? next(collapsed) : next;
+    localStorage.setItem("mentor_sidebar_collapsed", String(value));
+    window.dispatchEvent(new Event("mentor-sidebar-collapsed"));
+  };
+
+  const [mobileState, setMobileState] = useState({ pathname, open: false });
+  const mobileOpen = mobileState.pathname === pathname && mobileState.open;
+  const setMobileOpen = (open: boolean) => setMobileState({ pathname, open });
   const [checkingAuth, setCheckingAuth] = useState(true);
   const [logoutOpen, setLogoutOpen] = useState(false);
 
@@ -185,8 +202,27 @@ export default function MentorLayout({
 
   const [notificationOpen, setNotificationOpen] = useState(false);
 
+  const getInitialReadKeys = (): string[] => {
+    if (typeof window === "undefined") {
+      return [];
+    }
+    try {
+      const savedRaw =
+        localStorage.getItem("mentor_read_notification_keys") || "[]";
+      const savedUnknown: unknown = JSON.parse(savedRaw);
+      if (Array.isArray(savedUnknown)) {
+        return savedUnknown.filter(
+          (item: unknown): item is string => typeof item === "string",
+        );
+      }
+    } catch {
+      // ignore
+    }
+    return [];
+  };
+
   const [readNotificationKeys, setReadNotificationKeys] = useState<string[]>(
-    [],
+    getInitialReadKeys,
   );
 
   const notificationRef = useRef<HTMLDivElement | null>(null);
@@ -267,26 +303,21 @@ try {
   ========================================================= */
 
   useEffect(() => {
-    try {
-      const savedRaw =
-        localStorage.getItem("mentor_read_notification_keys") || "[]";
+    let active = true;
 
-      const savedUnknown: unknown = JSON.parse(savedRaw);
+    void (async () => {
+      await Promise.resolve();
 
-      if (Array.isArray(savedUnknown)) {
-        const saved = savedUnknown.filter(
-          (item: unknown): item is string => typeof item === "string",
-        );
-
-        setReadNotificationKeys(saved);
+      if (!active) {
+        return;
       }
-    } catch {
-      setReadNotificationKeys([]);
-    }
-  }, []);
 
-  useEffect(() => {
-    void loadNotifications();
+      await loadNotifications();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadNotifications]);
 
   useEffect(() => {
@@ -613,7 +644,21 @@ const role = localStorage.getItem("user_role") || "";
   }, [router]);
 
   useEffect(() => {
-    void loadProfile();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadProfile();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadProfile]);
 
   /*
@@ -640,26 +685,8 @@ const role = localStorage.getItem("user_role") || "";
      SIDEBAR
   ========================================================= */
 
-  useEffect(() => {
-    const saved = localStorage.getItem("mentor_sidebar_collapsed");
-
-    if (saved === "true") {
-      setCollapsed(true);
-    }
-  }, []);
-
-  useEffect(() => {
-    setMobileOpen(false);
-  }, [pathname]);
-
   const toggleCollapsed = () => {
-    setCollapsed((current: boolean) => {
-      const next = !current;
-
-      localStorage.setItem("mentor_sidebar_collapsed", String(next));
-
-      return next;
-    });
+    setCollapsed((current) => !current);
   };
 
   /* =========================================================

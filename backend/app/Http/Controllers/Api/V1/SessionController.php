@@ -14,8 +14,7 @@ class SessionController extends Controller
 {
     public function __construct(
         private readonly SessionQuery $sessionQuery
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -40,14 +39,14 @@ class SessionController extends Controller
     {
         $session = $this->sessionQuery->findWithDetails($id);
 
-        if (!$session) {
+        if (! $session) {
             return response()->json([
                 'success' => false,
                 'message' => 'Sesi tidak ditemukan.',
             ], 404);
         }
 
-        if (!Gate::forUser($request->user())->allows('view', $session)) {
+        if (! Gate::forUser($request->user())->allows('view', $session)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Anda tidak memiliki akses ke sesi ini.',

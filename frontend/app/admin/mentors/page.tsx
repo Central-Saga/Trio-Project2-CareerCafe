@@ -3,7 +3,8 @@
 import OptimizedImage from "@/components/OptimizedImage";
 import { API_BASE_URL, API_ORIGIN, apiFetch } from "@/lib/api";
 import Link from "next/link";
-import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 const API_URL = API_BASE_URL;
 
@@ -408,6 +409,8 @@ function BuildingIcon({ className = "h-4 w-4" }: { className?: string }) {
 ========================================================= */
 
 export default function AdminMentorsPage() {
+  const router = useRouter();
+
   const [mentors, setMentors] = useState<Mentor[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -420,8 +423,8 @@ export default function AdminMentorsPage() {
 
   const [selectedMentor, setSelectedMentor] = useState<Mentor | null>(null);
 
-  async function loadMentors(showRefreshState = false) {
-if (showRefreshState) {
+  const loadMentors = useCallback(async (showRefreshState = false) => {
+    if (showRefreshState) {
       setRefreshing(true);
     } else {
       setLoading(true);
@@ -441,9 +444,9 @@ if (showRefreshState) {
       const result: ApiResponse = await response.json().catch(() => ({}));
 
       if (response.status === 401) {
-localStorage.removeItem("user_name");
+        localStorage.removeItem("user_name");
         localStorage.removeItem("user_role");
-        window.location.href = "/login";
+        router.push("/login");
         return;
       }
 
@@ -465,17 +468,31 @@ localStorage.removeItem("user_name");
       setLoading(false);
       setRefreshing(false);
     }
-  }
+  }, [router]);
 
   useEffect(() => {
+    let active = true;
+
     const role = localStorage.getItem("user_role");
-if (role !== "admin") {
-      window.location.href = "/";
+    if (role !== "admin") {
+      router.push("/");
       return;
     }
 
-    void loadMentors();
-  }, []);
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadMentors();
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [loadMentors, router]);
 
   const filteredMentors = useMemo(() => {
     const normalizedSearch = search.trim().toLowerCase();

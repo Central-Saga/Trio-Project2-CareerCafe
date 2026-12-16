@@ -86,7 +86,21 @@ setMentorId(id);
   }, []);
 
   useEffect(() => {
-    loadFeedback();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadFeedback();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadFeedback]);
 
   const average = useMemo(() => {

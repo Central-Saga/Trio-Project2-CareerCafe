@@ -167,12 +167,6 @@ function formatStatus(status: string): string {
   }
 }
 
-function isCancelledStatus(status: string): boolean {
-  return ["cancelled", "rejected", "expired"].includes(
-    status.toLowerCase(),
-  );
-}
-
 function statusClass(status: string): string {
   switch (status.toLowerCase()) {
     case "pending":
@@ -406,7 +400,21 @@ router.replace("/login");
   );
 
   useEffect(() => {
-    void loadSessions();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadSessions();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadSessions]);
 
   const filteredSessions = useMemo(() => {

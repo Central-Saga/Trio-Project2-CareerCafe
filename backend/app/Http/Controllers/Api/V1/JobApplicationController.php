@@ -15,8 +15,7 @@ class JobApplicationController extends Controller
     public function __construct(
         private readonly JobApplicationQuery $jobApplicationQuery,
         private readonly JobApplicationService $jobApplicationService
-    ) {
-    }
+    ) {}
 
     /**
      * GET /api/v1/applications
@@ -62,7 +61,7 @@ class JobApplicationController extends Controller
 
         $job = $this->jobApplicationQuery->findActiveJob($jobId);
 
-        if (!$job) {
+        if (! $job) {
             return response()->json([
                 'success' => false,
                 'message' => 'Lowongan pekerjaan tidak ditemukan.',

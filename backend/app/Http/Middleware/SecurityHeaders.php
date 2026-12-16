@@ -36,4 +36,3 @@ class SecurityHeaders
         return $response;
     }
 }
-

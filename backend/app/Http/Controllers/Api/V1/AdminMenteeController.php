@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\AdminMenteeResource;
 use App\Queries\AdminMenteeQuery;
+use App\Support\ApiPagination;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use InvalidArgumentException;
@@ -13,8 +14,7 @@ class AdminMenteeController extends Controller
 {
     public function __construct(
         private readonly AdminMenteeQuery $menteeQuery
-    ) {
-    }
+    ) {}
 
     /**
      * Admin melihat semua mentee.
@@ -40,7 +40,7 @@ class AdminMenteeController extends Controller
             'data' => AdminMenteeResource::collection(
                 $mentees->getCollection()
             )->resolve($request),
-            'pagination' => \App\Support\ApiPagination::metadata($mentees),
+            'pagination' => ApiPagination::metadata($mentees),
         ]);
     }
 
@@ -55,7 +55,7 @@ class AdminMenteeController extends Controller
 
         $mentee = $this->menteeQuery->findById($id);
 
-        if (!$mentee) {
+        if (! $mentee) {
             return response()->json([
                 'success' => false,
                 'message' => 'Mentee tidak ditemukan.',
@@ -76,14 +76,14 @@ class AdminMenteeController extends Controller
     {
         $user = $request->user();
 
-        if (!$user) {
+        if (! $user) {
             return response()->json([
                 'success' => false,
                 'message' => 'Unauthenticated.',
             ], 401);
         }
 
-        if (!$user->isAdmin()) {
+        if (! $user->isAdmin()) {
             return response()->json([
                 'success' => false,
                 'message' => 'Akses hanya tersedia untuk admin.',

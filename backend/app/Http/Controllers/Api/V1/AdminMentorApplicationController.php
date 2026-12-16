@@ -12,8 +12,7 @@ class AdminMentorApplicationController extends AdminApiController
 {
     public function __construct(
         private readonly MentorApplicationQuery $query
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): JsonResponse
     {
@@ -26,7 +25,7 @@ class AdminMentorApplicationController extends AdminApiController
         if ($request->filled('status')) {
             $status = strtolower(trim($request->input('status')));
 
-            if (!in_array($status, ['pending', 'approved', 'rejected'], true)) {
+            if (! in_array($status, ['pending', 'approved', 'rejected'], true)) {
                 return response()->json([
                     'success' => false,
                     'message' => 'Status filter tidak valid.',

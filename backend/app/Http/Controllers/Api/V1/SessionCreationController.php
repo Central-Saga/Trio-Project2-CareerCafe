@@ -15,18 +15,16 @@ class SessionCreationController extends Controller
 {
     public function __construct(
         private readonly SessionService $sessionService
-    ) {
-    }
+    ) {}
 
     public function store(StoreSessionRequest $request): JsonResponse
     {
         $mentee = $request->user();
 
-        if (!Gate::forUser($mentee)->allows('create', Session::class)) {
+        if (! Gate::forUser($mentee)->allows('create', Session::class)) {
             return response()->json([
                 'success' => false,
-                'message' =>
-                    'Hanya mentee yang dapat membuat permintaan sesi mentoring.',
+                'message' => 'Hanya mentee yang dapat membuat permintaan sesi mentoring.',
                 'data' => null,
             ], 403);
         }
@@ -41,8 +39,7 @@ class SessionCreationController extends Controller
 
             return response()->json([
                 'success' => true,
-                'message' =>
-                    'Permintaan coffee chat berhasil dikirim ke mentor.',
+                'message' => 'Permintaan coffee chat berhasil dikirim ke mentor.',
                 'data' => SessionResource::make($session)->resolve($request),
             ], 201);
         } catch (RuntimeException $exception) {

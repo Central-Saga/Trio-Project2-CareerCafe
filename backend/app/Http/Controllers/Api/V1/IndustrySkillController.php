@@ -12,8 +12,7 @@ class IndustrySkillController extends Controller
 {
     public function __construct(
         private readonly IndustrySkillQuery $query
-    ) {
-    }
+    ) {}
 
     public function industries(): JsonResponse
     {

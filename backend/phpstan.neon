@@ -1,0 +1,15 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    paths:
+        - app
+        - routes
+        - database
+
+    level: 0
+
+    excludePaths:
+        - app/Console/Commands/*
+
+    treatPhpDocTypesAsCertain: false

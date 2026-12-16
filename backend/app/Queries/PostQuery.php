@@ -29,7 +29,7 @@ class PostQuery
         $search = trim((string) $request->input('search', ''));
 
         if ($search !== '') {
-            $pattern = '%' . $search . '%';
+            $pattern = '%'.$search.'%';
 
             $query->where(function ($builder) use ($pattern) {
                 $builder

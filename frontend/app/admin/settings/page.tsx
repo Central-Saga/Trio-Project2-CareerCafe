@@ -47,8 +47,21 @@ export default function AdminSettingsPage() {
   const [user, setUser] = useState<User | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
 
-  const [settings, setSettings] =
-    useState<SettingsState>(DEFAULT_SETTINGS);
+  const [settings, setSettings] = useState<SettingsState>(() => {
+    if (typeof window === "undefined") {
+      return DEFAULT_SETTINGS;
+    }
+    try {
+      const storedSettings = localStorage.getItem("admin_settings");
+      if (storedSettings) {
+        const parsed = JSON.parse(storedSettings);
+        return { ...DEFAULT_SETTINGS, ...parsed };
+      }
+    } catch {
+      // ignore
+    }
+    return DEFAULT_SETTINGS;
+  });
 
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
@@ -118,22 +131,21 @@ localStorage.removeItem("user_name");
   }, [router]);
 
   useEffect(() => {
-    const storedSettings = localStorage.getItem("admin_settings");
+    let active = true;
 
-    if (storedSettings) {
-      try {
-        const parsed = JSON.parse(storedSettings);
+    void (async () => {
+      await Promise.resolve();
 
-        setSettings({
-          ...DEFAULT_SETTINGS,
-          ...parsed,
-        });
-      } catch {
-        setSettings(DEFAULT_SETTINGS);
+      if (!active) {
+        return;
       }
-    }
 
-    void loadAccount();
+      await loadAccount();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadAccount]);
 
   function updateSetting<K extends keyof SettingsState>(

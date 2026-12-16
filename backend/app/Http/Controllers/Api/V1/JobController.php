@@ -11,8 +11,7 @@ class JobController extends Controller
 {
     public function __construct(
         private readonly JobQuery $jobQuery
-    ) {
-    }
+    ) {}
 
     public function index(): JsonResponse
     {
@@ -29,7 +28,7 @@ class JobController extends Controller
     {
         $job = $this->jobQuery->findActive($id);
 
-        if (!$job) {
+        if (! $job) {
             return response()->json([
                 'success' => false,
                 'message' => 'Lowongan tidak ditemukan.',

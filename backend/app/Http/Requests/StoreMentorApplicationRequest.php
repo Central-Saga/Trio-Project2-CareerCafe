@@ -13,7 +13,7 @@ class StoreMentorApplicationRequest extends FormRequest
     {
         $user = $this->user();
 
-        if (!$user || $user->role !== 'mentee') {
+        if (! $user || $user->role !== 'mentee') {
             throw new HttpResponseException(
                 response()->json([
                     'success' => false,

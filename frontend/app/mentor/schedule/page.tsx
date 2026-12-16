@@ -95,6 +95,8 @@ export default function MentorSchedulePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
+  const [now, setNow] = useState<number>(() => Date.now());
+
   const loadSessions = useCallback(async () => {
 setLoading(true);
     setError("");
@@ -128,7 +130,21 @@ setLoading(true);
   }, []);
 
   useEffect(() => {
-    void loadSessions();
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadSessions();
+    })();
+
+    return () => {
+      active = false;
+    };
   }, [loadSessions]);
 
   const calendarCells = useMemo(() => {
@@ -223,7 +239,7 @@ setLoading(true);
   }, [selectedDateKey, sessionDates]);
 
   const upcoming = useMemo(() => {
-    const current = Date.now();
+    const current = now;
 
     return [...sessions]
       .filter((session) => {
@@ -240,7 +256,15 @@ setLoading(true);
           (parseDate(a)?.getTime() ?? 0) - (parseDate(b)?.getTime() ?? 0),
       )
       .slice(0, 6);
-  }, [sessions]);
+  }, [sessions, now]);
+
+  useEffect(() => {
+    const interval = window.setInterval(() => {
+      setNow(Date.now());
+    }, 30000);
+
+    return () => window.clearInterval(interval);
+  }, []);
 
   const changeMonth = (offset: number) => {
     setMonth(

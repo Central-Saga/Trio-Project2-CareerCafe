@@ -426,7 +426,7 @@ export default function LoginPage() {
                 "login-fade-up 600ms 250ms cubic-bezier(0.22, 1, 0.36, 1) both",
             }}
           >
-            <span className="text-gray-500">Don't have an account? </span>
+            <span className="text-gray-500">Don&apos;t have an account? </span>
 
             <Link
               href="/register"

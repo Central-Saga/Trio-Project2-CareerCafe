@@ -13,7 +13,7 @@ class ApiErrorSchemaMiddlewareTest extends TestCase
     {
         $request = Request::create('/api/test-validation', 'POST');
 
-        $response = (new ApiErrorSchemaMiddleware())->handle(
+        $response = (new ApiErrorSchemaMiddleware)->handle(
             $request,
             fn () => new JsonResponse([
                 'success' => false,
@@ -42,7 +42,7 @@ class ApiErrorSchemaMiddlewareTest extends TestCase
         try {
             $request = Request::create('/api/test-server-error', 'GET');
 
-            $response = (new ApiErrorSchemaMiddleware())->handle(
+            $response = (new ApiErrorSchemaMiddleware)->handle(
                 $request,
                 fn () => new JsonResponse([
                     'message' => 'Sensitive database details.',

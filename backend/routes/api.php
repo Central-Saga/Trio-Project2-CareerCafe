@@ -1,37 +1,35 @@
 <?php
 
-use Illuminate\Support\Facades\Route;
-
-use App\Http\Controllers\Api\V1\AuthController;
-use App\Http\Controllers\Api\V1\ProfileController;
-use App\Http\Controllers\Api\V1\MentorController;
-use App\Http\Controllers\Api\V1\SlotController;
-use App\Http\Controllers\Api\V1\SessionController;
-use App\Http\Controllers\Api\V1\SessionActionController;
-use App\Http\Controllers\Api\V1\FeedbackController;
-use App\Http\Controllers\Api\V1\PostController;
-use App\Http\Controllers\Api\V1\IndustrySkillController;
-use App\Http\Controllers\Api\V1\JobController;
-use App\Http\Controllers\Api\V1\JobApplicationController;
-use App\Http\Controllers\Api\V1\MentorApplicationController;
+use App\Http\Controllers\Api\V1\AdminMenteeController;
 use App\Http\Controllers\Api\V1\AdminMentorApplicationController;
 use App\Http\Controllers\Api\V1\AdminMentorApplicationReviewController;
-use App\Http\Controllers\Api\V1\MentorApplicationDocumentController;
-use App\Http\Controllers\Api\V1\AdminMenteeController;
-use App\Http\Controllers\Api\V1\AdminSessionController;
 use App\Http\Controllers\Api\V1\AdminReportController;
-use App\Http\Controllers\Api\V1\PostReadController;
-use App\Http\Controllers\Api\V1\ProfileMediaController;
-use App\Http\Controllers\Api\V1\SessionCreationController;
+use App\Http\Controllers\Api\V1\AdminSessionController;
+use App\Http\Controllers\Api\V1\AuthController;
 use App\Http\Controllers\Api\V1\AuthSessionController;
+use App\Http\Controllers\Api\V1\FeedbackController;
+use App\Http\Controllers\Api\V1\IndustrySkillController;
+use App\Http\Controllers\Api\V1\JobApplicationController;
+use App\Http\Controllers\Api\V1\JobController;
+use App\Http\Controllers\Api\V1\MentorApplicationController;
+use App\Http\Controllers\Api\V1\MentorApplicationDocumentController;
+use App\Http\Controllers\Api\V1\MentorController;
 use App\Http\Controllers\Api\V1\MentorSlotReadController;
+use App\Http\Controllers\Api\V1\PostController;
+use App\Http\Controllers\Api\V1\PostReadController;
+use App\Http\Controllers\Api\V1\ProfileController;
+use App\Http\Controllers\Api\V1\ProfileMediaController;
+use App\Http\Controllers\Api\V1\SessionActionController;
+use App\Http\Controllers\Api\V1\SessionController;
+use App\Http\Controllers\Api\V1\SessionCreationController;
+use App\Http\Controllers\Api\V1\SlotController;
+use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
 | API Routes - Career Café (PRD Revisi v1.1)
 |--------------------------------------------------------------------------
 */
-
 
 // =========================================================
 // Public Options
@@ -46,7 +44,6 @@ Route::get(
     '/skills',
     [IndustrySkillController::class, 'skills']
 );
-
 
 // =========================================================
 // Authentication
@@ -66,7 +63,6 @@ Route::middleware('throttle:5,1')->group(function () {
     );
 });
 
-
 // =========================================================
 // Jobs - Public Discovery
 // =========================================================
@@ -80,7 +76,6 @@ Route::get(
     '/jobs/{id}',
     [JobController::class, 'show']
 );
-
 
 // =========================================================
 // Mentors - Public Discovery
@@ -111,7 +106,6 @@ Route::get(
     [FeedbackController::class, 'mentorFeedbacks']
 );
 
-
 // =========================================================
 // Career Feed - Public Read
 // =========================================================
@@ -125,7 +119,6 @@ Route::get(
     '/posts/{id}',
     [PostReadController::class, 'show']
 );
-
 
 // =========================================================
 // Authenticated Routes - Sanctum Bearer Token
@@ -182,7 +175,6 @@ Route::middleware('auth:sanctum')->group(function () {
         [ProfileMediaController::class, 'deleteCover']
     );
 
-
     // =====================================================
     // Job Applications
     // =====================================================
@@ -196,7 +188,6 @@ Route::middleware('auth:sanctum')->group(function () {
         '/applications',
         [JobApplicationController::class, 'index']
     );
-
 
     // =====================================================
     // Mentor Applications - Mentee
@@ -212,12 +203,11 @@ Route::middleware('auth:sanctum')->group(function () {
         [MentorApplicationController::class, 'store']
     )->middleware('throttle:5,1');
 
-
     // =====================================================
     // Admin Routes
     // =====================================================
     Route::middleware('admin')->group(function () {
-        
+
         // Mentor Applications - Admin
         Route::get(
             '/admin/mentor-applications',
@@ -239,7 +229,6 @@ Route::middleware('auth:sanctum')->group(function () {
             [MentorApplicationDocumentController::class, 'show']
         );
 
-
         // Admin - Mentees
         Route::get(
             '/admin/mentees',
@@ -250,7 +239,6 @@ Route::middleware('auth:sanctum')->group(function () {
             '/admin/mentees/{id}',
             [AdminMenteeController::class, 'show']
         );
-
 
         // Admin - Sessions
         Route::get(
@@ -268,14 +256,12 @@ Route::middleware('auth:sanctum')->group(function () {
             [AdminSessionController::class, 'complete']
         );
 
-
         // Admin - Reports
         Route::get(
             '/admin/reports',
             [AdminReportController::class, 'index']
         );
     });
-
 
     // =====================================================
     // Mentor Availability Management
@@ -285,7 +271,6 @@ Route::middleware('auth:sanctum')->group(function () {
         '/availability',
         [SlotController::class, 'setAvailability']
     )->middleware('throttle:10,1');
-
 
     // =====================================================
     // Mentoring Sessions
@@ -326,7 +311,6 @@ Route::middleware('auth:sanctum')->group(function () {
         [SessionActionController::class, 'complete']
     );
 
-
     // =====================================================
     // Feedback & Rating
     // =====================================================
@@ -335,7 +319,6 @@ Route::middleware('auth:sanctum')->group(function () {
         '/sessions/{id}/feedback',
         [FeedbackController::class, 'store']
     )->middleware('throttle:5,1');
-
 
     // =====================================================
     // Posts

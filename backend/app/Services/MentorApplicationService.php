@@ -7,10 +7,9 @@ use App\Models\Profile;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RuntimeException;
 use Throwable;
-
-use Illuminate\Support\Str;
 
 class MentorApplicationService
 {
@@ -19,7 +18,7 @@ class MentorApplicationService
      *
      * File disimpan pada local/private storage, bukan public storage.
      *
-     * @param array<string, mixed> $validated
+     * @param  array<string, mixed>  $validated
      */
     public function submit(int $userId, array $validated): MentorApplication
     {
@@ -66,14 +65,14 @@ class MentorApplicationService
                 ]);
 
                 foreach ($documents as $index => $file) {
-                    $filename = Str::uuid() . '.' . $file->getClientOriginalExtension();
+                    $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
                     $path = $file->storeAs(
                         "mentor-applications/{$application->id}",
                         $filename,
                         'local'
                     );
 
-                    if (!$path) {
+                    if (! $path) {
                         throw new RuntimeException(
                             'Gagal menyimpan dokumen verifikasi.'
                         );
@@ -146,7 +145,7 @@ class MentorApplicationService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$application) {
+            if (! $application) {
                 throw new RuntimeException(
                     'Pengajuan mentor tidak ditemukan.',
                     404
@@ -165,7 +164,7 @@ class MentorApplicationService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$user) {
+            if (! $user) {
                 throw new RuntimeException(
                     'User pemohon tidak ditemukan.',
                     404
@@ -241,7 +240,7 @@ class MentorApplicationService
                 ->lockForUpdate()
                 ->first();
 
-            if (!$application) {
+            if (! $application) {
                 throw new RuntimeException(
                     'Pengajuan mentor tidak ditemukan.',
                     404

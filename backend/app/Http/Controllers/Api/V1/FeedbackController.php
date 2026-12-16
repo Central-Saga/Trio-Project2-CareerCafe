@@ -16,8 +16,7 @@ class FeedbackController extends Controller
         private readonly FeedbackService $feedbackService,
         private readonly FeedbackQuery $feedbackQuery,
         private readonly SessionQuery $sessionQuery
-    ) {
-    }
+    ) {}
 
     /**
      * POST /api/v1/sessions/{id}/feedback
@@ -26,7 +25,7 @@ class FeedbackController extends Controller
     {
         $session = $this->sessionQuery->findById($sessionId);
 
-        if (!$session) {
+        if (! $session) {
             return response()->json([
                 'success' => false,
                 'message' => 'Sesi tidak ditemukan.',

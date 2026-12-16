@@ -45,7 +45,7 @@ class MentorAvailabilitySeeder extends Seeder
                 ->where('role', 'mentor')
                 ->first();
 
-            if (!$mentor) {
+            if (! $mentor) {
                 $this->command?->warn(
                     "Mentor dengan email {$email} tidak ditemukan."
                 );

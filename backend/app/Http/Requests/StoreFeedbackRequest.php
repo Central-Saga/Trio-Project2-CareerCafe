@@ -14,7 +14,7 @@ class StoreFeedbackRequest extends FormRequest
     {
         $session = Session::find($this->route('sessionId') ?? $this->route('id'));
 
-        if (!$session) {
+        if (! $session) {
             throw new HttpResponseException(
                 response()->json([
                     'success' => false,

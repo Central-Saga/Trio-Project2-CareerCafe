@@ -356,26 +356,24 @@ export default function JobsPage() {
   const [location, setLocation] = useState("all");
   const [sortBy, setSortBy] = useState("latest");
   const [showSavedOnly, setShowSavedOnly] = useState(false);
-  const [savedJobs, setSavedJobs] = useState<number[]>([]);
-
-  /* =======================================================
-     LOAD SAVED JOBS
-  ======================================================= */
-
-  useEffect(() => {
-    const storedSavedJobs = localStorage.getItem("saved_jobs");
-
+  const [savedJobs, setSavedJobs] = useState<number[]>(() => {
+    if (typeof window === "undefined") {
+      return [];
+    }
     try {
+      const storedSavedJobs = localStorage.getItem("saved_jobs");
       const parsed = JSON.parse(storedSavedJobs ?? "null");
-
       if (Array.isArray(parsed)) {
-        setSavedJobs(parsed);
+        return parsed;
       }
     } catch {
       localStorage.removeItem("saved_jobs");
     }
-  }, []);
+    return [];
+  });
 
+  /* =======================================================
+   
   /* =======================================================
      FETCH JOBS FROM LARAVEL API
   ======================================================= */

@@ -2,7 +2,8 @@
 import OptimizedImage from "@/components/OptimizedImage";
 
 import { API_BASE_URL, API_ORIGIN, apiFetch } from "@/lib/api";
-import { useEffect, useMemo, useState } from "react";
+import { useRouter } from "next/navigation";
+import { useCallback, useEffect, useMemo, useState } from "react";
 
 const API_URL = API_BASE_URL;
 
@@ -326,29 +327,14 @@ function CloseIcon({ className = "h-5 w-5" }: { className?: string }) {
   );
 }
 
-function MapPinIcon({ className = "h-4 w-4" }: { className?: string }) {
-  return (
-    <svg
-      className={className}
-      viewBox="0 0 24 24"
-      fill="none"
-      aria-hidden="true"
-    >
-      <path
-        d="M19 10.2C19 15.2 12 20 12 20C12 20 5 15.2 5 10.2C5 6.7 8.13 4 12 4C15.87 4 19 6.7 19 10.2Z"
-        stroke="currentColor"
-        strokeWidth="1.7"
-      />
-      <circle cx="12" cy="10" r="2.2" stroke="currentColor" strokeWidth="1.7" />
-    </svg>
-  );
-}
 
 /* =========================================================
    PAGE
 ========================================================= */
 
 export default function AdminMenteesPage() {
+  const router = useRouter();
+
   const [mentees, setMentees] = useState<Mentee[]>([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
@@ -363,8 +349,8 @@ export default function AdminMenteesPage() {
 
   const [selectedMentee, setSelectedMentee] = useState<Mentee | null>(null);
 
-  async function loadMentees(showRefresh = false) {
-if (showRefresh) {
+  const loadMentees = useCallback(async (showRefresh = false) => {
+    if (showRefresh) {
       setRefreshing(true);
     } else {
       setLoading(true);
@@ -399,9 +385,9 @@ if (showRefresh) {
       const result: ApiResponse = await response.json().catch(() => ({}));
 
       if (response.status === 401) {
-localStorage.removeItem("user_name");
+        localStorage.removeItem("user_name");
         localStorage.removeItem("user_role");
-        window.location.href = "/login";
+        router.push("/login");
         return;
       }
 
@@ -422,17 +408,31 @@ localStorage.removeItem("user_name");
       setLoading(false);
       setRefreshing(false);
     }
-  }
+  }, [search, statusFilter, router]);
 
   useEffect(() => {
-const role = localStorage.getItem("user_role");
-if (role !== "admin") {
-      window.location.href = "/";
+    let active = true;
+
+    const role = localStorage.getItem("user_role");
+    if (role !== "admin") {
+      router.push("/");
       return;
     }
 
-    void loadMentees();
-  }, []);
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await loadMentees();
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [loadMentees, router]);
 
   useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -446,7 +446,7 @@ if (role !== "admin") {
     }, 350);
 
     return () => window.clearTimeout(timer);
-  }, [search, statusFilter]);
+  }, [search, statusFilter, loadMentees]);
 
   const activeCount = useMemo(
     () => mentees.filter((mentee) => getStatus(mentee) === "active").length,

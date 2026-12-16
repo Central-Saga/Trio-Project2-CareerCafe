@@ -34,7 +34,7 @@ class JobApplicationResource extends JsonResource
             'job' => $this->whenLoaded('job', function () {
                 $job = $this->job;
 
-                if (!$job) {
+                if (! $job) {
                     return null;
                 }
 

@@ -12,14 +12,14 @@ class ApiErrorSchemaMiddleware
     {
         $response = $next($request);
 
-        if (!$request->is('api/*') || $response->getStatusCode() < 400) {
+        if (! $request->is('api/*') || $response->getStatusCode() < 400) {
             return $response;
         }
 
         $status = $response->getStatusCode();
         $payload = json_decode((string) $response->getContent(), true);
 
-        if (!is_array($payload)) {
+        if (! is_array($payload)) {
             $payload = [];
         }
 

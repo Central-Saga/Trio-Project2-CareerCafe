@@ -18,14 +18,13 @@ class PostController extends Controller
     public function __construct(
         private readonly PostQuery $postQuery,
         private readonly PostService $postService
-    ) {
-    }
+    ) {}
 
     public function store(StorePostRequest $request): JsonResponse
     {
         $user = $request->user();
 
-        if (!Gate::forUser($user)->allows('create', Post::class)) {
+        if (! Gate::forUser($user)->allows('create', Post::class)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Anda tidak memiliki hak untuk membuat postingan.',
@@ -47,14 +46,14 @@ class PostController extends Controller
     ): JsonResponse {
         $post = $this->postQuery->findById($id);
 
-        if (!$post) {
+        if (! $post) {
             return response()->json([
                 'success' => false,
                 'message' => 'Postingan tidak ditemukan.',
             ], 404);
         }
 
-        if (!Gate::forUser($request->user())->allows('update', $post)) {
+        if (! Gate::forUser($request->user())->allows('update', $post)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Anda tidak memiliki hak untuk mengedit postingan ini.',
@@ -74,14 +73,14 @@ class PostController extends Controller
     {
         $post = $this->postQuery->findById($id);
 
-        if (!$post) {
+        if (! $post) {
             return response()->json([
                 'success' => false,
                 'message' => 'Postingan tidak ditemukan.',
             ], 404);
         }
 
-        if (!Gate::forUser($request->user())->allows('delete', $post)) {
+        if (! Gate::forUser($request->user())->allows('delete', $post)) {
             return response()->json([
                 'success' => false,
                 'message' => 'Anda tidak memiliki hak untuk menghapus postingan ini.',
