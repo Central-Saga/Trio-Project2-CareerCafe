@@ -2,7 +2,6 @@
 
 namespace Tests\Feature;
 
-use App\Models\Profile;
 use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Model;
@@ -69,5 +68,6 @@ class ProfileUpdateTransactionTest extends TestCase
     public function test_lazy_loading_prevention_is_enabled_during_testing(): void
     {
         $this->assertTrue(Model::preventsLazyLoading());
+        $this->assertFalse(Model::preventsSilentlyDiscardingAttributes());
     }
 }

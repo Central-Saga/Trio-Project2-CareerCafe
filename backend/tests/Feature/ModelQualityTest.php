@@ -41,6 +41,14 @@ class ModelQualityTest extends TestCase
                 class_uses_recursive($model),
             );
         }
+
+        $this->assertCount(5, [
+            Session::class,
+            JobApplication::class,
+            MentorApplication::class,
+            Post::class,
+            Feedback::class,
+        ]);
     }
 
     public function test_soft_deleted_records_are_hidden_from_normal_queries(): void
