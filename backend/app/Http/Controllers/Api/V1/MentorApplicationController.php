@@ -7,6 +7,7 @@ use App\Http\Requests\StoreMentorApplicationRequest;
 use App\Http\Resources\MentorApplicationResource;
 use App\Queries\MentorApplicationQuery;
 use App\Services\MentorApplicationService;
+use App\Support\ApiPagination;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Throwable;
@@ -20,15 +21,14 @@ class MentorApplicationController extends Controller
 
     public function index(Request $request): JsonResponse
     {
-        $applications = $this->query->forUser(
-            (int) $request->user()->id
-        );
+        $applications = $this->query->paginateForUser($request);
 
         return response()->json([
             'success' => true,
             'message' => 'Riwayat pengajuan mentor berhasil diambil.',
-            'data' => MentorApplicationResource::collection($applications)
+            'data' => MentorApplicationResource::collection($applications->getCollection())
                 ->resolve($request),
+            'pagination' => ApiPagination::metadata($applications),
         ]);
     }
 

@@ -114,8 +114,7 @@ class PostPolicyEndpointTest extends TestCase
         Sanctum::actingAs($owner);
 
         $this->deleteJson("/api/v1/posts/{$post->id}")
-            ->assertOk()
-            ->assertJsonPath('success', true);
+            ->assertNoContent();
 
         $this->assertSoftDeleted('posts', [
             'id' => $post->id,

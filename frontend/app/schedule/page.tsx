@@ -1573,7 +1573,7 @@ if (!selectedSlot) {
                     <div
                       className={[
                         "rounded-2xl border p-4 transition-all duration-700",
-                        selectedDate
+                        effectiveSelectedDate
                           ? "border-[#DCE7DA] bg-[#F5F8F3]"
                           : "border-gray-100 bg-[#FCFBF8]",
                       ].join(" ")}

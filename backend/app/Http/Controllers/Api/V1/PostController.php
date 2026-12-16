@@ -12,6 +12,7 @@ use App\Services\PostService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Gate;
+use Symfony\Component\HttpFoundation\Response;
 
 class PostController extends Controller
 {
@@ -69,7 +70,7 @@ class PostController extends Controller
         ]);
     }
 
-    public function destroy(Request $request, int $id): JsonResponse
+    public function destroy(Request $request, int $id): Response
     {
         $post = $this->postQuery->findById($id);
 
@@ -89,10 +90,7 @@ class PostController extends Controller
 
         $this->postService->delete($post);
 
-        return response()->json([
-            'success' => true,
-            'message' => 'Postingan berhasil dihapus.',
-            'data' => null,
-        ]);
+        // 204 No Content: resource terhapus, tidak ada body.
+        return response()->noContent();
     }
 }

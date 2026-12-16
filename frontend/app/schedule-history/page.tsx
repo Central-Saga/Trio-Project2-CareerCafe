@@ -559,12 +559,8 @@ export default function ScheduleHistoryPage() {
   const [ratingError, setRatingError] = useState("");
   const [ratingSuccess, setRatingSuccess] = useState(false);
 
-  useEffect(() => {
-void fetchSessions(selectedTab);
-  }, [router, selectedTab]);
-
-  async function fetchSessions(tab: TabKey, silent = false) {
-try {
+  const fetchSessions = useCallback(async (tab: TabKey, silent = false) => {
+    try {
       if (silent) {
         setRefreshing(true);
       } else {
@@ -608,7 +604,25 @@ router.replace("/login");
       setLoading(false);
       setRefreshing(false);
     }
-  }
+  }, [router]);
+
+  useEffect(() => {
+    let active = true;
+
+    void (async () => {
+      await Promise.resolve();
+
+      if (!active) {
+        return;
+      }
+
+      await fetchSessions(selectedTab);
+    })();
+
+    return () => {
+      active = false;
+    };
+  }, [fetchSessions, selectedTab]);
 
   async function openDetail(sessionId: number) {
 try {

@@ -4,12 +4,13 @@ namespace App\Queries;
 
 use App\Models\MentorApplication;
 use App\Models\MentorApplicationDocument;
+use App\Support\ApiPagination;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
-use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Http\Request;
 
 class MentorApplicationQuery
 {
-    public function forUser(int $userId): Collection
+    public function paginateForUser(Request $request): LengthAwarePaginator
     {
         return MentorApplication::query()
             ->with([
@@ -17,9 +18,9 @@ class MentorApplicationQuery
                 'reviewer:id,name,email',
                 'documents:id,mentor_application_id,document_type,original_name,mime_type,file_size,created_at',
             ])
-            ->where('user_id', $userId)
+            ->where('user_id', $request->user()->id)
             ->latest('id')
-            ->get();
+            ->paginate(ApiPagination::perPage($request));
     }
 
     public function paginateForAdmin(

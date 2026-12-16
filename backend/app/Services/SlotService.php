@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Models\Availability;
 use App\Models\User;
+use App\Queries\SlotQuery;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
@@ -58,6 +59,7 @@ class SlotService
         $templates = Availability::query()
             ->where('mentor_id', $mentorId)
             ->where('is_active', true)
+            ->limit(SlotQuery::MAX_AVAILABILITY_TEMPLATES)
             ->get();
 
         if ($templates->isEmpty()) {

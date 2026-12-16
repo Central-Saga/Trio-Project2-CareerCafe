@@ -5,7 +5,9 @@ namespace App\Http\Controllers\Api\V1;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\JobResource;
 use App\Queries\JobQuery;
+use App\Support\ApiPagination;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class JobController extends Controller
 {
@@ -13,14 +15,16 @@ class JobController extends Controller
         private readonly JobQuery $jobQuery
     ) {}
 
-    public function index(): JsonResponse
+    public function index(Request $request): JsonResponse
     {
+        $jobs = $this->jobQuery->paginate($request);
+
         return response()->json([
             'success' => true,
             'message' => 'Daftar lowongan berhasil diambil.',
-            'data' => JobResource::collection(
-                $this->jobQuery->allActive()
-            )->resolve(request()),
+            'data' => JobResource::collection($jobs->getCollection())
+                ->resolve($request),
+            'pagination' => ApiPagination::metadata($jobs),
         ]);
     }
 

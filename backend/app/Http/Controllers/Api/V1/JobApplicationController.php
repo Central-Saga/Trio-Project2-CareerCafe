@@ -7,6 +7,7 @@ use App\Http\Requests\StoreJobApplicationRequest;
 use App\Http\Resources\JobApplicationResource;
 use App\Queries\JobApplicationQuery;
 use App\Services\JobApplicationService;
+use App\Support\ApiPagination;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 
@@ -32,13 +33,14 @@ class JobApplicationController extends Controller
             ], 403);
         }
 
-        $applications = $this->jobApplicationQuery->forUser($user->id);
+        $applications = $this->jobApplicationQuery->paginateForUser($request);
 
         return response()->json([
             'success' => true,
             'message' => 'Daftar lamaran berhasil diambil.',
-            'data' => JobApplicationResource::collection($applications)
+            'data' => JobApplicationResource::collection($applications->getCollection())
                 ->resolve($request),
+            'pagination' => ApiPagination::metadata($applications),
         ]);
     }
 

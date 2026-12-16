@@ -1,10 +1,11 @@
 'use client';
 
 export default function GlobalError({
-  _error,
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  error,
   reset,
 }: {
-  _error: Error & { digest?: string };
+  error: Error & { digest?: string };
   reset: () => void;
 }) {
   return (

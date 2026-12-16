@@ -4,23 +4,25 @@ namespace App\Queries;
 
 use App\Models\Job;
 use App\Models\JobApplication;
-use Illuminate\Database\Eloquent\Collection;
+use App\Support\ApiPagination;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Http\Request;
 
 class JobApplicationQuery
 {
     /**
      * Ambil daftar lamaran milik pengguna beserta ringkasan lowongan.
      */
-    public function forUser(int $userId): Collection
+    public function paginateForUser(Request $request): LengthAwarePaginator
     {
         return JobApplication::query()
             ->with([
                 'job:id,title,company,location,type,category,salary',
             ])
-            ->where('user_id', $userId)
+            ->where('user_id', $request->user()->id)
             ->orderByDesc('applied_at')
             ->orderByDesc('id')
-            ->get();
+            ->paginate(ApiPagination::perPage($request));
     }
 
     /**

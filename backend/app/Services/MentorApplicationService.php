@@ -200,7 +200,7 @@ class MentorApplicationService
                 ->filter(fn ($skillId) => $skillId > 0)
                 ->unique()
                 ->values()
-                ->all();
+                ->toArray();
 
             $user->skills()->sync($skills);
 
