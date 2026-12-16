@@ -2,6 +2,12 @@
 import OptimizedImage from "@/components/OptimizedImage";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
+import FormFieldError from "@/components/FormFieldError";
+import {
+  extractMessage,
+  flattenFieldErrors,
+  normalizeFieldErrors,
+} from "@/lib/form-errors";
 import {
   Suspense,
   useCallback,
@@ -314,6 +320,9 @@ function SchedulePageContent() {
 
   const [error, setError] = useState("");
   const [bookingError, setBookingError] = useState("");
+  const [bookingFieldErrors, setBookingFieldErrors] = useState<
+    Record<string, string[]>
+  >({});
 
   const [successModal, setSuccessModal] = useState<BookingSuccess | null>(null);
 
@@ -523,7 +532,9 @@ const controller = new AbortController();
 
   const handleBooking = async () => {
     setBookingError("");
-if (!selectedSlot) {
+    setBookingFieldErrors({});
+
+    if (!selectedSlot) {
       setBookingError("Please select a consultation time first.");
 
       return;
@@ -570,19 +581,20 @@ if (!selectedSlot) {
       const data = await response.json();
 
       if (!response.ok || !data.success) {
-        let messageText = data.message || "Failed to book the session.";
+        const normalized = normalizeFieldErrors(data);
+        const messages = flattenFieldErrors(normalized);
 
-        if (data.errors) {
-          const validationMessages = Object.values(data.errors)
-            .flat()
-            .map(String);
+        setBookingFieldErrors(normalized);
 
-          if (validationMessages.length > 0) {
-            messageText = validationMessages.join(" ");
-          }
+        if (response.status === 422 && messages.length > 0) {
+          setBookingError("");
+        } else {
+          throw new Error(
+            extractMessage(data, "Failed to book the session."),
+          );
         }
 
-        throw new Error(messageText);
+        return;
       }
 
       setSuccessModal({
@@ -1320,7 +1332,19 @@ if (!selectedSlot) {
                       onChange={(event) => setTopic(event.target.value)}
                       placeholder="Example: Preparing for a frontend developer interview"
                       maxLength={255}
+                      aria-invalid={
+                        bookingFieldErrors.topic ? "true" : undefined
+                      }
+                      aria-describedby={
+                        bookingFieldErrors.topic ? "topic-error" : undefined
+                      }
                       className="w-full rounded-2xl border border-gray-200 bg-[#FCFBF8] px-4 py-4 text-sm text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-600 focus:border-[#1E3F20] focus:bg-white focus:ring-4 focus:ring-[#1E3F20]/10"
+                    />
+
+                    <FormFieldError
+                      fieldErrors={bookingFieldErrors}
+                      fieldName="topic"
+                      id="topic-error"
                     />
                   </div>
 
@@ -1348,7 +1372,19 @@ if (!selectedSlot) {
                       }}
                       rows={6}
                       placeholder="Tell us what you're working through or what you'd like to ask..."
+                      aria-invalid={
+                        bookingFieldErrors.message ? "true" : undefined
+                      }
+                      aria-describedby={
+                        bookingFieldErrors.message ? "message-error" : undefined
+                      }
                       className="w-full resize-none rounded-2xl border border-gray-200 bg-[#FCFBF8] px-4 py-4 text-sm leading-6 text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-600 focus:border-[#1E3F20] focus:bg-white focus:ring-4 focus:ring-[#1E3F20]/10"
+                    />
+
+                    <FormFieldError
+                      fieldErrors={bookingFieldErrors}
+                      fieldName="message"
+                      id="message-error"
                     />
                   </div>
 
@@ -1482,7 +1518,23 @@ if (!selectedSlot) {
                           }
                           placeholder="Example: Career Cafe Denpasar"
                           maxLength={255}
+                          aria-invalid={
+                            bookingFieldErrors.meeting_location
+                              ? "true"
+                              : undefined
+                          }
+                          aria-describedby={
+                            bookingFieldErrors.meeting_location
+                              ? "location-error"
+                              : undefined
+                          }
                           className="w-full rounded-2xl border border-gray-200 bg-white px-4 py-3.5 text-sm text-[#2C1E16] outline-none transition-all duration-500 placeholder:text-gray-600 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
+                        />
+
+                        <FormFieldError
+                          fieldErrors={bookingFieldErrors}
+                          fieldName="meeting_location"
+                          id="location-error"
                         />
                       </div>
                     </Reveal>

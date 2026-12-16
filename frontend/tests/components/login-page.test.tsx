@@ -89,6 +89,54 @@ describe("LoginPage", () => {
     });
   });
 
+  it("shows Laravel 422 error on the matching field", async () => {
+    server.use(
+      http.post("http://localhost:8000/api/v1/login", () =>
+        HttpResponse.json(
+          {
+            success: false,
+            message: "Validasi gagal.",
+            errors: {
+              email: ["Format email tidak valid."],
+              password: ["Password minimal 8 karakter."],
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+
+    const user = userEvent.setup();
+    render(<LoginPage />);
+
+    await user.type(
+      screen.getByLabelText(/email or phone/i),
+      "bad-email@example.com",
+    );
+    await user.type(screen.getByLabelText(/password/i), "short");
+    await user.click(screen.getByRole("button", { name: /masuk/i }));
+
+    await waitFor(() => {
+      expect(
+        screen.getByText("Format email tidak valid."),
+      ).toBeInTheDocument();
+    });
+
+    const emailError = screen.getByText("Format email tidak valid.");
+    const passwordError = screen.getByText("Password minimal 8 karakter.");
+
+    expect(emailError).toHaveAttribute("data-field-error", "email");
+    expect(passwordError).toHaveAttribute("data-field-error", "password");
+    expect(screen.getByLabelText(/email or phone/i)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+    expect(screen.getByLabelText(/password/i)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+  });
+
   it("shows error message on network failure", async () => {
     server.use(
       http.post("http://localhost:8000/api/v1/login", () => {

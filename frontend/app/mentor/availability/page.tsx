@@ -1,6 +1,7 @@
 "use client";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
+import { getFieldError, normalizeFieldErrors } from "@/lib/form-errors";
 import { useCallback, useEffect, useMemo, useState } from "react";
 
 type Availability = {
@@ -114,6 +115,9 @@ export default function MentorAvailabilityPage() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState("");
+  const [fieldErrors, setFieldErrors] = useState<
+    Record<string, string[]>
+  >({});
 
   const [showSuccessPopup, setShowSuccessPopup] = useState(false);
 
@@ -272,6 +276,7 @@ export default function MentorAvailabilityPage() {
 
     setError("");
     setSuccess("");
+    setFieldErrors({});
   };
 
   /* =========================================================
@@ -280,6 +285,24 @@ export default function MentorAvailabilityPage() {
 
   const activeDays = useMemo(() => {
     return schedule.filter((day) => day.enabled).length;
+  }, [schedule]);
+
+  /*
+   * Index payload availabilities hanya menghitung hari aktif.
+   * Dipakai untuk mencocokkan error Laravel "availabilities.0.start_time".
+   */
+  const availabilityIndexByDay = useMemo(() => {
+    const map = new Map<number, number>();
+    let payloadIndex = 0;
+
+    for (const day of schedule) {
+      if (day.enabled) {
+        map.set(day.day_of_week, payloadIndex);
+        payloadIndex += 1;
+      }
+    }
+
+    return map;
   }, [schedule]);
 
   /* =========================================================
@@ -354,15 +377,14 @@ setError("");
         /*
          * Laravel validation errors.
          */
-        if (result?.errors) {
-          const messages = Object.values(result.errors)
-            .flatMap((value) => (Array.isArray(value) ? value : [value]))
-            .filter(Boolean);
+        const normalized = normalizeFieldErrors(result);
+        const messages = Object.values(normalized).flat();
 
-          if (messages.length > 0) {
-            setError(messages.join(" "));
-            return;
-          }
+        setFieldErrors(normalized);
+
+        if (messages.length > 0) {
+          setError(messages.join(" "));
+          return;
         }
 
         setError(result?.message || "Gagal menyimpan availability.");
@@ -735,6 +757,17 @@ setError("");
                         disabled={!day.enabled}
                         className="w-[105px] cursor-pointer rounded-xl border border-[#DDD9D0] bg-white px-3 py-2.5 text-sm font-bold text-gray-700 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CDBEE2] hover:shadow-[0_8px_18px_rgba(88,69,111,0.06)] focus:-translate-y-0.5 focus:border-[#8B6FB5] focus:ring-4 focus:ring-[#8B6FB5]/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500 disabled:hover:translate-y-0 disabled:hover:border-[#DDD9D0] disabled:hover:shadow-none"
                       />
+
+                      {day.enabled && (
+                        <p className="mt-1 text-[10px] text-red-600 font-medium">
+                          {getFieldError(
+                            fieldErrors,
+                            `availabilities.${availabilityIndexByDay.get(
+                              day.day_of_week
+                            )}.start_time`,
+                          )}
+                        </p>
+                      )}
                     </div>
 
                     <div>
@@ -755,6 +788,17 @@ setError("");
                         disabled={!day.enabled}
                         className="w-[105px] cursor-pointer rounded-xl border border-[#DDD9D0] bg-white px-3 py-2.5 text-sm font-bold text-gray-700 outline-none transition-all duration-300 hover:-translate-y-0.5 hover:border-[#CDBEE2] hover:shadow-[0_8px_18px_rgba(88,69,111,0.06)] focus:-translate-y-0.5 focus:border-[#8B6FB5] focus:ring-4 focus:ring-[#8B6FB5]/10 disabled:cursor-not-allowed disabled:bg-gray-100 disabled:text-gray-500 disabled:hover:translate-y-0 disabled:hover:border-[#DDD9D0] disabled:hover:shadow-none"
                       />
+
+                      {day.enabled && (
+                        <p className="mt-1 text-[10px] text-red-600 font-medium">
+                          {getFieldError(
+                            fieldErrors,
+                            `availabilities.${availabilityIndexByDay.get(
+                              day.day_of_week
+                            )}.end_time`,
+                          )}
+                        </p>
+                      )}
                     </div>
                   </div>
                 </div>

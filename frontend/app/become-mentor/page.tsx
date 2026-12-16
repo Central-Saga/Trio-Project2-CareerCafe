@@ -1,6 +1,8 @@
 "use client";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
+import FormFieldError from "@/components/FormFieldError";
+import { getFieldError, normalizeFieldErrors } from "@/lib/form-errors";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
@@ -434,12 +436,15 @@ export default function BecomeMentorPage() {
       const data = await response.json().catch(() => null);
 
       if (!response.ok) {
+        const normalized = normalizeFieldErrors(data);
+
+        setFieldErrors(normalized);
+
         setError(
           data?.message ||
             "Pengajuan mentor gagal dikirim. Periksa kembali data yang kamu isi.",
         );
 
-        setFieldErrors(data?.errors ?? {});
         return;
       }
 
@@ -900,7 +905,8 @@ export default function BecomeMentorPage() {
                     value={fullName}
                     onChange={setFullName}
                     placeholder="Your full name"
-                    error={fieldErrors.full_name?.[0]}
+                    error={getFieldError(fieldErrors, "full_name")}
+                    fieldName="full_name"
                   />
 
                   <Field
@@ -909,7 +915,8 @@ export default function BecomeMentorPage() {
                     value={jobTitle}
                     onChange={setJobTitle}
                     placeholder="e.g. Senior Product Designer"
-                    error={fieldErrors.job_title?.[0]}
+                    error={getFieldError(fieldErrors, "job_title")}
+                    fieldName="job_title"
                   />
 
                   <Field
@@ -917,7 +924,8 @@ export default function BecomeMentorPage() {
                     value={company}
                     onChange={setCompany}
                     placeholder="e.g. Tokopedia"
-                    error={fieldErrors.company?.[0]}
+                    error={getFieldError(fieldErrors, "company")}
+                    fieldName="company"
                   />
 
                   <Field
@@ -925,7 +933,8 @@ export default function BecomeMentorPage() {
                     value={location}
                     onChange={setLocation}
                     placeholder="e.g. Jakarta, Indonesia"
-                    error={fieldErrors.location?.[0]}
+                    error={getFieldError(fieldErrors, "location")}
+                    fieldName="location"
                   />
 
                   <Field
@@ -937,7 +946,8 @@ export default function BecomeMentorPage() {
                     value={experienceYears}
                     onChange={setExperienceYears}
                     placeholder="0"
-                    error={fieldErrors.experience_years?.[0]}
+                    error={getFieldError(fieldErrors, "experience_years")}
+                    fieldName="experience_years"
                   />
 
                   <Field
@@ -945,7 +955,8 @@ export default function BecomeMentorPage() {
                     value={education}
                     onChange={setEducation}
                     placeholder="e.g. S.Kom, Computer Science"
-                    error={fieldErrors.education?.[0]}
+                    error={getFieldError(fieldErrors, "education")}
+                    fieldName="education"
                   />
 
                   <div>
@@ -964,6 +975,14 @@ export default function BecomeMentorPage() {
                         onChange={(event) => setIndustryId(event.target.value)}
                         className="w-full rounded-2xl border border-[#DED7CB] bg-white px-4 py-3.5 text-sm font-medium text-gray-700 outline-none transition focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
                         disabled={loadingOptions}
+                        aria-invalid={
+                          fieldErrors.industry_id ? "true" : undefined
+                        }
+                        aria-describedby={
+                          fieldErrors.industry_id
+                            ? "industry_id-error"
+                            : undefined
+                        }
                       >
                         <option value="">
                           {loadingOptions
@@ -979,11 +998,11 @@ export default function BecomeMentorPage() {
                       </select>
                     </motion.div>
 
-                    {fieldErrors.industry_id?.[0] && (
-                      <p className="mt-2 text-xs font-semibold text-red-600">
-                        {fieldErrors.industry_id[0]}
-                      </p>
-                    )}
+                    <FormFieldError
+                      fieldErrors={fieldErrors}
+                      fieldName="industry_id"
+                      id="industry_id-error"
+                    />
                   </div>
 
                   <Field
@@ -991,7 +1010,8 @@ export default function BecomeMentorPage() {
                     value={linkedinUrl}
                     onChange={setLinkedinUrl}
                     placeholder="https://linkedin.com/in/..."
-                    error={fieldErrors.linkedin_url?.[0]}
+                    error={getFieldError(fieldErrors, "linkedin_url")}
+                    fieldName="linkedin_url"
                   />
                 </div>
               </div>
@@ -1104,11 +1124,11 @@ export default function BecomeMentorPage() {
                   })}
                 </div>
 
-                {fieldErrors.skills?.[0] && (
-                  <p className="mt-3 text-xs font-semibold text-red-600">
-                    {fieldErrors.skills[0]}
-                  </p>
-                )}
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="skills"
+                  className="mt-3"
+                />
 
                 <div className="mt-5 flex items-center justify-between rounded-2xl border border-[#EEE7DC] bg-[#FCFAF6] px-4 py-3">
                   <p className="text-xs font-semibold text-gray-500">
@@ -1250,11 +1270,11 @@ export default function BecomeMentorPage() {
                       </div>
                     </motion.div>
 
-                    {fieldErrors.documents?.[0] && (
-                      <p className="mt-3 text-xs font-semibold text-red-600">
-                        {fieldErrors.documents[0]}
-                      </p>
-                    )}
+                    <FormFieldError
+                      fieldErrors={fieldErrors}
+                      fieldName="documents"
+                      className="mt-3"
+                    />
 
                     <AnimatePresence initial={false}>
                       {documents.length > 0 ? (
@@ -1499,7 +1519,8 @@ export default function BecomeMentorPage() {
                     onChange={setBio}
                     placeholder="Ceritakan pengalaman, keahlian, dan bidang yang kamu kuasai..."
                     maxLength={3000}
-                    error={fieldErrors.bio?.[0]}
+                    error={getFieldError(fieldErrors, "bio")}
+                    fieldName="bio"
                   />
 
                   <TextareaField
@@ -1509,7 +1530,8 @@ export default function BecomeMentorPage() {
                     onChange={setMotivation}
                     placeholder="Ceritakan motivasi kamu membantu mentee..."
                     maxLength={3000}
-                    error={fieldErrors.motivation?.[0]}
+                    error={getFieldError(fieldErrors, "motivation")}
+                    fieldName="motivation"
                   />
                 </div>
               </div>
@@ -1618,6 +1640,7 @@ function Field({
   onChange,
   placeholder,
   error,
+  fieldName,
   type = "text",
   min,
   max,
@@ -1628,6 +1651,7 @@ function Field({
   onChange: (value: string) => void;
   placeholder?: string;
   error?: string;
+  fieldName?: string;
   type?: string;
   min?: string;
   max?: string;
@@ -1647,13 +1671,17 @@ function Field({
         onChange={(event) => onChange(event.target.value)}
         placeholder={placeholder}
         required={required}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={fieldName ? `${fieldName}-error` : undefined}
         className="w-full rounded-2xl border border-[#DED7CB] bg-white px-4 py-3.5 text-sm font-medium text-gray-700 outline-none transition placeholder:text-gray-500 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
       />
 
-      {error && (
-        <p
-          role="alert"
-          aria-live="assertive" className="mt-2 text-xs font-semibold text-red-600">{error}</p>
+      {fieldName && (
+        <FormFieldError
+          fieldErrors={{ [fieldName]: error ? [error] : [] }}
+          fieldName={fieldName}
+          id={`${fieldName}-error`}
+        />
       )}
     </div>
   );
@@ -1666,6 +1694,7 @@ function TextareaField({
   onChange,
   placeholder,
   error,
+  fieldName,
   maxLength,
 }: {
   label: string;
@@ -1674,6 +1703,7 @@ function TextareaField({
   onChange: (value: string) => void;
   placeholder?: string;
   error?: string;
+  fieldName?: string;
   maxLength?: number;
 }) {
   return (
@@ -1698,13 +1728,17 @@ function TextareaField({
         required={required}
         maxLength={maxLength}
         rows={7}
+        aria-invalid={error ? "true" : undefined}
+        aria-describedby={fieldName ? `${fieldName}-error` : undefined}
         className="w-full resize-none rounded-2xl border border-[#DED7CB] bg-white px-4 py-3.5 text-sm font-medium leading-7 text-gray-700 outline-none transition placeholder:text-gray-500 focus:border-[#1E3F20] focus:ring-4 focus:ring-[#1E3F20]/10"
       />
 
-      {error && (
-        <p
-          role="alert"
-          aria-live="assertive" className="mt-2 text-xs font-semibold text-red-600">{error}</p>
+      {fieldName && (
+        <FormFieldError
+          fieldErrors={{ [fieldName]: error ? [error] : [] }}
+          fieldName={fieldName}
+          id={`${fieldName}-error`}
+        />
       )}
     </div>
   );

@@ -1,6 +1,12 @@
 "use client";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
+import FormFieldError from "@/components/FormFieldError";
+import {
+  extractMessage,
+  flattenFieldErrors,
+  normalizeFieldErrors,
+} from "@/lib/form-errors";
 import {
   useEffect,
   useState,
@@ -92,6 +98,7 @@ export default function JobApplyPage() {
 
   const [error, setError] = useState("");
   const [success, setSuccess] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   /* =======================================================
      LOAD JOB + USER
@@ -198,6 +205,18 @@ export default function JobApplyPage() {
       ...current,
       [field]: value,
     }));
+
+    setFieldErrors((current) => {
+      if (!current[field]) {
+        return current;
+      }
+
+      const next = { ...current };
+
+      delete next[field];
+
+      return next;
+    });
   };
 
   /* =======================================================
@@ -206,6 +225,12 @@ export default function JobApplyPage() {
 
   const handleCvChange = (event: ChangeEvent<HTMLInputElement>) => {
     setError("");
+
+    setFieldErrors((current) => {
+      const next = { ...current };
+      delete next.cv;
+      return next;
+    });
 
     const file = event.target.files?.[0];
 
@@ -327,22 +352,20 @@ router.push("/login");
           return;
         }
 
-        if (response.status === 422) {
-          const validationErrors = data?.errors;
+        const normalized = normalizeFieldErrors(data);
+        const messages = flattenFieldErrors(normalized);
 
-          if (validationErrors) {
-            const messages = Object.values(validationErrors)
-              .flat()
-              .filter(Boolean)
-              .join(" ");
+        setFieldErrors(normalized);
 
-            throw new Error(
-              messages || data?.message || "The application data is invalid.",
-            );
-          }
+        if (response.status === 422 && messages.length > 0) {
+          setError("");
+        } else {
+          throw new Error(
+            extractMessage(data, "Failed to submit the application."),
+          );
         }
 
-        throw new Error(data?.message ?? "Failed to submit the application.");
+        return;
       }
 
       /* =================================================
@@ -622,7 +645,17 @@ router.push("/login");
                   }
                   placeholder="Enter your full name"
                   required
+                  aria-invalid={fieldErrors.full_name ? "true" : undefined}
+                  aria-describedby={
+                    fieldErrors.full_name ? "full_name-error" : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="full_name"
+                  id="full_name-error"
                 />
               </div>
 
@@ -645,7 +678,17 @@ router.push("/login");
                   }
                   placeholder="name@example.com"
                   required
+                  aria-invalid={fieldErrors.email ? "true" : undefined}
+                  aria-describedby={
+                    fieldErrors.email ? "email-error" : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="email"
+                  id="email-error"
                 />
               </div>
 
@@ -666,7 +709,17 @@ router.push("/login");
                     handleChange("phone", event.target.value)
                   }
                   placeholder="081234567890"
+                  aria-invalid={fieldErrors.phone ? "true" : undefined}
+                  aria-describedby={
+                    fieldErrors.phone ? "phone-error" : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="phone"
+                  id="phone-error"
                 />
               </div>
 
@@ -742,6 +795,12 @@ router.push("/login");
                   Your resume will be saved with your application and used
                   during the selection process.
                 </p>
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="cv"
+                  id="cv-error"
+                />
               </div>
 
               {/* PORTFOLIO */}
@@ -764,7 +823,21 @@ router.push("/login");
                     handleChange("portfolio_url", event.target.value)
                   }
                   placeholder="https://github.com/username"
+                  aria-invalid={
+                    fieldErrors.portfolio_url ? "true" : undefined
+                  }
+                  aria-describedby={
+                    fieldErrors.portfolio_url
+                      ? "portfolio_url-error"
+                      : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="portfolio_url"
+                  id="portfolio_url-error"
                 />
               </div>
 
@@ -788,7 +861,21 @@ router.push("/login");
                   }
                   placeholder="Briefly explain why you are interested in this role..."
                   rows={7}
+                  aria-invalid={
+                    fieldErrors.cover_letter ? "true" : undefined
+                  }
+                  aria-describedby={
+                    fieldErrors.cover_letter
+                      ? "cover_letter-error"
+                      : undefined
+                  }
                   className="w-full resize-none rounded-xl border border-gray-200 bg-white px-4 py-3.5 text-sm leading-relaxed outline-none transition-all placeholder:text-gray-600 focus:border-[#1E3F20]/40 focus:ring-2 focus:ring-[#1E3F20]/10"
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="cover_letter"
+                  id="cover_letter-error"
                 />
               </div>
 

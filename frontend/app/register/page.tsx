@@ -2,6 +2,12 @@
 import OptimizedImage from "@/components/OptimizedImage";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
+import FormFieldError from "@/components/FormFieldError";
+import {
+  extractMessage,
+  flattenFieldErrors,
+  normalizeFieldErrors,
+} from "@/lib/form-errors";
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { useRouter } from "next/navigation";
@@ -18,12 +24,14 @@ export default function RegisterPage() {
 
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
 
   const handleRegister = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
     setLoading(true);
     setError("");
+    setFieldErrors({});
 
     if (!name.trim()) {
       setError("Full name is required.");
@@ -74,17 +82,20 @@ export default function RegisterPage() {
       const data = await response.json();
 
       if (!response.ok) {
-        const validationMessage =
-          data.errors?.name?.[0] ||
-          data.errors?.email?.[0] ||
-          data.errors?.password?.[0] ||
-          data.errors?.password_confirmation?.[0];
+        const normalized = normalizeFieldErrors(data);
+        const messages = flattenFieldErrors(normalized);
 
-        throw new Error(
-          validationMessage ||
-            data.message ||
-            "Registration failed. Please try again.",
-        );
+        setFieldErrors(normalized);
+
+        if (response.status === 422 && messages.length > 0) {
+          setError("");
+        } else {
+          throw new Error(
+            extractMessage(data, "Registration failed. Please try again."),
+          );
+        }
+
+        return;
       }
 
       const userData = data.data?.user || data.user || {};
@@ -507,8 +518,16 @@ export default function RegisterPage() {
                   onChange={(e) => setName(e.target.value)}
                   placeholder="Trio Riawan"
                   autoComplete="name"
+                  aria-invalid={fieldErrors.name ? "true" : undefined}
+                  aria-describedby={fieldErrors.name ? "name-error" : undefined}
                   className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="name"
+                  id="name-error"
                 />
               </div>
 
@@ -534,8 +553,18 @@ export default function RegisterPage() {
                   onChange={(e) => setEmail(e.target.value)}
                   placeholder="trioriawan@example.com"
                   autoComplete="email"
+                  aria-invalid={fieldErrors.email ? "true" : undefined}
+                  aria-describedby={
+                    fieldErrors.email ? "email-error" : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="email"
+                  id="email-error"
                 />
               </div>
 
@@ -562,8 +591,18 @@ export default function RegisterPage() {
                   placeholder="••••••••"
                   autoComplete="new-password"
                   minLength={8}
+                  aria-invalid={fieldErrors.password ? "true" : undefined}
+                  aria-describedby={
+                    fieldErrors.password ? "password-error" : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="password"
+                  id="password-error"
                 />
               </div>
 
@@ -590,8 +629,22 @@ export default function RegisterPage() {
                   placeholder="••••••••"
                   autoComplete="new-password"
                   minLength={8}
+                  aria-invalid={
+                    fieldErrors.password_confirmation ? "true" : undefined
+                  }
+                  aria-describedby={
+                    fieldErrors.password_confirmation
+                      ? "password_confirmation-error"
+                      : undefined
+                  }
                   className="w-full rounded-xl border border-gray-200 bg-white px-3.5 py-2.5 text-xs text-[#2C1E16] shadow-[0_3px_10px_rgba(44,30,22,0.02)] outline-none transition-all duration-300 placeholder:text-gray-600 hover:border-gray-300 hover:shadow-[0_5px_14px_rgba(44,30,22,0.04)] focus:-translate-y-0.5 focus:border-[#1E3F20] focus:shadow-[0_8px_18px_rgba(30,63,32,0.08)] focus:ring-4 focus:ring-[#1E3F20]/10 sm:text-sm"
                   required
+                />
+
+                <FormFieldError
+                  fieldErrors={fieldErrors}
+                  fieldName="password_confirmation"
+                  id="password_confirmation-error"
                 />
               </div>
 

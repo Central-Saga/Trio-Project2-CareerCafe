@@ -185,6 +185,67 @@ describe("RegisterPage", () => {
     });
   });
 
+  it("shows Laravel 422 error on the matching field", async () => {
+    server.use(
+      http.post("http://localhost:8000/api/v1/register", () =>
+        HttpResponse.json(
+          {
+            success: false,
+            message: "Validasi gagal.",
+            errors: {
+              name: ["Nama minimal 2 karakter."],
+              email: ["Email sudah digunakan."],
+              password_confirmation: ["Konfirmasi password tidak cocok."],
+            },
+          },
+          { status: 422 },
+        ),
+      ),
+    );
+
+    render(<RegisterPage />);
+
+    await fillForm({
+      name: "Test User",
+      email: "test@example.com",
+      password: "password123",
+      passwordConfirmation: "password123",
+    });
+    fireEvent.submit(getForm());
+
+    await waitFor(() => {
+      expect(
+        screen.getByText("Email sudah digunakan."),
+      ).toBeInTheDocument();
+    });
+
+    const nameError = screen.getByText("Nama minimal 2 karakter.");
+    const emailError = screen.getByText("Email sudah digunakan.");
+    const confirmationError = screen.getByText(
+      "Konfirmasi password tidak cocok.",
+    );
+
+    expect(nameError).toHaveAttribute("data-field-error", "name");
+    expect(emailError).toHaveAttribute("data-field-error", "email");
+    expect(confirmationError).toHaveAttribute(
+      "data-field-error",
+      "password_confirmation",
+    );
+
+    expect(screen.getByLabelText(/full name/i)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+    expect(screen.getByLabelText(/^email$/i)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+    expect(screen.getByLabelText(/confirm password/i)).toHaveAttribute(
+      "aria-invalid",
+      "true",
+    );
+  });
+
   it("shows error message on network failure", async () => {
     server.use(
       http.post("http://localhost:8000/api/v1/register", () => {

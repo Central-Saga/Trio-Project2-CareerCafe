@@ -2,6 +2,7 @@
 import OptimizedImage from "@/components/OptimizedImage";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
+import { normalizeFieldErrors } from "@/lib/form-errors";
 import {
   type ReactNode,
   useCallback,
@@ -271,6 +272,9 @@ export default function MentorRequestsPage() {
   const [rejectRequest, setRejectRequest] = useState<Session | null>(null);
   const [rejectionReason, setRejectionReason] = useState("");
   const [rejectError, setRejectError] = useState("");
+  const [rejectFieldErrors, setRejectFieldErrors] = useState<
+    Record<string, string[]>
+  >({});
   const [rejectSubmitting, setRejectSubmitting] = useState(false);
 
   /* =======================================================
@@ -447,6 +451,7 @@ setApproveSubmitting(true);
     setRejectRequest(session);
     setRejectionReason("");
     setRejectError("");
+    setRejectFieldErrors({});
     setError("");
     setSuccess("");
   };
@@ -456,6 +461,7 @@ setApproveSubmitting(true);
     setRejectRequest(null);
     setRejectionReason("");
     setRejectError("");
+    setRejectFieldErrors({});
   };
 
   const handleRejectSubmit = async () => {
@@ -476,6 +482,7 @@ if (reason.length < 5) {
 setRejectSubmitting(true);
     setActionLoading(rejectRequest.id);
     setRejectError("");
+    setRejectFieldErrors({});
     setError("");
     setSuccess("");
 
@@ -497,10 +504,17 @@ setRejectSubmitting(true);
       const data = await response.json().catch(() => null);
 
       if (!response.ok) {
-        const serverFieldError = data?.errors?.rejection_reason?.[0];
-        setRejectError(
-          serverFieldError || data?.message || "Unable to reject the request.",
-        );
+        const normalized = normalizeFieldErrors(data);
+        const messages = Object.values(normalized).flat();
+
+        setRejectFieldErrors(normalized);
+
+        if (messages.length > 0) {
+          setRejectError(messages[0]);
+        } else {
+          setRejectError(data?.message || "Unable to reject the request.");
+        }
+
         return;
       }
 
@@ -738,6 +752,7 @@ setRejectSubmitting(true);
           session={rejectRequest}
           reason={rejectionReason}
           error={rejectError}
+          fieldErrors={rejectFieldErrors}
           submitting={rejectSubmitting}
           onReasonChange={setRejectionReason}
           onClose={closeRejectModal}
@@ -1241,6 +1256,7 @@ function RejectModal({
   session,
   reason,
   error,
+  fieldErrors,
   submitting,
   onReasonChange,
   onClose,
@@ -1249,6 +1265,7 @@ function RejectModal({
   session: Session;
   reason: string;
   error: string;
+  fieldErrors: Record<string, string[]>;
   submitting: boolean;
   onReasonChange: (value: string) => void;
   onClose: () => void;
@@ -1329,8 +1346,27 @@ function RejectModal({
               rows={5}
               disabled={submitting}
               autoFocus
+              aria-invalid={
+                fieldErrors.rejection_reason ? "true" : undefined
+              }
+              aria-describedby={
+                fieldErrors.rejection_reason
+                  ? "rejection-reason-error"
+                  : undefined
+              }
               className="mt-2 w-full resize-none rounded-2xl border border-[#E6DED7] bg-white px-4 py-3.5 text-xs font-medium leading-6 text-[#4A4038] outline-none transition placeholder:text-[#B7AEA6] focus:border-[#B65A51] focus:ring-4 focus:ring-[#B65A51]/8 disabled:cursor-not-allowed disabled:bg-[#F7F4F0]"
             />
+            {fieldErrors.rejection_reason?.[0] && (
+              <p
+                id="rejection-reason-error"
+                role="alert"
+                aria-live="polite"
+                data-field-error="rejection_reason"
+                className="mt-2 text-[10px] font-bold leading-5 text-[#B4544B]"
+              >
+                {fieldErrors.rejection_reason[0]}
+              </p>
+            )}
             {error && (
               <div
                 role="alert"
