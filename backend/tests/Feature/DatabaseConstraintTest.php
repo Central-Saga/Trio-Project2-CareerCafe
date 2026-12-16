@@ -11,11 +11,12 @@ class DatabaseConstraintTest extends TestCase
 {
     public function test_feedbacks_table_has_rating_check_constraint(): void
     {
-        $constraints = DB::selectOne(
+        $constraint = DB::selectOne(
             "SELECT conname FROM pg_constraint WHERE conname = 'feedbacks_rating_check'"
         );
 
-        $this->assertNotNull($constraints);
+        $this->assertNotNull($constraint);
+        $this->assertTrue(Schema::hasTable('feedbacks'));
     }
 
     public function test_profiles_table_has_numeric_check_constraints(): void
@@ -32,22 +33,29 @@ class DatabaseConstraintTest extends TestCase
 
             $this->assertNotNull($constraint, "Constraint {$name} belum ada.");
         }
+
+        $this->assertTrue(Schema::hasTable('profiles'));
     }
 
     public function test_database_rejects_direct_negative_rating_insert(): void
     {
         $this->assertTrue(Schema::hasTable('feedbacks'));
 
-        $this->expectException(QueryException::class);
+        try {
+            DB::table('feedbacks')->insert([
+                'session_id' => 1,
+                'mentor_id' => 1,
+                'mentee_id' => 1,
+                'rating' => -1,
+                'comment' => 'Rating negatif harus ditolak database.',
+                'created_at' => now(),
+                'updated_at' => now(),
+            ]);
 
-        DB::table('feedbacks')->insert([
-            'session_id' => 1,
-            'mentor_id' => 1,
-            'mentee_id' => 1,
-            'rating' => -1,
-            'comment' => 'Rating negatif harus ditolak database.',
-            'created_at' => now(),
-            'updated_at' => now(),
-        ]);
+            $this->fail('Expected QueryException untuk rating negatif.');
+        } catch (QueryException $exception) {
+            $this->assertInstanceOf(QueryException::class, $exception);
+            $this->assertStringContainsString('feedbacks_rating_check', $exception->getMessage());
+        }
     }
 }

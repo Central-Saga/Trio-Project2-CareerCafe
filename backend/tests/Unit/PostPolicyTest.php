@@ -12,7 +12,7 @@ class PostPolicyTest extends TestCase
 {
     private function makeUser(int $id, string $role): User
     {
-        $user = new User();
+        $user = new User;
 
         $user->forceFill([
             'id' => $id,
@@ -27,7 +27,7 @@ class PostPolicyTest extends TestCase
 
     private function makePost(int $ownerId): Post
     {
-        $post = new Post();
+        $post = new Post;
 
         $post->forceFill([
             'id' => 100,
@@ -43,15 +43,15 @@ class PostPolicyTest extends TestCase
 
     public function test_post_policy_is_registered(): void
     {
-        $this->assertInstanceOf(
-            PostPolicy::class,
-            Gate::getPolicyFor(Post::class)
-        );
+        $policy = Gate::getPolicyFor(Post::class);
+
+        $this->assertInstanceOf(PostPolicy::class, $policy);
+        $this->assertSame(PostPolicy::class, $policy::class);
     }
 
     public function test_owner_can_update_and_delete_own_post(): void
     {
-        $policy = new PostPolicy();
+        $policy = new PostPolicy;
         $owner = $this->makeUser(10, 'mentee');
         $post = $this->makePost(10);
 
@@ -61,7 +61,7 @@ class PostPolicyTest extends TestCase
 
     public function test_other_user_cannot_update_or_delete_post(): void
     {
-        $policy = new PostPolicy();
+        $policy = new PostPolicy;
         $otherUser = $this->makeUser(11, 'mentee');
         $post = $this->makePost(10);
 
@@ -71,7 +71,7 @@ class PostPolicyTest extends TestCase
 
     public function test_admin_can_update_and_delete_another_users_post(): void
     {
-        $policy = new PostPolicy();
+        $policy = new PostPolicy;
         $admin = $this->makeUser(12, 'admin');
         $post = $this->makePost(10);
 
@@ -81,7 +81,7 @@ class PostPolicyTest extends TestCase
 
     public function test_only_supported_roles_can_create_posts(): void
     {
-        $policy = new PostPolicy();
+        $policy = new PostPolicy;
 
         foreach (['mentee', 'mentor', 'admin'] as $role) {
             $this->assertTrue(

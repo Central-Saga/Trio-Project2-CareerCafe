@@ -156,6 +156,11 @@ class AuthenticationTest extends TestCase
         $this->withToken($token)
             ->getJson('/api/v1/me')
             ->assertUnauthorized();
+
+        $this->assertDatabaseHas('personal_access_tokens', [
+            'tokenable_id' => $user->id,
+            'name' => 'expired-test-token',
+        ]);
     }
 
     public function test_logout_all_revokes_every_user_token(): void
@@ -199,6 +204,7 @@ class AuthenticationTest extends TestCase
     public function test_current_user_endpoint_requires_authentication(): void
     {
         $this->getJson('/api/v1/me')->assertUnauthorized();
+        $this->assertDatabaseCount('personal_access_tokens', 0);
     }
 
     public function test_csrf_endpoint_sets_xsrf_cookie_for_the_frontend_origin(): void

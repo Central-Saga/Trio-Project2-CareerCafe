@@ -63,7 +63,10 @@ class ApiCorsTest extends TestCase
 
         $this->assertNull(
             $actualOrigin,
-            'Nilai Access-Control-Allow-Origin aktual: ' . var_export($actualOrigin, true)
+            'Nilai Access-Control-Allow-Origin aktual: '.var_export($actualOrigin, true)
+        );
+        $this->assertNull(
+            $response->headers->get('Access-Control-Allow-Credentials')
         );
     }
 }

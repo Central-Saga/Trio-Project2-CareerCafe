@@ -102,22 +102,28 @@ class MentorApplicationServiceTest extends TestCase
 
     public function test_approve_throws_404_when_application_does_not_exist(): void
     {
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionCode(404);
-
-        $this->service->approve(999999, 1);
+        try {
+            $this->service->approve(999999, 1);
+            $this->fail('Expected a RuntimeException.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame(404, $exception->getCode());
+            $this->assertStringContainsString('tidak ditemukan', $exception->getMessage());
+        }
     }
 
     public function test_reject_throws_404_when_application_does_not_exist(): void
     {
-        $this->expectException(RuntimeException::class);
-        $this->expectExceptionCode(404);
-
-        $this->service->reject(
-            999999,
-            1,
-            'Dokumen belum lengkap.'
-        );
+        try {
+            $this->service->reject(
+                999999,
+                1,
+                'Dokumen belum lengkap.'
+            );
+            $this->fail('Expected a RuntimeException.');
+        } catch (RuntimeException $exception) {
+            $this->assertSame(404, $exception->getCode());
+            $this->assertStringContainsString('tidak ditemukan', $exception->getMessage());
+        }
     }
 
     public function test_approved_application_cannot_be_approved_again(): void
@@ -147,6 +153,7 @@ class MentorApplicationServiceTest extends TestCase
             $this->fail('Expected a RuntimeException.');
         } catch (RuntimeException $exception) {
             $this->assertSame(422, $exception->getCode());
+            $this->assertStringContainsString('disetujui', $exception->getMessage());
         }
     }
 
@@ -178,6 +185,7 @@ class MentorApplicationServiceTest extends TestCase
             $this->fail('Expected a RuntimeException.');
         } catch (RuntimeException $exception) {
             $this->assertSame(422, $exception->getCode());
+            $this->assertStringContainsString('ditolak', $exception->getMessage());
         }
     }
 

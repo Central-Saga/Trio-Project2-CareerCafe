@@ -14,6 +14,7 @@ class ApiPaginationTest extends TestCase
         $request = Request::create('/api/posts', 'GET');
 
         $this->assertSame(10, ApiPagination::perPage($request, 10));
+        $this->assertNull($request->query('per_page'));
     }
 
     public function test_per_page_is_clamped_to_range_one_through_one_hundred(): void
@@ -30,6 +31,7 @@ class ApiPaginationTest extends TestCase
         $request = Request::create('/api/posts?per_page=invalid', 'GET');
 
         $this->assertSame(15, ApiPagination::perPage($request, 15));
+        $this->assertSame('invalid', $request->query('per_page'));
     }
 
     public function test_metadata_uses_consistent_schema(): void

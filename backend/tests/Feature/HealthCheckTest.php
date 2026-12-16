@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use Illuminate\Cache\ArrayStore;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Tests\TestCase;
@@ -19,5 +20,6 @@ class HealthCheckTest extends TestCase
     {
         $driver = Cache::driver();
         $this->assertNotNull($driver);
+        $this->assertInstanceOf(ArrayStore::class, $driver->getStore());
     }
 }
