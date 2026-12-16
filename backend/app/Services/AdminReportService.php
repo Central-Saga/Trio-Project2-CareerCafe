@@ -168,6 +168,7 @@ class AdminReportService
             ->where('created_at', '>=', $startMonth)
             ->groupByRaw("DATE_TRUNC('month', created_at)")
             ->orderByRaw("DATE_TRUNC('month', created_at)")
+            ->limit(6)
             ->get();
 
         $monthlyMap = [];
@@ -256,6 +257,6 @@ class AdminReportService
                 'approved_count' => (int) $mentor->approved_count,
                 'pending_count' => (int) $mentor->pending_count,
             ];
-        })->values()->all();
+        })->values()->toArray();
     }
 }

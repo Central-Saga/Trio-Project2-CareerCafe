@@ -9,6 +9,8 @@ use App\Models\User;
 use App\Queries\FeedbackQuery;
 use App\Queries\SessionQuery;
 use App\Services\FeedbackService;
+use App\Support\ApiPagination;
+use Illuminate\Http\Request;
 
 class FeedbackController extends Controller
 {
@@ -53,14 +55,16 @@ class FeedbackController extends Controller
     /**
      * GET /api/v1/mentors/{mentorId}/feedbacks
      */
-    public function mentorFeedbacks($mentorId)
+    public function mentorFeedbacks(Request $request, int|string $mentorId)
     {
-        $feedbacks = $this->feedbackQuery->forMentor($mentorId);
+        $feedbacks = $this->feedbackQuery->paginateForMentor($request, $mentorId);
 
         return response()->json([
             'success' => true,
             'message' => 'Daftar ulasan mentor berhasil diambil.',
-            'data' => FeedbackResource::collection($feedbacks)->resolve(request()),
+            'data' => FeedbackResource::collection($feedbacks->getCollection())
+                ->resolve($request),
+            'pagination' => ApiPagination::metadata($feedbacks),
         ]);
     }
 }

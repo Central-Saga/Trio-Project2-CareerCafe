@@ -10,6 +10,16 @@ use Illuminate\Database\Eloquent\Collection;
 class SlotQuery
 {
     /**
+     * Jumlah maksimum template ketersediaan yang diambil per mentor.
+     */
+    public const MAX_AVAILABILITY_TEMPLATES = 100;
+
+    /**
+     * Jumlah maksimum slot konkret yang diambil per rentang tanggal.
+     */
+    public const MAX_AVAILABLE_SLOTS = 500;
+
+    /**
      * Mengambil mentor berdasarkan ID dan role.
      */
     public function findMentor(int $mentorId): ?User
@@ -29,6 +39,7 @@ class SlotQuery
             ->where('is_active', true)
             ->orderBy('day_of_week')
             ->orderBy('start_time')
+            ->limit(self::MAX_AVAILABILITY_TEMPLATES)
             ->get();
     }
 
@@ -46,6 +57,7 @@ class SlotQuery
             ->where('status', 'available')
             ->orderBy('date')
             ->orderBy('start_time')
+            ->limit(self::MAX_AVAILABLE_SLOTS)
             ->get();
     }
 }

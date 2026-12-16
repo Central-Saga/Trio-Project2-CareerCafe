@@ -3,14 +3,16 @@
 namespace App\Queries;
 
 use App\Models\Feedback;
-use Illuminate\Database\Eloquent\Collection;
+use App\Support\ApiPagination;
+use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Http\Request;
 
 class FeedbackQuery
 {
     /**
      * Ambil ulasan mentor beserta nama dan foto profil pemberi ulasan.
      */
-    public function forMentor(int|string $mentorId): Collection
+    public function paginateForMentor(Request $request, int|string $mentorId): LengthAwarePaginator
     {
         return Feedback::with([
             'mentee:id,name',
@@ -18,6 +20,6 @@ class FeedbackQuery
         ])
             ->where('mentor_id', $mentorId)
             ->latest('id')
-            ->get();
+            ->paginate(ApiPagination::perPage($request));
     }
 }

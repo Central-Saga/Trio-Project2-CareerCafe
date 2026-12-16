@@ -132,7 +132,7 @@ Pola status yang umum:
 
 - `200 OK` untuk operasi read/success biasa
 - `201 Created` untuk register/login berhasil, lamaran job, pengajuan mentor, dan pembuatan postingan/sesi
-- `204` tidak digunakan secara eksplisit dalam route API saat ini
+- `204 No Content` untuk `DELETE /api/v1/posts/{id}` (resource terhapus, tidak ada body)
 - `400` untuk kondisi bisnis yang gagal saat service layer memeriksa state/transaksi
 - `401` untuk `Unauthenticated.`
 - `403` untuk akses ditolak atau role tidak sesuai
@@ -293,13 +293,13 @@ Response umum:
 |---|---|---|---|---|---|
 | GET | `/api/v1/industries` | Publik | - | `data: [industry]` | 200 |
 | GET | `/api/v1/skills` | Publik | - | `data: [skill]` | 200 |
-| GET | `/api/v1/jobs` | Publik | - | `data: [JobResource]` | 200 |
+| GET | `/api/v1/jobs` | Publik | query `search`, `category`, `type`, `per_page`, `page` | `data: [JobResource], pagination` | 200 |
 | GET | `/api/v1/jobs/{id}` | Publik | path `id` | `data: JobResource` | 200 / 404 |
 | GET | `/api/v1/mentors` | Publik | query `search`, `industry`, `skill`, `min_exp`, `max_exp`, `per_page`, `page` | `data: [MentorResource], pagination` | 200 |
 | GET | `/api/v1/mentors/{id}` | Publik | path `id` | `data: MentorResource` | 200 / 404 |
 | GET | `/api/v1/mentors/{id}/availability` | Publik | path `id` | `data: [AvailabilityResource]` | 200 / 404 |
 | GET | `/api/v1/mentors/{id}/slots` | Publik | path `id`, query `from`, `to` | `data: [MentorSlotResource]` | 200 / 404 |
-| GET | `/api/v1/mentors/{id}/feedbacks` | Publik | path `id` | `data: [FeedbackResource]` | 200 |
+| GET | `/api/v1/mentors/{id}/feedbacks` | Publik | path `id`, query `per_page`, `page` | `data: [FeedbackResource], pagination` | 200 / 404 |
 | GET | `/api/v1/posts` | Publik | query `category`, `search`, `per_page`, `page` | `data: [PostResource], pagination` | 200 |
 | GET | `/api/v1/posts/{id}` | Publik | path `id` | `data: PostResource` | 200 / 404 |
 
@@ -324,8 +324,8 @@ Response umum:
 | Method | Endpoint | Authentication / Role | Request | Response sukses | HTTP status |
 |---|---|---|---|---|---|
 | POST | `/api/v1/jobs/{jobId}/apply` | Authenticated, role `mentee` | form-data/file `cv`, `full_name`, `email`, `phone`, `cover_letter`, `portfolio_url` | `data: JobApplicationResource` | 201 / 403 / 404 / 422 |
-| GET | `/api/v1/applications` | Authenticated, role `mentee` | - | `data: [JobApplicationResource]` | 200 / 403 |
-| GET | `/api/v1/mentor-applications/my` | Authenticated | - | `data: [MentorApplicationResource]` | 200 |
+| GET | `/api/v1/applications` | Authenticated, role `mentee` | query `per_page`, `page` | `data: [JobApplicationResource], pagination` | 200 / 403 |
+| GET | `/api/v1/mentor-applications/my` | Authenticated | query `per_page`, `page` | `data: [MentorApplicationResource], pagination` | 200 |
 | POST | `/api/v1/mentor-applications` | Authenticated, role `mentee` | form-data `full_name`, `job_title`, ... `documents[]`, `document_types[]` | `data: MentorApplicationResource` | 201 / 403 / 422 |
 | POST | `/api/v1/availability` | Authenticated, role `mentor` | body `availabilities[]` | `data: [AvailabilityResource]` | 200 / 403 / 422 |
 | POST | `/api/v1/sessions` | Authenticated, role `mentee` | body `booked_slot_id`, `topic`, `message`, `duration`, `meeting_type`, `meeting_link`, `meeting_location` | `data: SessionResource` | 201 / 403 / 409 / 422 |
@@ -338,7 +338,7 @@ Response umum:
 | POST | `/api/v1/sessions/{id}/feedback` | Authenticated, role `mentee` untuk session completed | path `id`, body `rating`, `comment` | `data: FeedbackResource` | 201 / 403 / 404 / 422 |
 | POST | `/api/v1/posts` | Authenticated, permission by gate | body `title`, `content`, `category`, `status` | `data: PostResource` | 201 / 403 / 422 |
 | PUT | `/api/v1/posts/{id}` | Authenticated, owner/admin sesuai policy | body update post | `data: PostResource` | 200 / 403 / 404 / 422 |
-| DELETE | `/api/v1/posts/{id}` | Authenticated, owner/admin sesuai policy | path `id` | `data: null` | 200 / 403 / 404 |
+| DELETE | `/api/v1/posts/{id}` | Authenticated, owner/admin sesuai policy | path `id` | tanpa body | 204 / 403 / 404 |
 
 ### D4. Endpoint admin
 
@@ -690,7 +690,7 @@ Setelah login, semua endpoint `auth:sanctum` dapat dipanggil dengan cookie yang 
 ## I. Catatan implementasi dan batasan
 
 - Endpoint `GET /api/v1/mentors/{id}/slots` memanggil `generateConcreteSlotsForMentor($mentorId, 4)` saat request masuk, sehingga hasil slot selalu dibuat ulang untuk rentang 4 minggu ke depan.
-- `jobs` endpoint tidak menerapkan pagination; ia memanggil `allActive()` dan mengembalikan seluruh lowongan aktif.
+- `jobs` endpoint sekarang menerapkan pagination (default 20, max 100), mendukung filter `search`, `category`, `type`.
 - `posts` endpoint adalah komunitas publik dan difilter berdasarkan kategori dan pencarian.
 - Source of truth untuk seluruh endpoint adalah file `backend/routes/api.php` dan `backend/bootstrap/app.php`; dokumentasi ini mengikuti implementasi tersebut dan tidak menambahkan endpoint yang tidak ada di route list.
 - `Route::get('/', ...)` di `backend/routes/web.php` bukan endpoint API, jadi tidak termasuk dalam dokumentasi API.
