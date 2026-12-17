@@ -2,7 +2,6 @@
 
 namespace App\Console\Commands;
 
-use App\Models\User;
 use App\Services\SlotService;
 use Illuminate\Console\Command;
 
@@ -22,25 +21,7 @@ class GenerateBookedSlots extends Command
             return Command::FAILURE;
         }
 
-        $mentorCount = 0;
-
-        User::query()
-            ->where('role', 'mentor')
-            ->where('status', 'active')
-            ->chunkById(100, function ($mentors) use (
-                $slotService,
-                $weeks,
-                &$mentorCount
-            ): void {
-                foreach ($mentors as $mentor) {
-                    $slotService->generateConcreteSlotsForMentor(
-                        (int) $mentor->id,
-                        $weeks,
-                    );
-                    $mentorCount++;
-                    $this->line("  -> Mentor [{$mentor->name}] selesai.");
-                }
-            });
+        $mentorCount = $slotService->generateConcreteSlotsForActiveMentors($weeks);
 
         $this->info("Slot berhasil di-generate untuk {$mentorCount} mentor selama {$weeks} minggu.");
 

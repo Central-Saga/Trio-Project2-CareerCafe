@@ -1,5 +1,5 @@
 "use client";
-import OptimizedImage from "@/components/OptimizedImage";
+import OptimizedImage from "@/shared/ui/OptimizedImage";
 
 import { useEffect, useState } from "react";
 import Link from "next/link";

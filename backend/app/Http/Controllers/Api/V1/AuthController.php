@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\LoginData;
+use App\Data\RegisterData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\LoginRequest;
 use App\Http\Requests\RegisterRequest;
@@ -20,7 +22,14 @@ class AuthController extends Controller
 
     public function register(RegisterRequest $request): JsonResponse
     {
-        $user = $this->authService->register($request->validated());
+        $data = new RegisterData(
+            name: $request->validated('name'),
+            email: $request->validated('email'),
+            password: $request->validated('password'),
+            role: $request->validated('role', 'mentee'),
+        );
+
+        $user = $this->authService->register($data);
         Auth::guard('web')->login($user);
         $request->session()->regenerate();
 
@@ -33,8 +42,13 @@ class AuthController extends Controller
 
     public function login(LoginRequest $request): JsonResponse
     {
+        $data = new LoginData(
+            email: $request->validated('email'),
+            password: $request->validated('password'),
+        );
+
         try {
-            $user = $this->authService->login($request->validated());
+            $user = $this->authService->login($data);
             Auth::guard('web')->login($user);
             $request->session()->regenerate();
 

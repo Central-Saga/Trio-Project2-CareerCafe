@@ -1,0 +1,45 @@
+import type { InputHTMLAttributes } from "react";
+
+type InputProps = InputHTMLAttributes<HTMLInputElement> & {
+  label?: string;
+  error?: string;
+};
+
+export default function Input({
+  label,
+  error,
+  id,
+  className = "",
+  ...props
+}: InputProps) {
+  const inputId = id ?? props.name;
+
+  return (
+    <div className="w-full">
+      {label && inputId && (
+        <label
+          htmlFor={inputId}
+          className="mb-1.5 block text-sm font-medium text-slate-700"
+        >
+          {label}
+        </label>
+      )}
+      <input
+        {...props}
+        id={inputId}
+        aria-invalid={error ? true : undefined}
+        aria-describedby={error && inputId ? `${inputId}-error` : undefined}
+        className={[
+          "w-full rounded-lg border px-3 py-2 text-sm outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-100",
+          error ? "border-red-400" : "border-slate-300",
+          className,
+        ].join(" ")}
+      />
+      {error && inputId && (
+        <p id={`${inputId}-error`} role="alert" className="mt-1 text-xs text-red-600">
+          {error}
+        </p>
+      )}
+    </div>
+  );
+}

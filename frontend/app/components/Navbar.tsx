@@ -1,5 +1,5 @@
 "use client";
-import OptimizedImage from "@/components/OptimizedImage";
+import OptimizedImage from "@/shared/ui/OptimizedImage";
 
 import Link from "next/link";
 import { API_BASE_URL, apiFetch } from "@/lib/api";

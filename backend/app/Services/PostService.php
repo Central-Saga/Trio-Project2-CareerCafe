@@ -2,18 +2,20 @@
 
 namespace App\Services;
 
+use App\Data\StorePostData;
+use App\Data\UpdatePostData;
 use App\Models\Post;
 use App\Models\User;
 
 class PostService
 {
-    public function create(User $user, array $validated): Post
+    public function create(User $user, StorePostData $data): Post
     {
         $post = Post::query()->create([
             'user_id' => $user->id,
-            'title' => $validated['title'],
-            'content' => $validated['content'],
-            'category' => $validated['category'],
+            'title' => $data->title,
+            'content' => $data->content,
+            'category' => $data->category,
             'status' => 'published',
         ]);
 
@@ -23,9 +25,17 @@ class PostService
         ]);
     }
 
-    public function update(Post $post, array $validated): Post
+    public function update(Post $post, UpdatePostData $data): Post
     {
-        $post->update($validated);
+        $changes = array_filter([
+            'title' => $data->title,
+            'content' => $data->content,
+            'category' => $data->category,
+        ], static fn (?string $value): bool => $value !== null);
+
+        if ($changes !== []) {
+            $post->update($changes);
+        }
 
         return $post->fresh([
             'user:id,name,role',

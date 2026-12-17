@@ -1,33 +1,3 @@
-x-backend-app: &backend-app
-  build:
-    context: ./backend
-    dockerfile: Dockerfile
-  working_dir: /var/www/html
-  volumes:
-    - ./backend:/var/www/html
-  env_file:
-    - ./backend/.env
-  environment:
-    DB_CONNECTION: pgsql
-    DB_HOST: postgres
-    DB_PORT: "5432"
-    DB_DATABASE: ${POSTGRES_DB:-career_db}
-    DB_USERNAME: ${POSTGRES_USER:-postgres}
-    DB_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env}
-    CACHE_STORE: redis
-    CACHE_PREFIX: ${CACHE_PREFIX:-career-cafe-cache-}
-    REDIS_HOST: redis
-    REDIS_PORT: "6379"
-    QUEUE_CONNECTION: redis
-    SESSION_DRIVER: redis
-    APP_URL: http://localhost:8000
-  depends_on:
-    postgres:
-      condition: service_healthy
-    redis:
-      condition: service_healthy
-  restart: unless-stopped
-
 services:
   postgres:
     image: postgres:15-alpine
@@ -49,21 +19,6 @@ services:
       start_period: 5s
     restart: unless-stopped
 
-  backend:
-    <<: *backend-app
-    ports:
-      - "8000:8000"
-
-  scheduler:
-    <<: *backend-app
-    command: ["php", "artisan", "schedule:work"]
-
-  worker:
-    <<: *backend-app
-    command: ["php", "artisan", "queue:work"]
-    depends_on:
-      - backend
-
   redis:
     image: redis:7-alpine
     ports:
@@ -77,20 +32,121 @@ services:
       retries: 10
     restart: unless-stopped
 
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    image: career_cafe-backend:latest
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: http://localhost:8000
+      APP_KEY: ${APP_KEY:-}
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: ${POSTGRES_DB:-career_db}
+      DB_USERNAME: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env}
+      CACHE_STORE: redis
+      CACHE_PREFIX: ${CACHE_PREFIX:-career-cafe-cache-}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: redis
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "php", "-r", "exit(@file_get_contents('http://127.0.0.1:8000/api/v1/up') === false ? 1 : 0);"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    restart: unless-stopped
+
+  scheduler:
+    image: career_cafe-backend:latest
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: http://localhost:8000
+      APP_KEY: ${APP_KEY:-}
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: ${POSTGRES_DB:-career_db}
+      DB_USERNAME: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env}
+      CACHE_STORE: redis
+      CACHE_PREFIX: ${CACHE_PREFIX:-career-cafe-cache-}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: redis
+    command: ["php", "artisan", "schedule:work"]
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  worker:
+    image: career_cafe-backend:latest
+    env_file:
+      - path: ./backend/.env
+        required: false
+    environment:
+      APP_ENV: ${APP_ENV:-production}
+      APP_DEBUG: ${APP_DEBUG:-false}
+      APP_URL: http://localhost:8000
+      APP_KEY: ${APP_KEY:-}
+      DB_CONNECTION: pgsql
+      DB_HOST: postgres
+      DB_PORT: "5432"
+      DB_DATABASE: ${POSTGRES_DB:-career_db}
+      DB_USERNAME: ${POSTGRES_USER:-postgres}
+      DB_PASSWORD: ${POSTGRES_PASSWORD:?Isi POSTGRES_PASSWORD di file .env}
+      CACHE_STORE: redis
+      CACHE_PREFIX: ${CACHE_PREFIX:-career-cafe-cache-}
+      REDIS_HOST: redis
+      REDIS_PORT: "6379"
+      QUEUE_CONNECTION: redis
+      SESSION_DRIVER: redis
+    command: ["php", "artisan", "queue:work"]
+    depends_on:
+      backend:
+        condition: service_healthy
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
   frontend:
     build:
       context: ./frontend
       dockerfile: Dockerfile
-    working_dir: /app
-    volumes:
-      - ./frontend:/app
-      - /app/node_modules
+      args:
+        NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000/api}
     environment:
       NEXT_PUBLIC_API_URL: ${NEXT_PUBLIC_API_URL:-http://127.0.0.1:8000/api}
     ports:
       - "3000:3000"
     depends_on:
-      - backend
+      backend:
+        condition: service_healthy
     restart: unless-stopped
 
 volumes:

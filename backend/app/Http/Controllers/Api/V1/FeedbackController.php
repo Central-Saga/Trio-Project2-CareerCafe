@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\StoreFeedbackData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreFeedbackRequest;
 use App\Http\Resources\FeedbackResource;
@@ -37,10 +38,15 @@ class FeedbackController extends Controller
         /** @var User $mentee */
         $mentee = $request->user();
 
+        $data = new StoreFeedbackData(
+            rating: $request->validated('rating'),
+            comment: $request->validated('comment'),
+        );
+
         $feedback = $this->feedbackService->store(
             $session,
             $mentee,
-            $request->validated()
+            $data
         );
 
         $feedback->load(['mentee:id,name', 'session']);

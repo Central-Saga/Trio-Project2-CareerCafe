@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Data\StoreSessionData;
 use App\Models\BookedSlot;
 use App\Models\Session;
 use App\Models\User;
@@ -15,11 +16,11 @@ class SessionService
      *
      * @throws RuntimeException
      */
-    public function create(User $mentee, array $validated): Session
+    public function create(User $mentee, StoreSessionData $data): Session
     {
-        return DB::transaction(function () use ($mentee, $validated) {
+        return DB::transaction(function () use ($mentee, $data) {
             $slot = BookedSlot::query()
-                ->whereKey($validated['booked_slot_id'])
+                ->whereKey($data->bookedSlotId)
                 ->lockForUpdate()
                 ->first();
 
@@ -43,15 +44,15 @@ class SessionService
                 'mentor_id' => $slot->mentor_id,
                 'mentee_id' => $mentee->id,
                 'booked_slot_id' => $slot->id,
-                'topic' => $validated['topic'],
-                'message' => $validated['message'],
-                'duration' => $validated['duration'],
-                'meeting_type' => $validated['meeting_type'],
-                'meeting_link' => $validated['meeting_link']
-                    ?? ($validated['meeting_type'] === 'online'
+                'topic' => $data->topic,
+                'message' => $data->message,
+                'duration' => $data->duration,
+                'meeting_type' => $data->meetingType,
+                'meeting_link' => $data->meetingLink
+                    ?? ($data->meetingType === 'online'
                         ? 'https://meet.google.com'
                         : null),
-                'meeting_location' => $validated['meeting_location'] ?? null,
+                'meeting_location' => $data->meetingLocation ?? null,
                 'status' => 'pending',
             ]);
         });

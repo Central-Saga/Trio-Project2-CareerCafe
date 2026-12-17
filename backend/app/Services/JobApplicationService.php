@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Data\StoreJobApplicationData;
 use App\Models\Job;
 use App\Models\JobApplication;
 use Illuminate\Support\Facades\DB;
@@ -20,11 +21,12 @@ class JobApplicationService
     public function store(
         Job $job,
         int $userId,
-        array $validated
+        StoreJobApplicationData $data
     ): JobApplication {
-        $file = $validated['cv'];
-        $filename = Str::uuid().'.'.$file->getClientOriginalExtension();
-        $cvPath = $file->storeAs('applications/cv', $filename);
+        $cvPath = $data->cv->storeAs(
+            'applications/cv',
+            Str::uuid().'.'.$data->cv->getClientOriginalExtension()
+        );
 
         if (! $cvPath) {
             throw new RuntimeException('File CV gagal disimpan.');
@@ -34,18 +36,18 @@ class JobApplicationService
             return DB::transaction(function () use (
                 $job,
                 $userId,
-                $validated,
+                $data,
                 $cvPath
             ) {
                 return JobApplication::create([
                     'job_id' => $job->id,
                     'user_id' => $userId,
-                    'full_name' => $validated['full_name'],
-                    'email' => $validated['email'],
-                    'phone' => $validated['phone'] ?? null,
+                    'full_name' => $data->fullName,
+                    'email' => $data->email,
+                    'phone' => $data->phone,
                     'cv_path' => $cvPath,
-                    'cover_letter' => $validated['cover_letter'] ?? null,
-                    'portfolio_url' => $validated['portfolio_url'] ?? null,
+                    'cover_letter' => $data->coverLetter,
+                    'portfolio_url' => $data->portfolioUrl,
                     'status' => 'pending',
                     'applied_at' => now(),
                 ]);

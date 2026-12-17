@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\StorePostData;
+use App\Data\UpdatePostData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StorePostRequest;
 use App\Http\Requests\UpdatePostRequest;
@@ -32,7 +34,13 @@ class PostController extends Controller
             ], 403);
         }
 
-        $post = $this->postService->create($user, $request->validated());
+        $data = new StorePostData(
+            title: $request->validated('title'),
+            content: $request->validated('content'),
+            category: $request->validated('category'),
+        );
+
+        $post = $this->postService->create($user, $data);
 
         return response()->json([
             'success' => true,
@@ -61,7 +69,13 @@ class PostController extends Controller
             ], 403);
         }
 
-        $post = $this->postService->update($post, $request->validated());
+        $data = new UpdatePostData(
+            title: $request->validated('title'),
+            content: $request->validated('content'),
+            category: $request->validated('category'),
+        );
+
+        $post = $this->postService->update($post, $data);
 
         return response()->json([
             'success' => true,

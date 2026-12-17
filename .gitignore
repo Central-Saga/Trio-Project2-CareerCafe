@@ -13,3 +13,21 @@ frontend/out/
 frontend/coverage/
 frontend/playwright-report/
 frontend/test-results/
+
+# IDE / tooling
+.vscode/
+.idea/
+*.swp
+*.swo
+.DS_Store
+Thumbs.db
+
+# Agent tooling
+.opencode/
+backend/.agents/
+backend/.claude/
+backend/.mcp.json
+backend/boost.json
+backend/opencode.json
+opencode.json
+Trio-Project2-CareerCafe/
