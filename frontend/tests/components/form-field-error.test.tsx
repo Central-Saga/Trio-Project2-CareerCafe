@@ -1,6 +1,6 @@
 import { render, screen } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
-import FormFieldError from "@/components/FormFieldError";
+import FormFieldError from "@/shared/ui/FormFieldError";
 
 describe("FormFieldError", () => {
   it("renders message for field with error", () => {

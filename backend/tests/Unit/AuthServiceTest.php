@@ -2,6 +2,8 @@
 
 namespace Tests\Unit;
 
+use App\Data\LoginData;
+use App\Data\RegisterData;
 use App\Models\User;
 use App\Services\AuthService;
 use Illuminate\Foundation\Testing\RefreshDatabase;
@@ -24,12 +26,12 @@ class AuthServiceTest extends TestCase
 
     public function test_register_creates_user_profile_without_a_token(): void
     {
-        $result = $this->service->register([
-            'name' => 'Auth Service User',
-            'email' => 'auth-service@example.test',
-            'password' => 'SecurePassword123!',
-            'role' => 'mentee',
-        ]);
+        $result = $this->service->register(new RegisterData(
+            name: 'Auth Service User',
+            email: 'auth-service@example.test',
+            password: 'SecurePassword123!',
+            role: 'mentee',
+        ));
 
         $this->assertSame('Auth Service User', $result->name);
         $this->assertSame('mentee', $result->role);
@@ -57,10 +59,10 @@ class AuthServiceTest extends TestCase
             'status' => 'active',
         ]);
 
-        $result = $this->service->login([
-            'email' => $user->email,
-            'password' => 'SecurePassword123!',
-        ]);
+        $result = $this->service->login(new LoginData(
+            email: $user->email,
+            password: 'SecurePassword123!',
+        ));
 
         $this->assertSame($user->id, $result->id);
 
@@ -76,10 +78,10 @@ class AuthServiceTest extends TestCase
         ]);
 
         try {
-            $this->service->login([
-                'email' => $user->email,
-                'password' => 'WrongPassword123!',
-            ]);
+            $this->service->login(new LoginData(
+                email: $user->email,
+                password: 'WrongPassword123!',
+            ));
 
             $this->fail('Expected login to reject invalid credentials.');
         } catch (RuntimeException $exception) {
@@ -99,10 +101,10 @@ class AuthServiceTest extends TestCase
         ]);
 
         try {
-            $this->service->login([
-                'email' => $user->email,
-                'password' => 'SecurePassword123!',
-            ]);
+            $this->service->login(new LoginData(
+                email: $user->email,
+                password: 'SecurePassword123!',
+            ));
 
             $this->fail('Expected inactive account to be rejected.');
         } catch (RuntimeException $exception) {

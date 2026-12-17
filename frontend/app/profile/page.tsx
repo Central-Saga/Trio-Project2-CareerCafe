@@ -1,8 +1,8 @@
 "use client";
-import OptimizedImage from "@/components/OptimizedImage";
+import OptimizedImage from "@/shared/ui/OptimizedImage";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
-import FormFieldError from "@/components/FormFieldError";
+import FormFieldError from "@/shared/ui/FormFieldError";
 import { normalizeFieldErrors } from "@/lib/form-errors";
 import Link from "next/link";
 import Navbar from "../components/Navbar";

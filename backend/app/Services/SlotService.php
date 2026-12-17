@@ -2,39 +2,48 @@
 
 namespace App\Services;
 
+use App\Data\SetAvailabilityData;
 use App\Models\Availability;
 use App\Models\User;
 use App\Queries\SlotQuery;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 
 class SlotService
 {
     /**
+     * TTL cache daftar mentor aktif (detik).
+     */
+    public const CACHE_TTL_SECONDS = 300;
+
+    public function __construct(
+        private readonly SlotQuery $slotQuery,
+    ) {}
+
+    /**
      * Mengganti template ketersediaan mentor dan menghasilkan slot
      * konkret untuk empat minggu ke depan.
-     *
-     * @param  array<string, mixed>  $validated
      */
     public function setAvailability(
         User $mentor,
-        array $validated
+        SetAvailabilityData $data
     ): Collection {
-        return DB::transaction(function () use ($mentor, $validated) {
+        return DB::transaction(function () use ($mentor, $data) {
             Availability::query()
                 ->where('mentor_id', $mentor->id)
                 ->delete();
 
             $createdTemplates = collect();
 
-            foreach ($validated['availabilities'] as $slot) {
+            foreach ($data->availabilities as $slot) {
                 $createdTemplates->push(
                     Availability::query()->create([
                         'mentor_id' => $mentor->id,
-                        'day_of_week' => $slot['day_of_week'],
-                        'start_time' => $slot['start_time'],
-                        'end_time' => $slot['end_time'],
+                        'day_of_week' => $slot->dayOfWeek,
+                        'start_time' => $slot->startTime,
+                        'end_time' => $slot->endTime,
                         'is_active' => true,
                     ])
                 );
@@ -47,6 +56,29 @@ class SlotService
 
             return $createdTemplates;
         });
+    }
+
+    /**
+     * Menghasilkan slot konkret untuk seluruh mentor aktif.
+     *
+     * Cache dipakai untuk menghindari query mentor berulang pada scheduler.
+     */
+    public function generateConcreteSlotsForActiveMentors(int $weeks = 4): int
+    {
+        $mentors = Cache::remember(
+            'slots.active_mentors',
+            self::CACHE_TTL_SECONDS,
+            fn (): Collection => $this->slotQuery->getActiveMentors()
+        );
+
+        $generated = 0;
+
+        foreach ($mentors as $mentor) {
+            $this->generateConcreteSlotsForMentor((int) $mentor->id, $weeks);
+            $generated++;
+        }
+
+        return $generated;
     }
 
     /**

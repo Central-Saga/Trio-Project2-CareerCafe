@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\UpdateProfileData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\UpdateProfileRequest;
 use App\Http\Resources\ProfileOverviewResource;
@@ -29,9 +30,23 @@ class ProfileController extends Controller
 
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
+        $data = new UpdateProfileData(
+            name: $request->validated('name'),
+            bio: $request->validated('bio'),
+            location: $request->validated('location'),
+            linkedinUrl: $request->validated('linkedin_url'),
+            timezone: $request->validated('timezone'),
+            jobTitle: $request->validated('job_title'),
+            company: $request->validated('company'),
+            industryId: $request->validated('industry_id'),
+            experienceYears: $request->validated('experience_years'),
+            education: $request->validated('education'),
+            skills: $request->validated('skills'),
+        );
+
         $user = $this->profileService->updateProfile(
             $request->user(),
-            $request->validated()
+            $data
         );
 
         return response()->json([

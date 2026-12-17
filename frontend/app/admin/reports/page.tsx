@@ -1,9 +1,9 @@
 "use client";
-import OptimizedImage from "@/components/OptimizedImage";
+import OptimizedImage from "@/shared/ui/OptimizedImage";
 
 import { API_BASE_URL, API_ORIGIN, apiFetch } from "@/lib/api";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { motion, useReducedMotion } from "framer-motion";
+import { motion, useReducedMotion } from "@/lib/motion";
 import { useRouter } from "next/navigation";
 
 type Summary = {

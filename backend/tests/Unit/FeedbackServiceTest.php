@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Data\StoreFeedbackData;
 use App\Models\BookedSlot;
 use App\Models\Feedback;
 use App\Models\Profile;
@@ -47,10 +48,10 @@ class FeedbackServiceTest extends TestCase
         $feedback = $this->service->store(
             $session,
             $mentee,
-            [
-                'rating' => 5,
-                'comment' => 'Mentor sangat membantu.',
-            ]
+            new StoreFeedbackData(
+                rating: 5,
+                comment: 'Mentor sangat membantu.',
+            )
         );
 
         $this->assertInstanceOf(Feedback::class, $feedback);
@@ -115,13 +116,13 @@ class FeedbackServiceTest extends TestCase
         $this->service->store(
             $firstSession,
             $firstMentee,
-            ['rating' => 5, 'comment' => 'Sangat bagus.']
+            new StoreFeedbackData(rating: 5, comment: 'Sangat bagus.')
         );
 
         $this->service->store(
             $secondSession,
             $secondMentee,
-            ['rating' => 4, 'comment' => 'Bagus.']
+            new StoreFeedbackData(rating: 4, comment: 'Bagus.')
         );
 
         $profile = Profile::where('user_id', $mentor->id)->firstOrFail();

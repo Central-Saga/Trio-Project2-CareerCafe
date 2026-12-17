@@ -1,6 +1,6 @@
 import { render, screen, fireEvent } from "@testing-library/react";
 import { describe, it, expect, vi } from "vitest";
-import OptimizedImage from "@/components/OptimizedImage";
+import OptimizedImage from "@/shared/ui/OptimizedImage";
 
 vi.mock("next/image", () => ({
   default: ({

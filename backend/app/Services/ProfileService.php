@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Data\UpdateProfileData;
 use App\Models\Skill;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
@@ -38,17 +39,15 @@ class ProfileService
 
     /**
      * Memperbarui profil dan skills dalam satu transaksi.
-     *
-     * @param  array<string, mixed>  $validated
      */
     public function updateProfile(
         User $user,
-        array $validated
+        UpdateProfileData $data
     ): User {
-        return DB::transaction(function () use ($user, $validated) {
-            if (isset($validated['name']) && trim($validated['name']) !== '') {
+        return DB::transaction(function () use ($user, $data) {
+            if (isset($data->name) && trim($data->name) !== '') {
                 $user->update([
-                    'name' => trim($validated['name']),
+                    'name' => trim($data->name),
                 ]);
             }
 
@@ -61,31 +60,26 @@ class ProfileService
                 ]
             );
 
-            $profileFields = [
-                'bio',
-                'location',
-                'linkedin_url',
-                'timezone',
-                'job_title',
-                'company',
-                'industry_id',
-                'experience_years',
-                'education',
-            ];
-
-            $profileData = array_intersect_key(
-                $validated,
-                array_flip($profileFields)
-            );
+            $profileData = array_filter([
+                'bio' => $data->bio,
+                'location' => $data->location,
+                'linkedin_url' => $data->linkedinUrl,
+                'timezone' => $data->timezone,
+                'job_title' => $data->jobTitle,
+                'company' => $data->company,
+                'industry_id' => $data->industryId,
+                'experience_years' => $data->experienceYears,
+                'education' => $data->education,
+            ], static fn (mixed $value): bool => $value !== null);
 
             if ($profileData !== []) {
                 $profile->update($profileData);
             }
 
-            if (array_key_exists('skills', $validated)) {
+            if ($data->skills !== null) {
                 $skillIds = [];
 
-                foreach ($validated['skills'] ?? [] as $name) {
+                foreach ($data->skills as $name) {
                     $name = trim($name);
 
                     if ($name === '') {

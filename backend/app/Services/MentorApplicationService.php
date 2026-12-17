@@ -2,9 +2,11 @@
 
 namespace App\Services;
 
+use App\Data\StoreMentorApplicationData;
 use App\Models\MentorApplication;
 use App\Models\Profile;
 use App\Models\User;
+use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
@@ -17,47 +19,43 @@ class MentorApplicationService
      * Membuat pengajuan mentor dan menyimpan dokumen verifikasi.
      *
      * File disimpan pada local/private storage, bukan public storage.
-     *
-     * @param  array<string, mixed>  $validated
      */
-    public function submit(int $userId, array $validated): MentorApplication
+    public function submit(int $userId, StoreMentorApplicationData $data): MentorApplication
     {
-        $documents = $validated['documents'] ?? [];
-        $documentTypes = $validated['document_types'] ?? [];
-
-        unset($validated['documents'], $validated['document_types']);
+        $documents = $data->documents;
+        $documentTypes = $data->documentTypes;
 
         $storedPaths = [];
 
         try {
             $application = DB::transaction(function () use (
                 $userId,
-                $validated,
+                $data,
                 $documents,
                 $documentTypes,
                 &$storedPaths
             ): MentorApplication {
                 $application = MentorApplication::query()->create([
                     'user_id' => $userId,
-                    'full_name' => trim($validated['full_name']),
-                    'job_title' => trim($validated['job_title']),
+                    'full_name' => trim($data->fullName),
+                    'job_title' => trim($data->jobTitle),
                     'company' => $this->nullableTrim(
-                        $validated['company'] ?? null
+                        $data->company
                     ),
                     'location' => $this->nullableTrim(
-                        $validated['location'] ?? null
+                        $data->location
                     ),
-                    'experience_years' => (int) $validated['experience_years'],
+                    'experience_years' => $data->experienceYears,
                     'education' => $this->nullableTrim(
-                        $validated['education'] ?? null
+                        $data->education
                     ),
-                    'industry_id' => $validated['industry_id'] ?? null,
-                    'bio' => trim($validated['bio']),
-                    'motivation' => trim($validated['motivation']),
+                    'industry_id' => $data->industryId,
+                    'bio' => trim($data->bio),
+                    'motivation' => trim($data->motivation),
                     'linkedin_url' => $this->nullableTrim(
-                        $validated['linkedin_url'] ?? null
+                        $data->linkedinUrl
                     ),
-                    'skills' => $validated['skills'] ?? [],
+                    'skills' => $data->skills,
                     'status' => 'pending',
                     'reviewed_by' => null,
                     'rejection_reason' => null,

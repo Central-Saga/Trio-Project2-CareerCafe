@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Middleware\ApiErrorSchemaMiddleware;
+use App\Http\Middleware\IdempotencyMiddleware;
 use App\Http\Middleware\IsAdmin;
 use App\Http\Middleware\SecurityHeaders;
 use Illuminate\Auth\Access\AuthorizationException;
@@ -29,6 +30,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(SecurityHeaders::class);
         $middleware->alias([
             'admin' => IsAdmin::class,
+            'idempotency' => IdempotencyMiddleware::class,
         ]);
         $middleware->trustProxies(at: '*');
     })

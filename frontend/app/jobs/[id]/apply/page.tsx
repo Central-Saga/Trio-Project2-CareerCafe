@@ -1,7 +1,7 @@
 "use client";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
-import FormFieldError from "@/components/FormFieldError";
+import FormFieldError from "@/shared/ui/FormFieldError";
 import {
   extractMessage,
   flattenFieldErrors,

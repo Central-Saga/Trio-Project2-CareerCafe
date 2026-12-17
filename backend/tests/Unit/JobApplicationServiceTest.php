@@ -2,6 +2,7 @@
 
 namespace Tests\Unit;
 
+use App\Data\StoreJobApplicationData;
 use App\Models\Job;
 use App\Models\JobApplication;
 use App\Models\User;
@@ -48,14 +49,14 @@ class JobApplicationServiceTest extends TestCase
         $application = $this->service->store(
             $job,
             (int) $user->id,
-            [
-                'full_name' => 'Test Applicant',
-                'email' => 'applicant@example.test',
-                'phone' => '08123456789',
-                'cv' => $cv,
-                'cover_letter' => 'Saya tertarik dengan posisi ini.',
-                'portfolio_url' => 'https://example.test/portfolio',
-            ]
+            new StoreJobApplicationData(
+                cv: $cv,
+                fullName: 'Test Applicant',
+                email: 'applicant@example.test',
+                phone: '08123456789',
+                coverLetter: 'Saya tertarik dengan posisi ini.',
+                portfolioUrl: 'https://example.test/portfolio',
+            )
         );
 
         $this->assertInstanceOf(JobApplication::class, $application);
@@ -94,14 +95,14 @@ class JobApplicationServiceTest extends TestCase
             $this->service->store(
                 $job,
                 999999999,
-                [
-                    'full_name' => 'Test Applicant',
-                    'email' => 'applicant@example.test',
-                    'phone' => null,
-                    'cv' => $cv,
-                    'cover_letter' => null,
-                    'portfolio_url' => null,
-                ]
+                new StoreJobApplicationData(
+                    cv: $cv,
+                    fullName: 'Test Applicant',
+                    email: 'applicant@example.test',
+                    phone: null,
+                    coverLetter: null,
+                    portfolioUrl: null,
+                )
             );
 
             $this->fail(

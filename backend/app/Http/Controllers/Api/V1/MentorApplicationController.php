@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\StoreMentorApplicationData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreMentorApplicationRequest;
 use App\Http\Resources\MentorApplicationResource;
@@ -52,10 +53,26 @@ class MentorApplicationController extends Controller
             ], 422);
         }
 
+        $data = new StoreMentorApplicationData(
+            fullName: $validated['full_name'],
+            jobTitle: $validated['job_title'],
+            company: $validated['company'] ?? null,
+            location: $validated['location'] ?? null,
+            experienceYears: (int) $validated['experience_years'],
+            education: $validated['education'] ?? null,
+            industryId: $validated['industry_id'] ?? null,
+            bio: $validated['bio'],
+            motivation: $validated['motivation'],
+            linkedinUrl: $validated['linkedin_url'] ?? null,
+            skills: $validated['skills'] ?? [],
+            documentTypes: $validated['document_types'],
+            documents: $validated['documents'],
+        );
+
         try {
             $application = $this->service->submit(
                 (int) $request->user()->id,
-                $validated
+                $data
             );
 
             return response()->json([

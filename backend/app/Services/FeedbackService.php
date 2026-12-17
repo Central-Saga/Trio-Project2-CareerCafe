@@ -2,6 +2,7 @@
 
 namespace App\Services;
 
+use App\Data\StoreFeedbackData;
 use App\Models\Feedback;
 use App\Models\Profile;
 use App\Models\Session;
@@ -16,15 +17,15 @@ class FeedbackService
     public function store(
         Session $session,
         User $mentee,
-        array $validated
+        StoreFeedbackData $data
     ): Feedback {
-        return DB::transaction(function () use ($session, $mentee, $validated) {
+        return DB::transaction(function () use ($session, $mentee, $data) {
             $feedback = Feedback::create([
                 'session_id' => $session->id,
                 'mentor_id' => $session->mentor_id,
                 'mentee_id' => $mentee->id,
-                'rating' => $validated['rating'],
-                'comment' => $validated['comment'] ?? null,
+                'rating' => $data->rating,
+                'comment' => $data->comment,
             ]);
 
             $summary = Feedback::where('mentor_id', $session->mentor_id)

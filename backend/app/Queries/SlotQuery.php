@@ -30,6 +30,18 @@ class SlotQuery
     }
 
     /**
+     * Mengambil mentor aktif yang memiliki template ketersediaan.
+     */
+    public function getActiveMentors(): Collection
+    {
+        return User::query()
+            ->where('role', 'mentor')
+            ->where('status', 'active')
+            ->orderBy('id')
+            ->get();
+    }
+
+    /**
      * Mengambil template ketersediaan aktif milik mentor.
      */
     public function getAvailability(int $mentorId): Collection

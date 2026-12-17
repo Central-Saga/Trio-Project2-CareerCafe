@@ -327,7 +327,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post(
         '/posts',
         [PostController::class, 'store']
-    );
+    )->middleware('idempotency');
 
     Route::put(
         '/posts/{id}',

@@ -1,6 +1,6 @@
 "use client";
 
-import OptimizedImage from "@/components/OptimizedImage";
+import OptimizedImage from "@/shared/ui/OptimizedImage";
 import { API_BASE_URL, API_ORIGIN, apiFetch } from "@/lib/api";
 import Link from "next/link";
 import { useRouter } from "next/navigation";

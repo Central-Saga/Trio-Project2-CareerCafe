@@ -2,6 +2,8 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\AvailabilitySlotData;
+use App\Data\SetAvailabilityData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\SetAvailabilityRequest;
 use App\Http\Resources\AvailabilityResource;
@@ -25,9 +27,18 @@ class SlotController extends Controller
             ], 403);
         }
 
+        $slots = array_map(
+            static fn (array $slot): AvailabilitySlotData => new AvailabilitySlotData(
+                dayOfWeek: (int) $slot['day_of_week'],
+                startTime: $slot['start_time'],
+                endTime: $slot['end_time'],
+            ),
+            $request->validated('availabilities'),
+        );
+
         $templates = $this->slotService->setAvailability(
             $mentor,
-            $request->validated()
+            new SetAvailabilityData($slots)
         );
 
         return response()->json([

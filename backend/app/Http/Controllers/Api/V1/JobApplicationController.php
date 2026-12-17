@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\StoreJobApplicationData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreJobApplicationRequest;
 use App\Http\Resources\JobApplicationResource;
@@ -79,10 +80,19 @@ class JobApplicationController extends Controller
             ], 422);
         }
 
+        $data = new StoreJobApplicationData(
+            cv: $request->file('cv'),
+            fullName: $request->validated('full_name'),
+            email: $request->validated('email'),
+            phone: $request->validated('phone'),
+            coverLetter: $request->validated('cover_letter'),
+            portfolioUrl: $request->validated('portfolio_url'),
+        );
+
         $application = $this->jobApplicationService->store(
             $job,
             (int) $user->id,
-            $request->validated()
+            $data
         );
 
         $application->load('job');

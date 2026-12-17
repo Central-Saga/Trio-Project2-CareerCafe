@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Api\V1;
 
+use App\Data\StoreSessionData;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\StoreSessionRequest;
 use App\Http\Resources\SessionResource;
@@ -29,10 +30,20 @@ class SessionCreationController extends Controller
             ], 403);
         }
 
+        $data = new StoreSessionData(
+            bookedSlotId: $request->validated('booked_slot_id'),
+            topic: $request->validated('topic'),
+            message: $request->validated('message'),
+            duration: $request->validated('duration'),
+            meetingType: $request->validated('meeting_type'),
+            meetingLink: $request->validated('meeting_link'),
+            meetingLocation: $request->validated('meeting_location'),
+        );
+
         try {
             $session = $this->sessionService->create(
                 $mentee,
-                $request->validated()
+                $data
             );
 
             $session->load(['mentor.profile', 'bookedSlot']);

@@ -1,11 +1,11 @@
 "use client";
 
 import { API_BASE_URL, apiFetch } from "@/lib/api";
-import FormFieldError from "@/components/FormFieldError";
+import FormFieldError from "@/shared/ui/FormFieldError";
 import { getFieldError, normalizeFieldErrors } from "@/lib/form-errors";
 import Link from "next/link";
 import { FormEvent, useEffect, useMemo, useRef, useState } from "react";
-import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "@/lib/motion";
 import { useRouter } from "next/navigation";
 import Navbar from "../components/Navbar";
 import Footer from "../components/Footer";

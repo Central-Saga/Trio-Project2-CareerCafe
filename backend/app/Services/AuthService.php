@@ -2,6 +2,8 @@
 
 namespace App\Services;
 
+use App\Data\LoginData;
+use App\Data\RegisterData;
 use App\Models\User;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
@@ -12,20 +14,14 @@ class AuthService
 {
     /**
      * Mendaftarkan pengguna dan membuat profil.
-     *
-     * @param  array<string, mixed>  $validated
      */
-    public function register(array $validated): User
+    public function register(RegisterData $data): User
     {
-        return DB::transaction(function () use ($validated): User {
-            $role = array_key_exists('role', $validated)
-                ? $validated['role']
-                : 'mentee';
-
+        return DB::transaction(function () use ($data): User {
             $user = User::query()->create([
-                'name' => $validated['name'],
-                'email' => $validated['email'],
-                'password' => Hash::make($validated['password']),
+                'name' => $data->name,
+                'email' => $data->email,
+                'password' => Hash::make($data->password),
             ]);
 
             /*
@@ -34,7 +30,7 @@ class AuthService
              * sehingga ditulis eksplisit lewat forceFill.
              */
             $user->forceFill([
-                'role' => $role,
+                'role' => $data->role,
                 'status' => 'active',
             ])->save();
 
@@ -51,20 +47,18 @@ class AuthService
     /**
      * Memeriksa kredensial login.
      *
-     * @param  array<string, mixed>  $validated
-     *
      * @throws RuntimeException Jika kredensial salah atau akun nonaktif.
      */
-    public function login(array $validated): User
+    public function login(LoginData $data): User
     {
         $user = User::query()
             ->with(['profile.industry', 'skills'])
-            ->where('email', $validated['email'])
+            ->where('email', $data->email)
             ->first();
 
         if (
             ! $user ||
-            ! Hash::check($validated['password'], $user->password)
+            ! Hash::check($data->password, $user->password)
         ) {
             throw new RuntimeException(
                 'Email atau kata sandi tidak sesuai.',
