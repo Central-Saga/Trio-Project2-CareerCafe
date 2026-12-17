@@ -26,7 +26,6 @@ class IdempotencyMiddleware
 
     public function handle(Request $request, Closure $next): Response
     {
-        // @phpstan-ignore-next-line generic response type
         $method = $request->method();
 
         if (! in_array($method, ['POST', 'PUT', 'PATCH', 'DELETE'], true)) {
