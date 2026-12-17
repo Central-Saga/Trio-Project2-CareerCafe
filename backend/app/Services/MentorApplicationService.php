@@ -6,7 +6,6 @@ use App\Data\StoreMentorApplicationData;
 use App\Models\MentorApplication;
 use App\Models\Profile;
 use App\Models\User;
-use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
